@@ -1782,7 +1782,16 @@ const build = async () => {
 ${pages.map((page) => `  <url><loc>${canonicalFor(page.route)}</loc><lastmod>${page.lastmod || isoDate}</lastmod></url>`).join("\n")}
 </urlset>\n`;
   await writeDeploymentFile("sitemap.xml", sitemap);
-  await writeDeploymentFile("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  // The round favicon used the unversioned URL. Keep the current favicon crawlable.
+  await writeDeploymentFile("robots.txt", `User-agent: *
+Allow: /
+
+User-agent: Googlebot-Image
+Disallow: /assets/twilock-favicon.png$
+Disallow: /assets/luno/holdinglock.webp
+
+Sitemap: ${siteUrl}/sitemap.xml
+`);
   await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is a focused iPhone screen time blocker for the hours before sleep and after waking.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/)\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/)\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
   await writeDeploymentFile("humans.txt", "Twilock is designed and built by Hussain Taheri.\nTwilock product details updated: October 21, 2026. Competitor sources last reviewed: August 31, 2026.\n");
 

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Disallow: /assets/twilock-favicon.png$
+Disallow: /assets/luno/holdinglock.webp
+
 Sitemap: https://twilock.com/sitemap.xml
