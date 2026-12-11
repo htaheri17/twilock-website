@@ -1,7 +1,8 @@
 /*
-  Twilock Night Aurora web theme. Base violet #8868eb is sampled from the
-  approved icon at (0, 0); lighter and darker variants share that hue.
-  Existing semantic status colors retain their roles.
+  Twilock 1.4.0 web theme. Every colour comes from the app's own code
+  (FocusFlowTheme, HomePalette, SkyLooks, NocturnalTheme in FocusFlow 1.4.0).
+  The site follows the visitor's light or dark setting, like the app:
+  true black #000000 in dark mode, pure white #FFFFFF in light mode.
   Headings use Space Grotesk Bold, the app's heading face.
 */
 @font-face {
@@ -15,52 +16,67 @@
 :root {
   color-scheme: dark;
 
-  /* backgrounds */
-  --black: #000000;          /* FocusFlowTheme.background */
-  --bg-top: #07050f;
-  --bg-bottom: #030107;
-  --surface: #15131d;
-  --sky-night: #0a0615;
-  --sky-violet: #23183c;
-  --sky-rose: #5c212e;       /* ClockSky */
-  --sky-ember: #4d2414;      /* ClockSky */
+  /* page (HomePalette.ground / .raised) */
+  --black: #000000;
+  --ground: #000000;
+  --ground-rgb: 0 0 0;
+  --bg-top: #000000;
+  --bg-bottom: #000000;
+  --surface: #13152c;
+  --fg-rgb: 255 255 255;     /* lines and faint fills: white on black */
 
-  /* brand */
-  --accent: #8868eb;
-  --accent-soft: #a68ef0;
-  --button: #6845ce;
+  /* night sky and hills (SkyLooks .night, dark) */
+  --sky-1: #05071a;
+  --sky-2: #0d1238;
+  --sky-3: #2b2670;
+  --hill-far: #171a4a;
+  --hill-near: #10133a;
+
+  /* brand (FocusFlowTheme.accent, accentShine, primaryButtonFill) */
+  --accent: #7885f0;
+  --accent-rgb: 120 133 240;
+  --accent-soft: #a7b0f6;
+  --accent-shine: linear-gradient(180deg, #c2c9ff, #707ded);
+  --button: #5c66bf;
   --button-text: #ffffff;
-  --button-strong: #5434b4;
-  --button-fill: linear-gradient(180deg, var(--button), var(--button-strong));
-  --link: #b8a4f3;
-  --link-strong: #dbd2f9;
+  --button-strong: #4a52c8;
+  --button-fill: var(--button);
+  --link: #d6dbff;           /* secondaryButtonText */
+  --link-strong: #eef0ff;
 
-  /* status */
-  --teal: #1ad9bf;           /* NocturnalTheme.success */
-  --amber: #f2a647;          /* NocturnalTheme.warning */
-  --coral: #f06e6e;          /* NocturnalTheme.danger */
+  /* status (NocturnalTheme / HomePalette) */
+  --teal: #8fe5c2;           /* mint, the app's one green */
+  --mint: #8fe5c2;
+  --mint-rgb: 143 229 194;
+  --amber: #ffc98a;          /* HomePalette.attention */
+  --amber-rgb: 255 201 138;
+  --coral: #f06e6e;
 
-  /* text */
-  --text: #ffffff;           /* textPrimary */
-  --muted: #cccccc;          /* secondaryBodyText */
-  --quiet: #b8b8b8;          /* mutedBodyText */
+  /* text (FocusFlowTheme secondary / muted body text) */
+  --text: #ffffff;
+  --muted: #d9d9d9;
+  --quiet: #b8b8b8;
 
-  --line: rgba(255, 255, 255, 0.09);        /* cardBorder */
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --accent-a08: rgba(136, 104, 235, 0.08);
-  --accent-a12: rgba(136, 104, 235, 0.12);
-  --accent-a22: rgba(136, 104, 235, 0.22);
-  --accent-a28: rgba(136, 104, 235, 0.28);
-  --accent-a55: rgba(136, 104, 235, 0.55);
+  --line: rgb(var(--fg-rgb) / 0.1);
+  --line-strong: rgb(var(--fg-rgb) / 0.17);
+  --accent-a08: rgb(var(--accent-rgb) / 0.08);
+  --accent-a12: rgb(var(--accent-rgb) / 0.12);
+  --accent-a22: rgb(var(--accent-rgb) / 0.22);
+  --accent-a28: rgb(var(--accent-rgb) / 0.28);
+  --accent-a55: rgb(var(--accent-rgb) / 0.55);
 
-  /* app card treatments (NocturnalTheme card and highlighted card) */
-  --card-fill: linear-gradient(145deg, rgba(136, 104, 235, 0.075), rgba(136, 104, 235, 0) 55%, rgba(255, 255, 255, 0.025));
-  --card-edge: linear-gradient(160deg, rgba(136, 104, 235, 0.22), rgba(255, 255, 255, 0.09));
+  /* cards: the app's translucent purple tint over the page */
+  --card-fill: linear-gradient(145deg, rgb(var(--accent-rgb) / 0.09), rgb(var(--accent-rgb) / 0) 55%, rgb(var(--fg-rgb) / 0.03));
+  --card-edge: linear-gradient(160deg, rgb(var(--accent-rgb) / 0.24), rgb(var(--fg-rgb) / 0.09));
   --card-shadow: 0 8px 28px rgba(0, 0, 0, 0.17);
-  --hot-fill: linear-gradient(145deg, rgba(136, 104, 235, 0.18), rgba(255, 255, 255, 0.035) 55%, rgba(26, 217, 191, 0.07));
-  --hot-edge: linear-gradient(160deg, rgba(136, 104, 235, 0.55), rgba(255, 255, 255, 0.1));
-  --hot-shadow: 0 12px 48px rgba(136, 104, 235, 0.14);
-  --moonlight: linear-gradient(100deg, #ffffff 0%, #dbd2f9 52%, #a68ef0 100%);
+  --hot-fill: linear-gradient(145deg, rgb(var(--accent-rgb) / 0.18), rgb(var(--fg-rgb) / 0.035) 55%, rgb(var(--mint-rgb) / 0.08));
+  --hot-edge: linear-gradient(160deg, rgb(var(--accent-rgb) / 0.55), rgb(var(--fg-rgb) / 0.1));
+  --hot-shadow: 0 12px 48px rgb(var(--accent-rgb) / 0.14);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+  --nav-bg: rgba(0, 0, 0, 0.62);
+  --nav-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+  --moonlight: linear-gradient(100deg, #ffffff 0%, #dadeff 52%, #a7b0f6 100%);
+  --title-glow: drop-shadow(0 0 30px rgb(var(--accent-rgb) / 0.32));
 
   /* type */
   --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
@@ -76,6 +92,54 @@
 
   --page: 1180px;
   --reading: 760px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ground: #ffffff;
+    --ground-rgb: 255 255 255;
+    --bg-top: #ffffff;
+    --bg-bottom: #ffffff;
+    --surface: #ffffff;
+    --fg-rgb: 12 15 36;      /* HomePalette.ink: lines are ink on white */
+
+    /* SkyLooks .night, light: the sky turns to night in light mode too */
+    --sky-1: #1e1d5c;
+    --sky-2: #4a44a6;
+    --sky-3: #a99ee4;
+    --hill-far: #b5abe8;
+    --hill-near: #d3ccf3;
+
+    --accent: #4a52c8;
+    --accent-rgb: 74 82 200;
+    --accent-soft: #4a52c8;
+    --accent-shine: linear-gradient(180deg, #6b75eb, #3d45b8);
+    --link: #3d44b8;
+    --link-strong: #2e3494;
+
+    --teal: #14805a;
+    --mint: #14805a;
+    --amber: #a65400;
+    --amber-rgb: 166 84 0;
+    --coral: #c43c3c;
+
+    --text: #0c0f24;
+    --muted: #3a3f5c;
+    --quiet: #5a5f7a;
+
+    --line: rgb(var(--fg-rgb) / 0.1);
+    --line-strong: rgb(var(--fg-rgb) / 0.16);
+    --card-fill: linear-gradient(145deg, rgb(var(--accent-rgb) / 0.07), rgb(var(--accent-rgb) / 0.025) 55%, rgb(var(--fg-rgb) / 0.015));
+    --card-edge: linear-gradient(160deg, rgb(var(--accent-rgb) / 0.22), rgb(var(--fg-rgb) / 0.08));
+    --card-shadow: 0 8px 28px rgba(12, 15, 36, 0.06);
+    --hot-shadow: 0 12px 48px rgb(var(--accent-rgb) / 0.12);
+    --shadow-strong: rgba(12, 15, 36, 0.14);
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --nav-shadow: 0 14px 44px rgba(12, 15, 36, 0.08);
+    --moonlight: linear-gradient(100deg, #0c0f24 0%, #262c78 58%, #4a52c8 100%);
+    --title-glow: none;
+  }
 }
 
 * {
@@ -107,7 +171,7 @@ body::before {
   left: 0;
   height: 1100px;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 0%, rgba(136, 104, 235, 0.2), rgba(136, 104, 235, 0) 70%),
+    radial-gradient(ellipse 60% 55% at 50% 0%, rgb(var(--accent-rgb) / 0.2), rgb(var(--accent-rgb) / 0) 70%),
     linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
   pointer-events: none;
   content: "";
@@ -223,10 +287,10 @@ a {
   padding: 8px 8px 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62);
+  background: var(--nav-bg);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--nav-shadow);
 }
 
 .brand {
@@ -270,13 +334,10 @@ a {
 
 .nav-link:hover,
 .nav-link[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--fg-rgb) / 0.07);
   color: var(--text);
 }
 
-.desktop-nav .app-store-button {
-  margin-left: 8px;
-}
 
 .mobile-nav {
   display: none;
@@ -297,7 +358,7 @@ a {
 }
 
 .mobile-nav[open] summary {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--fg-rgb) / 0.07);
 }
 
 .mobile-nav summary::-webkit-details-marker {
@@ -318,7 +379,7 @@ a {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px var(--shadow-strong);
 }
 
 .mobile-panel a:not(.app-store-button) {
@@ -330,7 +391,7 @@ a {
 }
 
 .mobile-panel a:not(.app-store-button):hover {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgb(var(--fg-rgb) / 0.07);
   color: var(--text);
 }
 
@@ -338,68 +399,91 @@ a {
   margin-top: 8px;
 }
 
-/* ---------- App Store button: the app's primary button ---------- */
+/* ---------- App Store badge (Apple's black badge) and the nav button ---------- */
 
 .app-store-button {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 54px;
   align-items: center;
   justify-content: center;
-  gap: 11px;
-  padding: 9px 22px;
-  border: 1px solid rgba(166, 142, 240, 0.35);
-  border-top-color: rgba(219, 210, 249, 0.65);
-  border-radius: var(--radius-button);
-  background: var(--button-fill);
-  color: var(--button-text);
-  font-weight: 700;
+  gap: 9px;
+  padding: 8px 20px 8px 15px;
+  border: 1px solid #a6a6a6;
+  border-radius: 12px;
+  background: #000000;
+  color: #ffffff;
   line-height: 1.04;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 22px rgba(104, 69, 206, 0.2);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: transform 160ms ease;
 }
 
 .app-store-button:hover {
   transform: translateY(-2px);
-  color: var(--button-text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 28px rgba(104, 69, 206, 0.3);
+  color: #ffffff;
+}
+
+.app-store-button svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: #ffffff;
 }
 
 .app-store-button .store-copy {
   display: grid;
   gap: 2px;
-  text-align: center;
+  text-align: left;
 }
 
 .app-store-button small {
-  color: var(--button-text);
-  font-size: 0.64rem;
-  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 500;
   letter-spacing: 0.01em;
 }
 
 .app-store-button strong {
-  font-size: 1.02rem;
-  letter-spacing: -0.015em;
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.app-store-button.compact {
+.pill-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--button);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.pill-button:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.nav-get {
+  display: inline-flex;
   min-height: 42px;
-  padding: 7px 16px;
-  border-radius: var(--radius-pill);
-  box-shadow: none;
-}
-
-.app-store-button.compact:hover {
-  box-shadow: 0 8px 24px var(--accent-a28);
-}
-
-.app-store-button.compact small {
-  display: none;
-}
-
-.app-store-button.compact strong {
+  align-items: center;
+  margin-left: 8px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--ground);
   font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.nav-get:hover {
+  transform: translateY(-1px);
+  color: var(--ground);
 }
 
 main {
@@ -416,7 +500,7 @@ main {
   padding: 6px 14px 6px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--fg-rgb) / 0.035);
   color: var(--link-strong);
   font-size: 0.84rem;
   font-weight: 600;
@@ -481,38 +565,82 @@ h3 {
 
 .hero h1,
 .final-cta h2 {
-  filter: drop-shadow(0 0 30px rgba(136, 104, 235, 0.32));
+  filter: var(--title-glow);
 }
 
 p {
   margin: 0;
 }
 
-/* ---------- home: hero ---------- */
+/* ---------- home: hero (Home's night sky, hills and Luno) ---------- */
 
 .hero {
   position: relative;
-  padding: clamp(64px, 9vw, 108px) 0 0;
+  margin-top: -84px;
+  padding: 0;
   overflow: hidden;
 }
 
-.hero::before {
+.hero-sky {
+  position: relative;
+  height: clamp(400px, 42vw, 540px);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%);
+}
+
+.hero-stars {
   position: absolute;
-  inset: 0;
-  opacity: 0.55;
+  inset: 0 0 30% 0;
+  opacity: 0.85;
   background-image:
     radial-gradient(1px 1px at 11% 22%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1px 1px at 24% 64%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1.5px 1.5px at 38% 9%, #dbd2f9 50%, rgba(219, 210, 249, 0) 51%),
+    radial-gradient(1px 1px at 24% 44%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1.5px 1.5px at 36% 19%, #dadeff 50%, rgba(218, 222, 255, 0) 51%),
     radial-gradient(1px 1px at 63% 31%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1.5px 1.5px at 77% 13%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1px 1px at 88% 51%, #dbd2f9 50%, rgba(219, 210, 249, 0) 51%),
-    radial-gradient(1px 1px at 94% 7%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1.5px 1.5px at 77% 23%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1px 1px at 88% 51%, #dadeff 50%, rgba(218, 222, 255, 0) 51%),
+    radial-gradient(1px 1px at 94% 27%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
     radial-gradient(1px 1px at 5% 46%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1px 1px at 70% 70%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
-    radial-gradient(1px 1px at 31% 40%, #ffffff 50%, rgba(255, 255, 255, 0) 51%);
+    radial-gradient(1.5px 1.5px at 71% 60%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1px 1px at 31% 64%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1px 1px at 52% 24%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1px 1px at 16% 70%, #dadeff 50%, rgba(218, 222, 255, 0) 51%),
+    radial-gradient(1.5px 1.5px at 84% 38%, #ffffff 50%, rgba(255, 255, 255, 0) 51%),
+    radial-gradient(1px 1px at 45% 52%, #ffffff 50%, rgba(255, 255, 255, 0) 51%);
   pointer-events: none;
-  content: "";
+}
+
+.hero-luno {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: clamp(48px, 6vw, 80px);
+  left: 0;
+  width: clamp(170px, 17vw, 236px);
+  margin-inline: auto;
+}
+
+.hero-luno img {
+  width: 100%;
+  filter: drop-shadow(0 18px 30px rgba(5, 7, 26, 0.35));
+}
+
+.hero-hills {
+  position: absolute;
+  z-index: 1;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(130px, 15vw, 190px);
+}
+
+.hero-hills .hill-far { fill: var(--hill-far); }
+.hero-hills .hill-near { fill: var(--hill-near); }
+.hero-hills .hill-ground { fill: var(--ground); }
+
+.hero-hills,
+.hero-luno {
+  pointer-events: none;
 }
 
 .hero-grid {
@@ -520,6 +648,7 @@ p {
   display: grid;
   grid-template-columns: 1fr;
   justify-items: center;
+  padding-top: clamp(18px, 3vw, 34px);
   text-align: center;
 }
 
@@ -531,14 +660,14 @@ p {
 
 .hero h1 {
   max-width: 1020px;
-  margin-top: 26px;
-  font-size: clamp(2.8rem, 7.2vw, 6.1rem);
+  margin-top: 22px;
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
   letter-spacing: -0.045em;
 }
 
 .hero-copy {
   max-width: 640px;
-  margin-top: 26px;
+  margin-top: 22px;
   color: var(--muted);
   font-size: clamp(1.05rem, 2vw, 1.2rem);
   line-height: 1.6;
@@ -551,7 +680,8 @@ p {
   justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
-  margin-top: 36px;
+  margin-top: 32px;
+  padding-bottom: clamp(36px, 5vw, 56px);
 }
 
 .hero-note {
@@ -560,69 +690,6 @@ p {
   line-height: 1.45;
   text-align: left;
 }
-
-.hero-visual::after {
-  position: absolute;
-  z-index: 4;
-  right: -50vw;
-  bottom: 0;
-  left: -50vw;
-  height: 110px;
-  background: linear-gradient(180deg, rgba(3, 1, 7, 0), var(--bg-bottom));
-  pointer-events: none;
-  content: "";
-}
-
-.hero-visual {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 430px;
-  margin-top: 36px;
-  justify-content: center;
-}
-
-.hero-luno {
-  position: relative;
-  z-index: 2;
-  width: 250px;
-  margin-top: 24px;
-}
-
-.hero-luno::before {
-  position: absolute;
-  z-index: -1;
-  top: 44%;
-  left: 50%;
-  width: 500px;
-  height: 500px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(136, 104, 235, 0.36), rgba(136, 104, 235, 0.08) 45%, rgba(136, 104, 235, 0) 70%);
-  content: "";
-}
-
-.hero-luno img {
-  width: 100%;
-  filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.6));
-}
-
-.horizon {
-  position: absolute;
-  z-index: 3;
-  top: 330px;
-  left: 50%;
-  width: 3400px;
-  height: 3400px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: var(--bg-bottom);
-  box-shadow:
-    0 -1px 0 rgba(219, 210, 249, 0.6),
-    0 -24px 80px rgba(136, 104, 235, 0.42),
-    inset 0 40px 80px rgba(136, 104, 235, 0.1);
-}
-
 
 @keyframes luno-rise {
   from {
@@ -670,6 +737,54 @@ p {
 .trust-row strong {
   color: var(--text);
   font-weight: 650;
+}
+
+/* ---------- home: real app screens ---------- */
+
+.screen-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 28px);
+  margin-top: 44px;
+}
+
+.screen-shot {
+  margin: 0;
+}
+
+.screen-shot img {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: clamp(22px, 2.6vw, 34px);
+  box-shadow: 0 18px 50px rgb(var(--accent-rgb) / 0.16), var(--card-shadow);
+}
+
+.screen-shot figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .screen-row {
+    display: flex;
+    margin-inline: -20px;
+    padding: 4px 20px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .screen-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .screen-shot {
+    flex: 0 0 62%;
+    scroll-snap-align: center;
+  }
 }
 
 /* ---------- sections ---------- */
@@ -756,7 +871,7 @@ p {
 
 .problem-point:last-child .time {
   color: var(--amber);
-  text-shadow: 0 0 26px rgba(242, 166, 71, 0.45);
+  text-shadow: 0 0 26px rgb(var(--amber-rgb) / 0.45);
 }
 
 .problem-point p {
@@ -783,7 +898,7 @@ p {
 .step-number {
   margin-bottom: auto;
   padding-bottom: 40px;
-  background: linear-gradient(180deg, #ffffff, var(--accent));
+  background: var(--accent-shine);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -850,7 +965,7 @@ p {
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--fg-rgb) / 0.035);
 }
 
 .privacy-point-number {
@@ -860,7 +975,7 @@ p {
   margin-bottom: 28px;
   place-items: center;
   border-radius: var(--radius-sm);
-  background: rgba(26, 217, 191, 0.1);
+  background: rgb(var(--mint-rgb) / 0.1);
   color: var(--teal);
   font-family: var(--rounded);
   font-size: 0.82rem;
@@ -906,7 +1021,7 @@ p {
 .panel-luno {
   width: 128px;
   margin-bottom: 26px;
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 16px 30px var(--shadow-strong));
 }
 
 .commitment-panel blockquote {
@@ -936,7 +1051,7 @@ p {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse 45% 90% at 100% 100%, rgba(242, 166, 71, 0.16), rgba(242, 166, 71, 0) 70%),
+    radial-gradient(ellipse 45% 90% at 100% 100%, rgb(var(--amber-rgb) / 0.16), rgb(var(--amber-rgb) / 0) 70%),
     linear-gradient(90deg, var(--sky-night) 0%, var(--sky-violet) 42%, var(--sky-rose) 78%, var(--sky-ember) 100%);
   box-shadow: var(--card-shadow);
 }
@@ -1107,7 +1222,7 @@ p {
   height: 19px;
   place-items: center;
   border-radius: 50%;
-  background: rgba(26, 217, 191, 0.14);
+  background: rgb(var(--mint-rgb) / 0.14);
   color: var(--teal);
   content: "✓";
   font-size: 0.72rem;
@@ -1284,7 +1399,7 @@ p {
   height: 520px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(136, 104, 235, 0.3), rgba(136, 104, 235, 0) 70%);
+  background: radial-gradient(ellipse, rgb(var(--accent-rgb) / 0.3), rgb(var(--accent-rgb) / 0) 70%);
   pointer-events: none;
   content: "";
 }
@@ -1296,7 +1411,7 @@ p {
 
 .final-luno {
   width: 132px;
-  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 16px 36px var(--shadow-strong));
 }
 
 .final-cta h2 {
@@ -1313,7 +1428,31 @@ p {
 /* ---------- article pages ---------- */
 
 .page-hero {
-  padding: clamp(58px, 8vw, 96px) 0 58px;
+  position: relative;
+  margin-top: -84px;
+  padding: 0 0 58px;
+}
+
+.page-sky {
+  position: relative;
+  height: clamp(200px, 20vw, 260px);
+  margin-bottom: clamp(18px, 3vw, 32px);
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%);
+}
+
+.page-sky .hero-hills {
+  height: clamp(90px, 10vw, 130px);
+}
+
+@media (max-width: 800px) {
+  .page-hero {
+    margin-top: -76px;
+  }
+
+  .page-sky {
+    height: 190px;
+  }
 }
 
 .page-hero .reading-shell,
@@ -1332,7 +1471,7 @@ p {
 .notfound-luno {
   width: 140px;
   margin-bottom: 8px;
-  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 16px 36px var(--shadow-strong));
 }
 
 .page-deck {
@@ -1433,7 +1572,7 @@ p {
 
 .aside-luno {
   width: 72px;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 10px 22px var(--shadow-strong));
 }
 
 .article-aside h2 {
@@ -1460,7 +1599,7 @@ p {
 
 .disclosure {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgb(var(--fg-rgb) / 0.035);
 }
 
 .direct-answer p {
@@ -1639,7 +1778,7 @@ p {
   margin-top: 80px;
   padding: 60px 0 36px;
   border-top: 1px solid var(--line);
-  background: var(--black);
+  background: var(--ground);
 }
 
 .footer-grid {
@@ -1807,24 +1946,12 @@ p {
     padding: 7px 7px 7px 12px;
   }
 
-  .hero-visual {
-    height: 340px;
-    margin-top: 28px;
+  .hero {
+    margin-top: -76px;
   }
 
-  .hero-luno {
-    width: 196px;
-  }
-
-  .hero-luno::before {
-    width: 380px;
-    height: 380px;
-  }
-
-  .horizon {
-    top: 262px;
-    width: 2200px;
-    height: 2200px;
+  .hero-sky {
+    height: 360px;
   }
 
   .trust-row {
@@ -1854,7 +1981,7 @@ p {
     grid-template-columns: 1fr;
     padding: 18px 22px;
     background:
-      radial-gradient(ellipse 90% 45% at 100% 100%, rgba(242, 166, 71, 0.16), rgba(242, 166, 71, 0) 70%),
+      radial-gradient(ellipse 90% 45% at 100% 100%, rgb(var(--amber-rgb) / 0.16), rgb(var(--amber-rgb) / 0) 70%),
       linear-gradient(180deg, var(--sky-night) 0%, var(--sky-violet) 42%, var(--sky-rose) 78%, var(--sky-ember) 100%);
   }
 
@@ -2073,27 +2200,13 @@ p {
     animation: rise-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--hero-start) - -520ms) both;
   }
 
-  .hero::before {
-    translate: 0 calc(var(--p, 0) * 80px);
+  .hero-stars {
+    translate: 0 calc(var(--p, 0) * 60px);
     animation: stars-drift 70s linear infinite alternate, stars-twinkle 7s ease-in-out infinite alternate;
   }
 
   .hero-luno {
-    translate: 0 calc(var(--p, 0) * -110px);
     animation: luno-rise 1500ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--hero-start) - -290ms) both;
-  }
-
-  .hero-luno::before {
-    scale: calc(1 - var(--p, 0) * -0.35);
-    animation: luno-glow 2200ms ease calc(var(--hero-start) - -440ms) both;
-  }
-
-  .hero-luno img {
-    animation: luno-float 6s ease-in-out calc(var(--hero-start) - -1840ms) infinite;
-  }
-
-  .horizon {
-    animation: horizon-in 1600ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--hero-start) - -140ms) both;
   }
 
   /* article page intro */
@@ -2224,7 +2337,7 @@ p {
     z-index: -1;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(136, 104, 235, 0.16), rgba(136, 104, 235, 0) 60%);
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--accent-rgb) / 0.16), rgb(var(--accent-rgb) / 0) 60%);
     opacity: 0;
     transition: opacity 300ms ease;
     pointer-events: none;
@@ -2238,28 +2351,6 @@ p {
     opacity: 1;
   }
 
-  /* button shine */
-  .app-store-button {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .app-store-button::after {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -60%;
-    width: 50%;
-    transform: skewX(-20deg);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
-    opacity: 0;
-    pointer-events: none;
-    content: "";
-  }
-
-  .app-store-button:hover::after {
-    animation: shine 900ms ease;
-  }
 
 }
 
@@ -2439,7 +2530,7 @@ p {
     display: grid;
     place-items: center;
     background:
-      radial-gradient(circle at 50% 50%, rgba(136, 104, 235, 0.22), rgba(136, 104, 235, 0) 38%),
+      radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb) / 0.22), rgb(var(--accent-rgb) / 0) 38%),
       var(--bg-bottom);
     pointer-events: none;
     animation: intro-out 560ms cubic-bezier(0.7, 0, 0.2, 1) 520ms forwards;
@@ -2449,7 +2540,7 @@ p {
     width: 76px;
     height: 76px;
     border-radius: 18px;
-    box-shadow: 0 0 0 1px var(--line-strong), 0 18px 60px rgba(136, 104, 235, 0.55);
+    box-shadow: 0 0 0 1px var(--line-strong), 0 18px 60px rgb(var(--accent-rgb) / 0.55);
     animation: intro-icon 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
@@ -2545,7 +2636,7 @@ p {
     background:
       var(--hot-fill) padding-box,
       linear-gradient(var(--bg-bottom), var(--bg-bottom)) padding-box,
-      conic-gradient(from var(--edge-angle), rgba(136, 104, 235, 0.7), rgba(255, 255, 255, 0.1) 25%, rgba(26, 217, 191, 0.35) 50%, rgba(255, 255, 255, 0.1) 75%, rgba(136, 104, 235, 0.7)) border-box;
+      conic-gradient(from var(--edge-angle), rgb(var(--accent-rgb) / 0.7), rgb(var(--fg-rgb) / 0.1) 25%, rgb(var(--mint-rgb) / 0.35) 50%, rgb(var(--fg-rgb) / 0.1) 75%, rgb(var(--accent-rgb) / 0.7)) border-box;
     animation: edge-spin 9s linear infinite;
   }
 
@@ -2673,7 +2764,7 @@ p {
     left: -8%;
     width: 560px;
     height: 560px;
-    background: rgba(136, 104, 235, 0.16);
+    background: rgb(var(--accent-rgb) / 0.16);
   }
 
   .ambient span:nth-child(2) {
@@ -2681,7 +2772,7 @@ p {
     right: -10%;
     width: 520px;
     height: 520px;
-    background: rgba(26, 217, 191, 0.06);
+    background: rgb(var(--mint-rgb) / 0.06);
   }
 
   .ambient span:nth-child(3) {
@@ -2689,7 +2780,7 @@ p {
     left: 30%;
     width: 640px;
     height: 460px;
-    background: rgba(166, 142, 240, 0.1);
+    background: rgb(var(--accent-rgb) / 0.1);
   }
 
   .step-number,
@@ -2730,7 +2821,7 @@ p {
   bottom: 0;
   left: 27px;
   width: 2px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.12) 12%, rgba(255, 255, 255, 0.12) 88%, rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgb(var(--fg-rgb) / 0), rgb(var(--fg-rgb) / 0.12) 12%, rgb(var(--fg-rgb) / 0.12) 88%, rgb(var(--fg-rgb) / 0));
   content: "";
 }
 
@@ -2741,7 +2832,7 @@ p {
   left: 27px;
   width: 2px;
   border-radius: 2px;
-  background: linear-gradient(180deg, rgba(136, 104, 235, 0), var(--accent) 14%, var(--link-strong) 62%, var(--teal));
+  background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0), var(--accent) 14%, var(--link-strong) 62%, var(--teal));
   box-shadow: 0 0 16px var(--accent-a55);
   transform: scaleY(0);
   transform-origin: center top;
@@ -2770,7 +2861,7 @@ p {
   left: 16px;
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(255, 255, 255, 0.18);
+  border: 2px solid rgb(var(--fg-rgb) / 0.18);
   border-radius: 50%;
   background: var(--bg-bottom);
   box-shadow: 0 0 0 6px var(--bg-bottom);

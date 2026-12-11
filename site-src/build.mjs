@@ -20,8 +20,8 @@ const appIconUrl = `/assets/twilock-icon-2026.png?v=${iconVersion}`;
 const faviconUrl = `/assets/twilock-favicon.png?v=${iconVersion}`;
 const appStoreUrl = "https://apps.apple.com/us/app/twilock-screen-time-control/id6786474238";
 const checkedDate = "August 31, 2026";
-const productCheckedDate = "October 21, 2026";
-const productIsoDate = "2026-10-21";
+const productCheckedDate = "December 11, 2026";
+const productIsoDate = "2026-12-11";
 const isoDate = "2026-08-31";
 const newGuideDate = "September 1, 2026";
 const newGuideIsoDate = "2026-09-01";
@@ -75,9 +75,21 @@ const routes = [
   "terms",
 ];
 
-const appStoreButton = (compact = false) => `
-  <a class="app-store-button${compact ? " compact" : ""}" href="${appStoreUrl}" aria-label="Download Twilock on the App Store">
-    <span class="store-copy"><small>Download on the</small><strong>App Store</strong></span>
+const appleLogo = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 6.02.5 7.19-.55 1.44-1.26 2.87-2.55 4.02zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>`;
+
+const skyHills = `<svg class="hero-hills" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="hill-far" d="M0 80 C 200 20, 380 30, 560 70 S 880 40, 1000 60 L1000 170 L0 170Z"/>
+        <path class="hill-near" d="M0 120 C 220 70, 420 60, 520 78 C 640 100, 820 80, 1000 105 L1000 170 L0 170Z"/>
+        <path class="hill-ground" d="M0 150 C 300 128, 700 128, 1000 150 L1000 170 L0 170Z"/>
+      </svg>`;
+
+const pageSky = `<div class="page-sky" aria-hidden="true"><div class="hero-stars"></div>${skyHills}</div>`;
+
+const appStoreButton = (compact = false) => compact
+  ? `<a class="nav-get" href="${appStoreUrl}" aria-label="Get Twilock on the App Store">Get the app</a>`
+  : `
+  <a class="app-store-button" href="${appStoreUrl}" aria-label="Download Twilock on the App Store">
+    ${appleLogo}<span class="store-copy"><small>Download on the</small><strong>App Store</strong></span>
   </a>`;
 
 const canonicalFor = (route) => `${siteUrl}/${route ? `${route}/` : ""}`;
@@ -112,11 +124,11 @@ const disclosure = () => `
     <p>Twilock product details updated ${productCheckedDate}. Competitor details were last reviewed ${checkedDate}; check each linked source for changes.</p>
   </aside>`;
 
-const articleAside = (copy = "Twilock focuses on the two windows around sleep, with Strict Mode in every routine.") => `
+const articleAside = (copy = "Twilock focuses on the hours around sleep, with Strict Mode in every Night and Morning block.") => `
   <aside class="article-aside" aria-label="About Twilock">
-    <img class="aside-luno" src="/assets/luno/holdinglock.webp" width="515" height="640" alt="" loading="lazy">
+    <img class="aside-luno" src="/assets/luno/holdinglock.webp" width="508" height="640" alt="" loading="lazy">
     <div>
-      <h2>Protect tonight.</h2>
+      <h2>Block tonight’s scroll.</h2>
       <p>${copy}</p>
     </div>
     ${appStoreButton()}
@@ -147,7 +159,7 @@ const nav = (route) => {
             <a href="/block-social-media-at-night-iphone/">Block social media at night</a>
             <a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a>
             <a href="/make-iphone-screen-time-harder-to-bypass/">Make Screen Time harder to bypass</a>
-            <a href="/stop-checking-phone-first-thing-morning/">Protect your morning</a>
+            <a href="/stop-checking-phone-first-thing-morning/">Start the morning offline</a>
             <a href="/best-strict-app-blockers-iphone/">Strict blocker guide</a>
             <a href="/best-screen-time-apps-iphone/">Screen time app guide</a>
             <a href="/about/">About</a>
@@ -165,10 +177,10 @@ const footer = () => `
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="/"><img src="${appIconUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
-          <p>A focused iPhone screen-time blocker for the hours before sleep and after waking.</p>
+          <p>A focused app blocker for iPhone and iPad, for the hours before sleep and after waking.</p>
         </div>
         <div class="footer-column"><h2>Product</h2><a href="/#how-it-works">How it works</a><a href="/#strict-mode">Strict Mode</a><a href="/#pricing">Pricing</a><a href="${appStoreUrl}">App Store</a></div>
-        <div class="footer-column"><h2>Learn</h2><a href="/how-to-block-apps-on-iphone/">Block apps on iPhone</a><a href="/how-to-limit-screen-time-on-iphone/">Limit screen time on iPhone</a><a href="/app-limits-not-working-iphone/">Fix App Limits</a><a href="/block-social-media-at-night-iphone/">Block social media at night</a><a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a><a href="/make-iphone-screen-time-harder-to-bypass/">Strengthen Screen Time</a><a href="/stop-checking-phone-first-thing-morning/">Protect your morning</a><a href="/best-nighttime-app-blockers/">Nighttime app blockers</a><a href="/best-screen-time-apps-iphone/">Screen time apps</a></div>
+        <div class="footer-column"><h2>Learn</h2><a href="/how-to-block-apps-on-iphone/">Block apps on iPhone</a><a href="/how-to-limit-screen-time-on-iphone/">Limit screen time on iPhone</a><a href="/app-limits-not-working-iphone/">Fix App Limits</a><a href="/block-social-media-at-night-iphone/">Block social media at night</a><a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a><a href="/make-iphone-screen-time-harder-to-bypass/">Strengthen Screen Time</a><a href="/stop-checking-phone-first-thing-morning/">Start the morning offline</a><a href="/best-nighttime-app-blockers/">Nighttime app blockers</a><a href="/best-screen-time-apps-iphone/">Screen time apps</a></div>
         <div class="footer-column"><h2>Company</h2><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
       </div>
       <div class="footer-bottom"><span>© <span data-current-year>2026</span> Twilock. Built by Hussain Taheri.</span><span>Twilock is not affiliated with Apple or the products compared on this site.</span></div>
@@ -185,12 +197,12 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
       "@id": `${siteUrl}/#website`,
       url: `${siteUrl}/`,
       name: "Twilock",
-      description: "A focused iPhone screen-time blocker for the hours before sleep and after waking.",
+      description: "A focused app blocker for iPhone and iPad, for the hours before sleep and after waking.",
     },
     ...schema,
   ];
   const visiblePage = cleanVisibleMarkup(`
-  <div class="intro" aria-hidden="true"><img src="${appIconUrl}" width="1024" height="1024" alt=""></div>
+  <div class="intro" aria-hidden="true"><img src="${appIconUrl}" width="512" height="512" alt=""></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   ${nav(route)}
   <main id="main-content">${body}</main>
@@ -202,7 +214,8 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${cleanTitle}</title>
   <meta name="description" content="${cleanDescription}">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="apple-itunes-app" content="app-id=6786474238">
   <link rel="canonical" href="${canonical}">
@@ -218,9 +231,9 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
   <meta property="og:description" content="${cleanDescription}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${siteUrl}${appIconUrl}">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Twilock moon and lock app icon">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Twilock app icon: Luno the moon asleep">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="${cleanTitle}">
   <meta name="twitter:description" content="${cleanDescription}">
@@ -236,26 +249,27 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
 
 const homeBody = `
   <section class="hero">
+    <div class="hero-sky">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-luno"><img src="/assets/luno/sitting.webp" width="525" height="640" alt="Luno, the Twilock moon, sitting on a hill under the night sky" fetchpriority="high"></div>
+      ${skyHills}
+    </div>
     <div class="shell hero-grid">
       <div>
-        <span class="eyebrow">App blocker for iPhone</span>
-        <h1>${"An app blocker that protects your night and morning".split(" ").map((word, index) => `<span class="word" style="--i:${index}">${word}</span>`).join(" ")}</h1><script>window.__twWords&&__twWords()</script>
-        <p class="hero-copy">Twilock shields distracting apps before sleep and after waking. Choose your apps, schedule your Night and Morning windows, and let Strict Mode hold the boundary in every routine.</p>
+        <span class="eyebrow">App blocker for iPhone and iPad</span>
+        <h1>${"Block the apps that steal your night and morning".split(" ").map((word, index) => `<span class="word" style="--i:${index}">${word}</span>`).join(" ")}</h1><script>window.__twWords&&__twWords()</script>
+        <p class="hero-copy">Twilock blocks distracting apps before sleep and after waking. Pick your apps, set your Night and Morning blocks, and Strict Mode keeps them in place until the time is up.</p>
         <div class="hero-actions">
           ${appStoreButton()}
         </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-luno"><img src="/assets/luno/holdinglock.webp" width="515" height="640" alt="Luno, the Twilock moon, holding a lock" fetchpriority="high"></div>
-        <div class="horizon" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
   <div class="shell trust-row" aria-label="Product summary">
-    <span><strong>Focused scope</strong> · Night and Morning routines, each up to two hours</span>
+    <span><strong>Focused scope</strong> · Night and Morning blocks, each up to two hours</span>
     <span><strong>Private core</strong> · Screen Time and app-usage data stay on your device</span>
-    <span><strong>Built for commitment</strong> · Every routine uses Strict Mode</span>
+    <span><strong>Built for commitment</strong> · Every Night and Morning block uses Strict Mode</span>
   </div>
 
   <section class="section" aria-labelledby="problem-title">
@@ -274,11 +288,23 @@ const homeBody = `
 
   <section class="section" id="how-it-works" aria-labelledby="how-title">
     <div class="shell">
-      <div class="section-heading centered"><span class="kicker">How it works</span><h2 id="how-title">Three decisions, made before temptation.</h2><p>Twilock is deliberately smaller than an all-day productivity system. Set the boundary you actually need, then get on with your life.</p></div>
+      <div class="section-heading centered"><span class="kicker">How it works</span><h2 id="how-title">Three decisions, made before temptation.</h2><p>Twilock is deliberately smaller than an all-day productivity system. Set the blocks you actually need, then get on with your life.</p></div>
       <div class="steps">
         <article class="step"><span class="step-number">01</span><h3>Choose the apps</h3><p>Use Apple’s Screen Time picker to select the apps or categories that tend to steal your night.</p></article>
-        <article class="step"><span class="step-number">02</span><h3>Choose your windows</h3><p>Set Night and Morning windows of 15 to 120 minutes. Repeat every day, set different weekday and weekend times, or choose custom days.</p></article>
-        <article class="step"><span class="step-number">03</span><h3>Let Twilock enforce them</h3><p>When a window starts, your chosen apps are shielded. Every enabled routine uses Strict Mode, keeping its settings locked until the window ends.</p></article>
+        <article class="step"><span class="step-number">02</span><h3>Choose your schedule</h3><p>Set Night and Morning blocks of 15 to 120 minutes. Repeat every day, set different weekday and weekend times, or choose custom days. Add an optional Focus block for work or study.</p></article>
+        <article class="step"><span class="step-number">03</span><h3>Let Twilock keep them</h3><p>When a block starts, your chosen apps are blocked. Every Night and Morning block uses Strict Mode, so its settings stay locked until it ends.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight screens-section" aria-labelledby="screens-title">
+    <div class="shell">
+      <div class="section-heading centered"><span class="kicker">Inside the app</span><h2 id="screens-title">Your night, at a glance.</h2><p>Real screens from Twilock 1.4.0, in light and dark mode. The app follows your iPhone or iPad.</p></div>
+      <div class="screen-row" role="list">
+        <figure class="screen-shot" role="listitem"><img src="/assets/screens/home-tonight.webp" width="540" height="1173" alt="Twilock Home at night: Luno sitting on a hill, tonight's Night block starts at 9:30 PM with Strict Mode on" loading="lazy"><figcaption>Home shows your next block and when it starts.</figcaption></figure>
+        <figure class="screen-shot" role="listitem"><img src="/assets/screens/blocking-now.webp" width="540" height="1173" alt="Twilock while blocking: apps blocked for another 1 hour 49 minutes, back at 11:30 PM" loading="lazy"><figcaption>While a block is on, you see exactly when your apps come back.</figcaption></figure>
+        <figure class="screen-shot" role="listitem"><img src="/assets/screens/block-screen.webp" width="540" height="1173" alt="The screen a blocked app shows: Take a Breath. You are trying to sleep. This can wait until morning." loading="lazy"><figcaption>A blocked app shows a calm reminder instead of the feed.</figcaption></figure>
+        <figure class="screen-shot" role="listitem"><img src="/assets/screens/insights.webp" width="540" height="1173" alt="Twilock Insights: hours blocked, nights blocked, opens stopped and streak" loading="lazy"><figcaption>Insights count the hours and nights you got back.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -288,16 +314,16 @@ const homeBody = `
       <div class="privacy-summary-copy">
         <span class="kicker">Privacy at a glance</span>
         <h2 id="privacy-summary-title">What Twilock can and cannot see.</h2>
-        <p>Twilock needs Apple’s Screen Time authorization to apply the shields you schedule. Apple keeps your selections private, and Twilock keeps the core data on your iPhone.</p>
+        <p>Twilock needs Apple’s Screen Time permission to block the apps you schedule. Apple keeps your selections private, and Twilock keeps the core data on your device.</p>
         <div class="privacy-summary-links">
           <a class="text-link" href="https://developer.apple.com/documentation/FamilyControls/FamilyActivitySelection">Read Apple’s Screen Time documentation</a>
           <a class="text-link" href="/privacy/">Read Twilock’s privacy policy</a>
         </div>
       </div>
       <div class="privacy-points">
-        <article class="privacy-point"><span class="privacy-point-number">01</span><h3>You approve access</h3><p>Twilock asks for Screen Time authorization before it can apply a shield. You can revoke that access in iPhone Settings, which stops the protection.</p></article>
-        <article class="privacy-point"><span class="privacy-point-number">02</span><h3>Your choices are opaque</h3><p>Apple represents the apps and categories you choose with opaque values. Twilock can apply your shield without receiving readable app identities.</p></article>
-        <article class="privacy-point"><span class="privacy-point-number">03</span><h3>Core data stays on your iPhone</h3><p>Your selected apps, raw Screen Time activity, and Night or Morning window settings stay on your device. Optional account and social data is covered separately in the privacy policy.</p></article>
+        <article class="privacy-point"><span class="privacy-point-number">01</span><h3>You approve access</h3><p>Twilock asks for Screen Time permission before it can block anything. You can turn that access off in Settings, which stops your blocks.</p></article>
+        <article class="privacy-point"><span class="privacy-point-number">02</span><h3>Your choices are opaque</h3><p>Apple represents the apps and categories you choose with opaque values. Twilock can block them without receiving readable app identities.</p></article>
+        <article class="privacy-point"><span class="privacy-point-number">03</span><h3>Core data stays on your device</h3><p>Your selected apps, raw Screen Time activity, and block settings stay on your device. Optional account and social data is covered separately in the privacy policy.</p></article>
       </div>
     </div>
   </section>
@@ -307,14 +333,15 @@ const homeBody = `
       <div class="strict-copy">
         <span class="kicker">Strict Mode</span>
         <h2 id="strict-title">A promise that is harder to renegotiate at midnight.</h2>
-        <p>Every Night and Morning routine uses Strict Mode. Your apps stay shielded and routine settings stay locked during an active window, so you can keep the decision you made earlier.</p>
-        <ul class="check-list"><li>Strict Mode in every enabled routine</li><li>Protects an active window from impulsive edits</li><li>Stops Twilock from being deleted mid-session</li><li>Ends at your scheduled time, with an optional timed early unlock</li></ul>
-        <p>Before a window starts, choose a 10 or 30 minute early unlock timer, or None to disable that option. A timer only helps when it finishes before the scheduled end. Ending one window early leaves future routines scheduled with Strict Mode.</p>
-        <p class="price-fineprint">Revoking Screen Time access in iPhone Settings can end protection.</p>
+        <p>Every Night and Morning block uses Strict Mode. Your apps stay blocked and the block’s settings stay locked while it is on, so you can keep the decision you made earlier.</p>
+        <ul class="check-list"><li>Strict Mode in every Night and Morning block</li><li>No impulsive edits while a block is on</li><li>Twilock cannot be deleted while a block is on</li><li>Ends at your scheduled time, with an optional timed early unlock</li></ul>
+        <p>Before a block starts, choose a 10 or 30 minute early unlock timer, or None to turn that option off. A timer only helps when it finishes before the scheduled end. Ending one block early leaves your future blocks Strict.</p>
+        <p>Plans change. In the 90 minutes before a block starts, Home lets you start it 30 or 60 minutes later, up to twice a week.</p>
+        <p class="price-fineprint">Turning off Screen Time access in Settings can end a block.</p>
         <p class="price-fineprint">Strict Mode is a commitment tool, not parental-control software or an emergency service. Leave essential apps outside your blocked set.</p>
       </div>
       <div class="commitment-panel">
-        <img class="panel-luno" src="/assets/luno/firm.webp" width="514" height="640" alt="" loading="lazy">
+        <img class="panel-luno" src="/assets/luno/firm.webp" width="510" height="640" alt="" loading="lazy">
         <blockquote>“I made this rule while I was thinking clearly. Keep it.”</blockquote>
         <p>That is the whole idea: your earlier decision gets more weight than the impulse that arrives later.</p>
       </div>
@@ -323,12 +350,12 @@ const homeBody = `
 
   <section class="section" aria-labelledby="timeline-title">
     <div class="shell">
-      <div class="section-heading centered"><span class="kicker">Night to morning</span><h2 id="timeline-title">Protection at the edges of sleep.</h2><p>A sample schedule—not a prescription. You choose the times that fit your life, with each window capped at two hours.</p></div>
+      <div class="section-heading centered"><span class="kicker">Night to morning</span><h2 id="timeline-title">Blocks at the edges of sleep.</h2><p>A sample schedule, not a prescription. You choose the times that fit your life, with each Night and Morning block capped at two hours.</p></div>
       <div class="timeline" role="list" aria-label="Example Twilock schedule from night to morning">
         <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">9:30 PM</span><span class="timeline-label">Wind-down begins</span></div>
-        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">10:00 PM</span><span class="timeline-label">Night window starts</span></div>
-        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">12:00 AM</span><span class="timeline-label">Night window ends</span></div>
-        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">7:00 AM</span><span class="timeline-label">Morning window starts</span></div>
+        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">10:00 PM</span><span class="timeline-label">Night block starts</span></div>
+        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">12:00 AM</span><span class="timeline-label">Night block ends</span></div>
+        <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">7:00 AM</span><span class="timeline-label">Morning block starts</span></div>
         <div class="timeline-point" role="listitem"><span class="timeline-dot"></span><span class="timeline-time">8:00 AM</span><span class="timeline-label">Start the day on purpose</span></div>
       </div>
     </div>
@@ -336,11 +363,11 @@ const homeBody = `
 
   <section class="section" aria-labelledby="different-title">
     <div class="shell">
-      <div class="section-heading"><span class="kicker">Why Twilock is different</span><h2 id="different-title">A focused blocker, not a productivity universe.</h2><p>Twilock does not try to manage every minute of your day. It concentrates on the two recurring moments when scrolling is most likely to take more than you intended.</p></div>
+      <div class="section-heading"><span class="kicker">Why Twilock is different</span><h2 id="different-title">A focused blocker, not a productivity universe.</h2><p>Twilock does not try to manage every minute of your day. It concentrates on the two recurring moments when scrolling is most likely to take more than you intended, with an optional Focus block for work or study.</p></div>
       <div class="difference-grid">
-        <article class="difference-item"><span class="difference-index">01</span><div><h3>Two named windows</h3><p>Night and Morning make the job obvious. No elaborate rule system is required to protect the hours around sleep.</p></div></article>
+        <article class="difference-item"><span class="difference-index">01</span><div><h3>Two named blocks</h3><p>Night and Morning make the job obvious. No elaborate rule system is needed to keep the hours around sleep.</p></div></article>
         <article class="difference-item"><span class="difference-index">02</span><div><h3>Commitment without shame</h3><p>The product adds friction to a choice you already made; it does not pretend that distraction is a character flaw.</p></div></article>
-        <article class="difference-item"><span class="difference-index">03</span><div><h3>One complete app</h3><p>Night and Morning routines, Strict Mode, deeper Insights, Streak Repair, streaks, badges, and optional Friends are all included with access. There are no separate feature upgrades.</p></div></article>
+        <article class="difference-item"><span class="difference-index">03</span><div><h3>One complete app</h3><p>Night, Morning and Focus blocks, Strict Mode, Insights, Streak Repair, streaks, badges, and optional Friends are all included with access. There are no separate feature upgrades.</p></div></article>
         <article class="difference-item"><span class="difference-index">04</span><div><h3>Private Screen Time data</h3><p>The app cannot see which apps you picked or how long you use them; that Screen Time data stays on your device.</p></div></article>
       </div>
     </div>
@@ -350,7 +377,7 @@ const homeBody = `
     <div class="shell">
       <div class="section-heading"><span class="kicker">Pricing</span><h2 id="pricing-title">Twilock subscriptions</h2><p>Twilock is free to download. New users need a subscription for full access.</p></div>
       <div class="pricing-grid">
-        <article class="pricing-card"><h3>What’s included</h3><ul class="check-list"><li>Night and Morning routines with Strict Mode</li><li>A separate daytime Focus window for work or study</li><li>Progress and streaks in Insights</li></ul></article>
+        <article class="pricing-card"><h3>What’s included</h3><ul class="check-list"><li>Night and Morning blocks with Strict Mode</li><li>An optional Focus block for work or study</li><li>Progress and streaks in Insights</li><li>Works on iPhone and iPad</li></ul></article>
         <article class="pricing-card pro"><h3>Plans and pricing</h3><p>Available plans, prices, and any trial you qualify for appear before purchase. Check the billing period and renewal price in the app.</p>${appStoreButton()}</article>
         <p class="price-fineprint">Manage or cancel your subscription in your App Store account. Eligible legacy users keep their existing access, including prior Lifetime purchases. Use Restore Purchases in the app to recover a purchase.</p>
       </div>
@@ -362,14 +389,14 @@ const homeBody = `
       <div class="section-heading"><span class="kicker">Practical guides</span><h2 id="guides-title">Choose a blocker with your real failure mode in mind.</h2><p>These guides compare scope, strictness, price, and platform fit using current official sources.</p></div>
       <div class="editorial-cards">
         <a class="editorial-card" href="/how-to-block-apps-on-iphone/"><div><span class="card-type">iPhone setup</span><h3>How to block apps on iPhone</h3><p>Choose between App Limits, Downtime, and a focused blocker based on when and why you need access to stop.</p></div><span class="read-link">See the methods →</span></a>
-        <a class="editorial-card" href="/how-to-limit-screen-time-on-iphone/"><div><span class="card-type">Practical plan</span><h3>How to limit screen time on iPhone</h3><p>Use your activity report to build smaller daily limits that protect useful access and are easier to keep.</p></div><span class="read-link">Build your plan →</span></a>
+        <a class="editorial-card" href="/how-to-limit-screen-time-on-iphone/"><div><span class="card-type">Practical plan</span><h3>How to limit screen time on iPhone</h3><p>Use your activity report to build smaller daily limits that keep useful apps open and are easier to stick to.</p></div><span class="read-link">Build your plan →</span></a>
         <a class="editorial-card" href="/app-limits-not-working-iphone/"><div><span class="card-type">Troubleshooting</span><h3>App Limits not working on iPhone</h3><p>Check the settings that commonly make a limit behave like a reminder or apply to the wrong apps.</p></div><span class="read-link">Check the settings →</span></a>
         <a class="editorial-card" href="/block-social-media-at-night-iphone/"><div><span class="card-type">Practical guide</span><h3>How to block social media at night on iPhone</h3><p>A setup that keeps essential apps available and avoids an overly ambitious first schedule.</p></div><span class="read-link">Read the guide →</span></a>
-        <a class="editorial-card" href="/twilock-vs-opal/"><div><span class="card-type">Honest comparison</span><h3>Twilock vs Opal</h3><p>Focused night-and-morning protection versus a broader, cross-platform attention system.</p></div><span class="read-link">Compare the apps →</span></a>
+        <a class="editorial-card" href="/twilock-vs-opal/"><div><span class="card-type">Honest comparison</span><h3>Twilock vs Opal</h3><p>Focused Night and Morning blocks versus a broader, cross platform attention system.</p></div><span class="read-link">Compare the apps →</span></a>
         <a class="editorial-card" href="/best-strict-app-blockers-iphone/"><div><span class="card-type">Category guide</span><h3>Strict app blockers for iPhone</h3><p>What “strict” actually means across Twilock, Opal, Jomo, one sec, ScreenZen, and Freedom.</p></div><span class="read-link">See the comparison →</span></a>
-        <a class="editorial-card" href="/stop-doomscrolling-at-night-iphone/"><div><span class="card-type">Night guide</span><h3>How to stop doomscrolling at night</h3><p>A practical routine that reduces triggers, protects essential apps, and adds friction before the scroll begins.</p></div><span class="read-link">Build the routine →</span></a>
+        <a class="editorial-card" href="/stop-doomscrolling-at-night-iphone/"><div><span class="card-type">Night guide</span><h3>How to stop doomscrolling at night</h3><p>A practical plan that reduces triggers, keeps essential apps open, and adds friction before the scroll begins.</p></div><span class="read-link">Build the routine →</span></a>
         <a class="editorial-card" href="/make-iphone-screen-time-harder-to-bypass/"><div><span class="card-type">iPhone setup</span><h3>Make Screen Time harder to bypass</h3><p>Use Apple’s strongest settings honestly, then decide whether a stricter commitment layer would help.</p></div><span class="read-link">Strengthen Screen Time →</span></a>
-        <a class="editorial-card" href="/stop-checking-phone-first-thing-morning/"><div><span class="card-type">Morning guide</span><h3>Stop checking your phone first thing</h3><p>Design the first part of your morning before notifications and feeds get a chance to decide it for you.</p></div><span class="read-link">Protect your morning →</span></a>
+        <a class="editorial-card" href="/stop-checking-phone-first-thing-morning/"><div><span class="card-type">Morning guide</span><h3>Stop checking your phone first thing</h3><p>Design the first part of your morning before notifications and feeds get a chance to decide it for you.</p></div><span class="read-link">Plan your morning →</span></a>
       </div>
     </div>
   </section>
@@ -383,34 +410,34 @@ const homeBody = `
 
   <section class="section" aria-labelledby="faq-title">
     <div class="reading-shell">
-      <div class="section-heading"><span class="kicker">FAQ</span><h2 id="faq-title">Before you set your first window.</h2></div>
+      <div class="section-heading"><span class="kicker">FAQ</span><h2 id="faq-title">Before you set your first block.</h2></div>
       <div class="faq-list">
-        <details><summary>What does Twilock block?</summary><div>Twilock uses Apple’s Screen Time framework to shield the apps or app categories you choose during your scheduled Night or Morning window.</div></details>
+        <details><summary>What does Twilock block?</summary><div>Twilock uses Apple’s Screen Time framework to block the apps or app categories you choose during your scheduled Night, Morning or Focus block.</div></details>
         <details><summary>Is Twilock free?</summary><div>Twilock is free to download. New users need a subscription for full access. You can see your available plans, prices and trial eligibility before purchase. Eligible legacy users keep their existing access.</div></details>
-        <details><summary>Can I block apps all day?</summary><div>Twilock is intentionally not an all-day blocker. Each Night or Morning window is capped at two hours. If you need workday rules, usage budgets, or cross-device blocking, a broader tool may fit better.</div></details>
-        <details><summary>Does every routine use Strict Mode?</summary><div>Yes. Every enabled Night and Morning routine uses Strict Mode. You can schedule or pause a routine outside an active window, but there is no separate regular blocking mode.</div></details>
-        <details><summary>Can I end a window early?</summary><div>Before a window starts, choose a 10 or 30 minute early unlock timer, or None to disable timed early unlock. The window always ends at its scheduled time, so a timer that would finish later does not provide an earlier exit. Ending one window early does not cancel future routines. Revoking Screen Time access in iPhone Settings can end protection.</div></details>
-        <details><summary>Can weekday and weekend schedules differ?</summary><div>Yes. Night and Morning windows can repeat every day, use separate weekday and weekend times, or run on custom days. Each window lasts 15 to 120 minutes.</div></details>
+        <details><summary>Can I block apps all day?</summary><div>Twilock is intentionally not an all-day blocker. Night and Morning blocks last up to two hours each. An optional Focus block for work or study lasts up to four hours on the days you choose. If you need usage budgets or blocking on a computer, a broader tool may fit better.</div></details>
+        <details><summary>Does every block use Strict Mode?</summary><div>Every Night and Morning block uses Strict Mode. You can change or pause a block before it starts, but not while it is on. The optional Focus block for work or study does not use Strict Mode.</div></details>
+        <details><summary>Can I end a block early?</summary><div>Before a block starts, choose a 10 or 30 minute early unlock timer, or None to turn timed early unlock off. The block always ends at its scheduled time, so a timer that would finish later does not give an earlier exit. Ending one block early does not cancel future blocks. In the 90 minutes before a block starts, you can also start it 30 or 60 minutes later, up to twice a week. Turning off Screen Time access in Settings can end a block.</div></details>
+        <details><summary>Can weekday and weekend schedules differ?</summary><div>Yes. Night and Morning blocks can repeat every day, use separate weekday and weekend times, or run on custom days. Each block lasts 15 to 120 minutes.</div></details>
         <details><summary>Does Twilock upload my Screen Time data?</summary><div>No. Your chosen apps and raw Screen Time or app-usage data stay on your device. Optional account and social features use limited server-side data as described in the <a href="/privacy/">privacy policy</a>.</div></details>
-        <details><summary>What iPhone version do I need?</summary><div>The current App Store listing requires iOS 16.0 or later.</div></details>
+        <details><summary>Which devices does Twilock work on?</summary><div>Twilock works on iPhone and iPad with iOS 16.0 or iPadOS 16.0 or later.</div></details>
       </div>
     </div>
   </section>
 
   <section class="section-tight">
-    <div class="shell final-cta"><img class="final-luno" src="/assets/luno/sleeping.webp" width="521" height="640" alt="" loading="lazy"><span class="kicker">Tonight is enough</span><h2>Set one boundary before the scroll begins.</h2><p>Choose the apps, choose the window, and give your earlier decision a fair chance to win.</p>${appStoreButton()}</div>
+    <div class="shell final-cta"><img class="final-luno" src="/assets/luno/sleeping.webp" width="511" height="640" alt="" loading="lazy"><span class="kicker">Tonight is enough</span><h2>Set one block before the scroll begins.</h2><p>Choose the apps, choose the time, and give your earlier decision a fair chance to win.</p>${appStoreButton()}</div>
   </section>`;
 
 const softwareSchema = {
   "@type": "SoftwareApplication",
   name: "Twilock: Screen Time Control",
-  operatingSystem: "iOS 16.0 or later",
+  operatingSystem: "iOS 16.0 or later, iPadOS 16.0 or later",
   applicationCategory: "UtilitiesApplication",
-  description: "An iPhone screen-time blocker focused on the periods before sleep and after waking.",
+  description: "An iPhone and iPad app blocker focused on the hours before sleep and after waking, with Strict Mode in every Night and Morning block.",
   url: `${siteUrl}/`,
   installUrl: appStoreUrl,
   image: `${siteUrl}${appIconUrl}`,
-  softwareVersion: "1.2.0",
+  softwareVersion: "1.4.0",
   author: { "@type": "Person", name: "Hussain Taheri" },
   offers: [
     { "@type": "Offer", name: "Twilock download", price: 0, priceCurrency: "USD", description: "Free to download. New users need a subscription for full access. Available plans and prices appear in the app before purchase." },
@@ -421,7 +448,7 @@ const pages = [
   {
     route: "",
     title: "Twilock App Blocker for iPhone | Night and Morning Focus",
-    description: "Twilock is an app blocker for iPhone that shields distracting apps before sleep and after waking with flexible Night and Morning schedules and Strict Mode in every routine.",
+    description: "Twilock is an app blocker for iPhone and iPad that blocks distracting apps before sleep and after waking, with Night and Morning blocks and Strict Mode in every one.",
     lastmod: semrushGuideIsoDate,
     body: homeBody,
     schema: [softwareSchema],
@@ -437,6 +464,7 @@ pages.push({
   lastmod: semrushGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Block apps on iPhone")}
         <span class="eyebrow">Practical iPhone guide</span>
@@ -447,8 +475,8 @@ pages.push({
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Open Settings, choose Screen Time, and turn on App and Website Activity. Use App Limits when you want a daily allowance for selected apps. Use Downtime when you want most apps unavailable during a schedule. Use a focused blocker when you need a clearer routine or stronger commitment. Always review essential access before making a block strict.</p></div>
-        <p>Apps that block apps on iPhone generally use one of these three approaches. Apple provides daily limits and blocking schedules. Dedicated tools can restrict access during a narrower routine and add more friction when you want to stay focused. Twilock blocks selected apps during Night and Morning windows, but it does not block websites.</p>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Open Settings, choose Screen Time, and turn on App and Website Activity. Use App Limits when you want a daily allowance for selected apps. Use Downtime when you want most apps unavailable during a schedule. Use a focused blocker when you need a clearer schedule or stronger commitment. Always review essential access before making a block strict.</p></div>
+        <p>Apps that block apps on iPhone generally use one of these three approaches. Apple provides daily limits and blocking schedules. Dedicated tools can restrict access during a narrower schedule and add more friction when you want to stay focused. Twilock blocks selected apps during Night and Morning blocks, but it does not block websites.</p>
 
         <h2>Choose the method that matches your goal</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Ways to block apps on iPhone">
@@ -458,7 +486,7 @@ pages.push({
             <tbody>
               <tr><th scope="row">Limit time in one app</th><td>App Limits</td><td>Sets a daily allowance for selected apps or categories</td></tr>
               <tr><th scope="row">Make most apps unavailable at set times</th><td>Downtime</td><td>Uses a recurring schedule with chosen apps always available</td></tr>
-              <tr><th scope="row">Protect a specific habit window</th><td>A focused blocker</td><td>Creates a purpose built routine around the apps and times you choose</td></tr>
+              <tr><th scope="row">Block a specific time of day</th><td>A focused blocker</td><td>Creates a purpose built block around the apps and times you choose</td></tr>
             </tbody>
           </table>
         </div>
@@ -490,10 +518,10 @@ pages.push({
 
         <h2>Method 3: use a focused app blocker</h2>
         <p>A dedicated blocker can make the boundary easier to understand. Different apps solve different problems, so choose the smallest system that matches yours.</p>
-        <p>Twilock is designed for unwanted scrolling near sleep. Its Night window shields the apps or categories you choose for up to two hours. Morning protection and unlimited Strict Mode are included. Subscriptions apply to new users; eligible legacy users keep their existing access. It is not an all day blocker, website blocker, parental control service, or emergency tool.</p>
+        <p>Twilock is designed for unwanted scrolling near sleep. Its Night block blocks the apps or categories you choose for up to two hours. A Morning block, an optional Focus block for work or study, and unlimited Strict Mode are included. Subscriptions apply to new users; eligible legacy users keep their existing access. It is not an all day blocker, website blocker, parental control service, or emergency tool.</p>
         <ol>
           <li>Choose only the apps that begin the unwanted loop.</li>
-          <li>Set a short window before the time you usually open them.</li>
+          <li>Set a short block before the time you usually open them.</li>
           <li>Run the schedule normally for several days.</li>
           <li>Confirm that every essential app is outside the blocked selection.</li>
           <li>Add stronger commitment only if changing the rule is the loophole that remains.</li>
@@ -525,9 +553,9 @@ pages.push({
         <div class="faq-list">
           <details><summary>Can I completely block an app on iPhone?</summary><div>Downtime can make apps unavailable during a schedule, while App Limits control daily use. The exact strength depends on your Screen Time settings and whether you can change them. Test the setup before relying on it.</div></details>
           <details><summary>Can I block only one app?</summary><div>Yes. In App Limits, open the relevant category and select the individual app. Dedicated blockers can also let you choose individual apps through Apple Screen Time controls.</div></details>
-          <details><summary>Can I block apps at certain times?</summary><div>Yes. Downtime supports a recurring schedule. Dedicated blockers can also provide scheduled windows with different levels of commitment.</div></details>
+          <details><summary>Can I block apps at certain times?</summary><div>Yes. Downtime supports a recurring schedule. Dedicated blockers can also provide scheduled blocks with different levels of commitment.</div></details>
           <details><summary>Can I keep Phone and Messages available?</summary><div>Yes. Review Always Allowed in Screen Time, or leave essential apps outside the selection in a dedicated blocker. Always test urgent access before making a rule strict.</div></details>
-          <details><summary>Does Twilock block apps all day?</summary><div>No. Twilock focuses on Night and Morning windows, each capped at two hours. Choose a broader tool if you need workday or all day schedules.</div></details>
+          <details><summary>Does Twilock block apps all day?</summary><div>No. Twilock focuses on Night and Morning blocks, each capped at two hours, plus an optional Focus block of up to four hours for work or study. Choose a broader tool if you need all day schedules.</div></details>
         </div>
 
         <h2>Sources</h2>
@@ -537,7 +565,7 @@ pages.push({
           <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock includes Night and Morning protection and unlimited Strict Mode. New users need a subscription or eligible trial; eligible legacy users keep their existing access.")}
+      ${articleAside("Twilock includes Night and Morning blocks and unlimited Strict Mode. New users need a subscription or eligible trial; eligible legacy users keep their existing access.")}
     </div>`,
   schema: [articleSchema(blockAppsGuideRoute, "How to Block Apps on iPhone", "A practical guide to blocking selected iPhone apps with App Limits, Downtime, or a focused blocker while preserving essential access.", seoGuideIsoDate), breadcrumbSchema(blockAppsGuideRoute, "Block apps on iPhone")],
 });
@@ -551,6 +579,7 @@ pages.push({
   lastmod: semrushGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Limit screen time on iPhone")}
         <span class="eyebrow">Practical screen time plan</span>
@@ -602,8 +631,8 @@ pages.push({
         <p>Pair Focus with an App Limit or Downtime when notifications begin the loop but access keeps it going. Remove distracting widgets and move feed apps away from the first Home Screen page so the phone asks less often.</p>
 
         <h2>Add a focused blocker only when it fits the moment</h2>
-        <p>A dedicated blocker can be useful when Apple Screen Time feels too broad, too easy to change, or disconnected from the routine you want to protect.</p>
-        <p>Twilock is built for unwanted scrolling around sleep. Everyone with access gets Night and Morning protection and unlimited Strict Mode. Eligible legacy users keep their existing access; subscriptions apply to new users. Each window is capped at two hours, so Twilock is not designed to control an entire workday. That narrow scope is useful when night and morning are the real problem, and limiting when they are not.</p>
+        <p>A dedicated blocker can be useful when Apple Screen Time feels too broad, too easy to change, or disconnected from the part of the day you want to change.</p>
+        <p>Twilock is built for unwanted scrolling around sleep. Everyone with access gets Night and Morning blocks and unlimited Strict Mode. Eligible legacy users keep their existing access; subscriptions apply to new users. Night and Morning blocks last up to two hours, and the optional Focus block up to four, so Twilock is not designed to control an entire day. That narrow scope is useful when night and morning are the real problem, and limiting when they are not.</p>
 
         <h2>A seven day screen time plan</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Seven day iPhone screen time plan">
@@ -614,7 +643,7 @@ pages.push({
               <tr><th scope="row">Day 1</th><td>Review the activity report and choose one target.</td><td>Which app and time create the unwanted use?</td></tr>
               <tr><th scope="row">Day 2</th><td>Silence nonessential notifications from the target apps.</td><td>How often did a notification begin the check?</td></tr>
               <tr><th scope="row">Day 3</th><td>Create one realistic App Limit.</td><td>Was the allowance useful or arbitrary?</td></tr>
-              <tr><th scope="row">Day 4</th><td>Add Downtime only if the problem has a predictable window.</td><td>Did the schedule begin early enough?</td></tr>
+              <tr><th scope="row">Day 4</th><td>Add Downtime only if the problem happens at a predictable time.</td><td>Did the schedule begin early enough?</td></tr>
               <tr><th scope="row">Day 5</th><td>Review Always Allowed and test essential access.</td><td>Can you trust the rule when you need your phone?</td></tr>
               <tr><th scope="row">Day 6</th><td>Keep every setting unchanged.</td><td>Which loophole remains after the novelty fades?</td></tr>
               <tr><th scope="row">Day 7</th><td>Review the report and adjust one setting.</td><td>What is the smallest change that would help next week?</td></tr>
@@ -649,7 +678,7 @@ pages.push({
           <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock includes Night and Morning routines and unlimited Strict Mode for everyone with access.")}
+      ${articleAside("Twilock includes Night and Morning blocks and unlimited Strict Mode for everyone with access.")}
     </div>`,
   schema: [articleSchema(limitScreenTimeGuideRoute, "How to Limit Screen Time on iPhone", "A practical guide to using Screen Time reports, App Limits, Downtime, Focus, and a realistic seven day plan.", seoGuideIsoDate), breadcrumbSchema(limitScreenTimeGuideRoute, "Limit screen time on iPhone")],
 });
@@ -663,6 +692,7 @@ pages.push({
   lastmod: semrushGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Fix App Limits on iPhone")}
         <span class="eyebrow">Screen Time troubleshooting</span>
@@ -725,8 +755,8 @@ pages.push({
         <p>If the limit belongs to a child in Family Sharing, the family organizer should review it from the organizer’s device. A setting on your own Screen Time page is not necessarily the setting applied to the child’s account.</p>
 
         <h2>When a focused blocker may fit better</h2>
-        <p>Screen Time is useful for broad daily limits and family controls. A dedicated blocker can be clearer when the problem is a specific habit window.</p>
-        <p>Twilock includes Night and Morning protection and unlimited Strict Mode for everyone with access. Each window is capped at two hours, so Twilock is designed for unwanted scrolling around sleep rather than all day limits, website blocking, or parental control.</p>
+        <p>Screen Time is useful for broad daily limits and family controls. A dedicated blocker can be clearer when the problem happens at a specific time of day.</p>
+        <p>Twilock includes Night and Morning blocks and unlimited Strict Mode for everyone with access. Night and Morning blocks are capped at two hours, so Twilock is designed for unwanted scrolling around sleep rather than all day limits, website blocking, or parental control.</p>
         <p>For setup instructions, read <a href="/how-to-block-apps-on-iphone/">how to block apps on iPhone</a>. For a broader plan, read <a href="/how-to-limit-screen-time-on-iphone/">how to limit screen time on iPhone</a>.</p>
 
         <h2>Frequently asked questions</h2>
@@ -735,7 +765,7 @@ pages.push({
           <details><summary>Why can I continue after the limit appears?</summary><div>Some Screen Time configurations behave like reminders. Review the blocking options available in your iOS version and consider protecting the settings with a separate Screen Time passcode.</div></details>
           <details><summary>Why does an App Limit affect several apps?</summary><div>The selected apps or categories may share one allowance. Open the limit and inspect the selection. Create separate limits when you want each app to have its own amount.</div></details>
           <details><summary>Will turning off App and Website Activity remove App Limits?</summary><div>Apple says turning off App and Website Activity also turns off reporting, Downtime, App Limits, and Always Allowed.</div></details>
-          <details><summary>Does Twilock replace every Screen Time feature?</summary><div>No. Twilock focuses on Night and Morning blocking windows. Apple Screen Time remains better suited to broad daily allowances, family controls, and content restrictions.</div></details>
+          <details><summary>Does Twilock replace every Screen Time feature?</summary><div>No. Twilock focuses on Night and Morning blocks. Apple Screen Time remains better suited to broad daily allowances, family controls, and content restrictions.</div></details>
         </div>
 
         <h2>Sources</h2>
@@ -759,11 +789,12 @@ pages.push({
   type: "article",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="shell">
         ${breadcrumbs("Twilock vs Opal")}
         <span class="eyebrow">Honest comparison</span>
         <h1>Twilock vs Opal: narrow nighttime focus or an all-day system?</h1>
-        <p class="page-deck">Both apps can block distracting iPhone apps. The real difference is scope: Twilock is built around Night and Morning windows, while Opal is a broader attention platform with flexible rules, timers, and cross-platform support.</p>
+        <p class="page-deck">Both apps can block distracting iPhone apps. The real difference is scope: Twilock is built around Night and Morning blocks, while Opal is a broader attention platform with flexible rules, timers, and cross-platform support.</p>
         <div class="page-meta"><span>By Hussain Taheri</span><span>Updated ${productCheckedDate}</span><span>8 minute read</span></div>
       </div>
     </header>
@@ -778,13 +809,13 @@ pages.push({
             <caption>Twilock checked ${productCheckedDate}; Opal last reviewed ${checkedDate}</caption>
             <thead><tr><th scope="col">Category</th><th scope="col">Twilock</th><th scope="col">Opal</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Primary job</th><td>Protect Night and Morning windows</td><td>Manage focus and app access across the day</td></tr>
-              <tr><th scope="row">Platforms</th><td>iPhone</td><td>iPhone, Mac, and Android</td></tr>
+              <tr><th scope="row">Primary job</th><td>Block apps at night and in the morning</td><td>Manage focus and app access across the day</td></tr>
+              <tr><th scope="row">Platforms</th><td>iPhone and iPad</td><td>iPhone, Mac, and Android</td></tr>
               <tr><th scope="row">Access</th><td>New users need a subscription or eligible trial; eligible legacy users keep their existing access</td><td>Free plan with limited rules and basic blocking</td></tr>
               <tr><th scope="row">Recurring schedules</th><td class="yes">Night and Morning: daily, weekdays and weekends, or custom days</td><td class="yes">Yes — flexible Rules and Schedules</td></tr>
-              <tr><th scope="row">Strict option</th><td>Strict Mode in every routine; locks active settings and prevents deleting Twilock mid-session</td><td>Hard Mode / No Unblocks on Pro; one Emergency Pass per week</td></tr>
+              <tr><th scope="row">Strict option</th><td>Strict Mode in every Night and Morning block; locks active settings and prevents deleting Twilock while a block is on</td><td>Hard Mode / No Unblocks on Pro; one Emergency Pass per week</td></tr>
               <tr><th scope="row">Allow-only mode</th><td>No</td><td class="yes">Yes on Pro</td></tr>
-              <tr><th scope="row">Window length</th><td>Up to two hours per Night or Morning window</td><td>Flexible schedules, sessions, limits, and timers</td></tr>
+              <tr><th scope="row">Block length</th><td>Up to two hours per Night or Morning block; optional Focus block up to four hours</td><td>Flexible schedules, sessions, limits, and timers</td></tr>
               <tr><th scope="row">Progress</th><td>Streaks, badges, reclaimed time, and optional check-ins</td><td>Opal Score, history, and Focus Gems</td></tr>
               <tr><th scope="row">U.S. annual price</th><td>Check your local offer in the app</td><td>$99.99 on Opal’s website</td></tr>
               <tr><th scope="row">U.S. lifetime price</th><td>Existing lifetime access honored; no new-user lifetime offer</td><td>$399 on Opal’s website</td></tr>
@@ -800,7 +831,7 @@ pages.push({
 
         <h2>How strict blocking compares</h2>
         <h3>Twilock Strict Mode</h3>
-        <p>Every enabled Twilock routine uses Strict Mode, locking routine settings and preventing deletion of Twilock during an active window. Choose a timed early unlock before a window starts, or None to disable that option. Protection ends at the scheduled time; revoking Screen Time access in iOS can also end it. There is no separate feature tier or three-night allowance.</p>
+        <p>Every Twilock Night and Morning block uses Strict Mode, locking its settings and preventing deletion of Twilock while it is on. Choose a timed early unlock before a block starts, or None to turn that option off. A block ends at its scheduled time; turning off Screen Time access in iOS can also end it. There is no separate feature tier or three-night allowance.</p>
         <h3>Opal Hard Mode</h3>
         <p>Opal’s official schedule guide describes Hard Mode as “No Unblocks”: you cannot unblock or leave early during the Rule. Opal also provides one Emergency Pass per week, which cancels current rules for one hour. Hard Mode and unlimited Rules are Pro features.</p>
         <p>If you want a strict bedtime boundary with a very small setup surface, Twilock is the clearer fit. If you need strict sessions, schedules, time limits, open limits, or an allow-only “brick phone” configuration, Opal has substantially more range.</p>
@@ -811,13 +842,13 @@ pages.push({
 
         <h2>Advantages and drawbacks</h2>
         <div class="pros-cons-grid">
-          <section class="pros-cons"><h3>Twilock</h3><ul><li><strong>Advantage:</strong> a faster mental model for bedtime and morning protection.</li><li><strong>Advantage:</strong> Eligible legacy users keep their existing access.</li><li><strong>Drawback:</strong> iPhone only.</li><li><strong>Drawback:</strong> two-hour cap and no general workday rule engine.</li><li><strong>Drawback:</strong> New users need a subscription or eligible trial.</li></ul></section>
+          <section class="pros-cons"><h3>Twilock</h3><ul><li><strong>Advantage:</strong> a faster mental model for bedtime and morning blocking.</li><li><strong>Advantage:</strong> Eligible legacy users keep their existing access.</li><li><strong>Drawback:</strong> iPhone and iPad only.</li><li><strong>Drawback:</strong> two hour cap on Night and Morning blocks and no general rule engine.</li><li><strong>Drawback:</strong> New users need a subscription or eligible trial.</li></ul></section>
           <section class="pros-cons"><h3>Opal</h3><ul><li><strong>Advantage:</strong> much broader rule types and flexible schedules.</li><li><strong>Advantage:</strong> iPhone, Mac, and Android support.</li><li><strong>Advantage:</strong> Allow Only, time limits, open limits, and longer-term history.</li><li><strong>Drawback:</strong> more configuration than a bedtime-only use case needs.</li><li><strong>Drawback:</strong> strict controls and unlimited rules require Pro.</li></ul></section>
         </div>
 
         <h2>Which should you choose?</h2>
         <div class="verdict-grid">
-          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your problem is concentrated before sleep or after waking.</li><li>You want two obvious windows instead of a full rule system.</li><li>You want every feature included in one subscription.</li><li>You only need iPhone support.</li></ul></section>
+          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your problem is concentrated before sleep or after waking.</li><li>You want two obvious blocks instead of a full rule system.</li><li>You want every feature included in one subscription.</li><li>You only need iPhone and iPad support.</li></ul></section>
           <section class="verdict"><h3>Choose Opal if…</h3><ul><li>You need blocks throughout work, study, and leisure time.</li><li>You want iPhone, Mac, and Android support.</li><li>You need Allow Only, Time Limits, Open Limits, or many Rules.</li><li>You prefer one broader system even at a higher price.</li></ul></section>
         </div>
 
@@ -836,8 +867,8 @@ pages.push({
         <div class="faq-list">
           <details><summary>Is Twilock better than Opal?</summary><div>Not overall. Twilock is the more focused choice for a narrow night-and-morning use case. Opal is the more capable choice when you need broad rules, multiple platforms, or many blocking modes.</div></details>
           <details><summary>How can I compare subscription prices?</summary><div>Check the billing period and renewal price in Twilock before purchase and compare them with the offer shown by Opal for the same period. The Opal prices above were reviewed ${checkedDate}.</div></details>
-          <details><summary>Can both apps block social media at night?</summary><div>Yes. Twilock makes Night a first-class window. Opal can create a scheduled Rule for the same period.</div></details>
-          <details><summary>Which has stronger emergency access?</summary><div>They take different approaches. Opal documents one Emergency Pass per week for Hard Mode. Twilock offers a timed early unlock configured before a window starts, and None disables that option. The scheduled end still applies. Revoking Screen Time access in iOS can end Twilock protection. Review the exact settings before committing.</div></details>
+          <details><summary>Can both apps block social media at night?</summary><div>Yes. Twilock makes Night a first class block. Opal can create a scheduled Rule for the same period.</div></details>
+          <details><summary>Which has stronger emergency access?</summary><div>They take different approaches. Opal documents one Emergency Pass per week for Hard Mode. Twilock offers a timed early unlock configured before a block starts, and None turns that option off. The scheduled end still applies. Turning off Screen Time access in iOS can end a Twilock block. Review the exact settings before committing.</div></details>
         </div>
       </article>
       ${articleAside()}
@@ -854,34 +885,35 @@ pages.push({
   lastmod: semrushGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Block social media at night")}
         <span class="eyebrow">Practical iPhone guide</span>
         <h1>How to block social media at night on iPhone without losing essential access</h1>
-        <p class="page-deck">Start with the smallest schedule you will keep. Protect the apps that actually pull you in, leave essential tools available, and decide your escape rule before the block begins.</p>
+        <p class="page-deck">Start with the smallest schedule you will keep. Block the apps that actually pull you in, leave essential tools available, and decide your escape rule before the block begins.</p>
         <div class="page-meta"><span>By Hussain Taheri</span><span>Updated ${productCheckedDate}</span><span>7 minute read</span></div>
       </div>
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Quick setup:</strong> On iPhone, you can use Settings → Screen Time → Downtime for a broad nightly schedule, or App Limits for selected categories. A dedicated blocker such as Twilock is useful when you want a named Night window and stronger commitment controls. Whichever method you choose, keep Phone, Messages, Maps, authentication, and other essential apps available.</p></div>
+        <div class="direct-answer"><p><strong>Quick setup:</strong> On iPhone, you can use Settings → Screen Time → Downtime for a broad nightly schedule, or App Limits for selected categories. A dedicated blocker such as Twilock is useful when you want a named Night block and stronger commitment controls. Whichever method you choose, keep Phone, Messages, Maps, authentication, and other essential apps available.</p></div>
         <p>Start with the social media apps that create the unwanted loop. A daily time limit can reduce total use, while a scheduled block is better when the problem consistently begins at night.</p>
 
         <h2>First, define the problem precisely</h2>
         <p>“Use my phone less” is too vague to configure. A useful nighttime rule has three concrete parts:</p>
-        <ol><li><strong>The apps:</strong> the two or three apps you open without a clear intention.</li><li><strong>The window:</strong> a specific start and end time that matches when scrolling usually begins.</li><li><strong>The exception:</strong> what counts as a real reason to regain access.</li></ol>
+        <ol><li><strong>The apps:</strong> the two or three apps you open without a clear intention.</li><li><strong>The time:</strong> a specific start and end time that matches when scrolling usually begins.</li><li><strong>The exception:</strong> what counts as a real reason to regain access.</li></ol>
         <p>If your first rule blocks everything from dinner until morning, you are more likely to dismantle it the first time you need a boarding pass, a two-factor code, or directions. Start narrower.</p>
 
         <h2>Option 1: use Apple Screen Time</h2>
         <h3>Use Downtime for a broad nightly schedule</h3>
-        <ol><li>Open <strong>Settings</strong> and choose <strong>Screen Time</strong>.</li><li>Turn on App &amp; Website Activity if it is not already enabled.</li><li>Choose <strong>Downtime</strong>, then set a schedule for the period you want protected.</li><li>Review <strong>Always Allowed</strong> and keep essential communication, navigation, health, and authentication tools available.</li><li>Use <strong>Block at Downtime</strong> if you want the limit enforced rather than shown as a reminder.</li></ol>
+        <ol><li>Open <strong>Settings</strong> and choose <strong>Screen Time</strong>.</li><li>Turn on App &amp; Website Activity if it is not already enabled.</li><li>Choose <strong>Downtime</strong>, then set a schedule for the period you want blocked.</li><li>Review <strong>Always Allowed</strong> and keep essential communication, navigation, health, and authentication tools available.</li><li>Use <strong>Block at Downtime</strong> if you want the limit enforced rather than shown as a reminder.</li></ol>
         <h3>Use App Limits for selected categories or apps</h3>
         <ol><li>In <strong>Settings → Screen Time</strong>, open <strong>App Limits</strong>.</li><li>Choose <strong>Add Limit</strong>, then select the distracting apps or categories.</li><li>Set the time allowance and customize days if needed.</li><li>Turn on <strong>Block at End of Limit</strong>.</li></ol>
         <div class="callout"><p>Apple’s built-in tools are free and already on your phone. Their main drawback for self-control is also obvious: because you own the settings, you can often change the rule when the urge arrives.</p></div>
 
         <h2>Option 2: use a dedicated nighttime blocker</h2>
-        <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built specifically around a Night window, with a Morning window and unlimited Strict Mode included.</p>
-        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop.</li><li>Set a Night window of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>If you keep editing or deleting the rule while it is active, consider Strict Mode.</li></ol>
+        <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built specifically around a Night block, with a Morning block and unlimited Strict Mode included.</p>
+        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop.</li><li>Set a Night block of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>If you keep editing or deleting the rule while it is active, consider Strict Mode.</li></ol>
         <p>Other apps can also do this with general-purpose schedules. See our <a href="/best-nighttime-app-blockers/">nighttime app blocker comparison</a> if you need cross-platform support, more schedules, or a free strict option.</p>
 
         <h2>Close the common loopholes</h2>
@@ -911,12 +943,12 @@ pages.push({
         <h2>Which method should you use?</h2>
         <div class="verdict-grid">
           <section class="verdict"><h3>Use Apple Screen Time if…</h3><ul><li>You want a free built-in option.</li><li>A reminder is usually enough.</li><li>You are setting limits for a child through Family Sharing.</li><li>You do not want another app.</li></ul></section>
-          <section class="verdict"><h3>Use a dedicated blocker if…</h3><ul><li>You repeatedly change your own Screen Time settings.</li><li>You want a clearer nightly routine.</li><li>You want interventions, streaks, or stricter commitment.</li><li>You need more flexible rules or cross-device support.</li></ul></section>
+          <section class="verdict"><h3>Use a dedicated blocker if…</h3><ul><li>You repeatedly change your own Screen Time settings.</li><li>You want a clearer nightly schedule.</li><li>You want interventions, streaks, or stricter commitment.</li><li>You need more flexible rules or cross-device support.</li></ul></section>
         </div>
 
         <h2>Frequently asked questions</h2>
         <div class="faq-list">
-          <details><summary>Can iPhone automatically block social media at bedtime?</summary><div>Yes. Screen Time Downtime can run on a schedule, and third-party blockers can create scheduled windows using Apple’s Screen Time APIs.</div></details>
+          <details><summary>Can iPhone automatically block social media at bedtime?</summary><div>Yes. Screen Time Downtime can run on a schedule, and third party blockers can create scheduled blocks using Apple’s Screen Time APIs.</div></details>
           <details><summary>Can I block social media but keep messages and maps?</summary><div>Yes. Select only the distracting apps, or add essentials to Always Allowed. Review the list before enabling any strict mode.</div></details>
           <details><summary>Why can I still tap “Ignore Limit”?</summary><div>Some Screen Time configurations act more like reminders unless Block at End of Limit or a Screen Time passcode is used. A dedicated blocker may offer additional friction.</div></details>
           <details><summary>Should I block my phone for the entire night?</summary><div>Not necessarily. Start with the period when the unwanted behavior actually happens. A shorter rule you keep is more useful than an ambitious one you immediately disable.</div></details>
@@ -926,7 +958,7 @@ pages.push({
         <h2>Sources</h2>
         <ul class="source-list"><li><a href="https://support.apple.com/en-us/108806">Apple: Use Screen Time on iPhone and iPad</a> — current Downtime, App Limits, and Always Allowed guidance.</li><li><a href="${appStoreUrl}">Twilock on the App Store</a> — current feature scope, compatibility, and pricing.</li></ul>
       </article>
-      ${articleAside("Twilock gives nighttime blocking a simple home: one Night window, the apps you choose, and Strict Mode in every routine.")}
+      ${articleAside("Twilock gives nighttime blocking a simple home: one Night block, the apps you choose, and Strict Mode while it is on.")}
     </div>`,
   schema: [articleSchema(nightGuideRoute, "How to Block Social Media at Night on iPhone", "A practical guide to scheduling nighttime social-media blocks on iPhone while keeping essential apps available."), breadcrumbSchema(nightGuideRoute, "Block social media at night")],
 });
@@ -940,6 +972,7 @@ pages.push({
   lastmod: semrushGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Stop doomscrolling at night")}
         <span class="eyebrow">Practical iPhone guide</span>
@@ -992,8 +1025,8 @@ pages.push({
         <p>For a more detailed setup focused on specific social apps, read our <a href="/block-social-media-at-night-iphone/">guide to blocking social media at night</a>. If your main problem is overriding the settings, see <a href="/make-iphone-screen-time-harder-to-bypass/">how to make Screen Time harder to bypass</a>.</p>
 
         <h2>When a nighttime app blocker makes sense</h2>
-        <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built around a Night window of up to two hours. You choose apps or categories with Apple’s private Screen Time picker, then Twilock applies a shield during the scheduled window.</p>
-        <p>Night and Morning protection are included with access to the complete app. Every enabled routine uses Strict Mode to protect active settings and prevent deleting Twilock during the session. Configure a timed early unlock before the window starts, or choose None to disable it. The scheduled end always applies; revoking Screen Time access in iOS can end protection. Twilock is not an emergency service or parental control system, and it should not be described as impossible to bypass.</p>
+        <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built around a Night block of up to two hours. You choose apps or categories with Apple’s private Screen Time picker, then Twilock blocks them during the scheduled time.</p>
+        <p>Night and Morning blocks are included with access to the complete app. Every Night and Morning block uses Strict Mode to lock its settings and prevent deleting Twilock while it is on. Configure a timed early unlock before the block starts, or choose None to turn it off. The scheduled end always applies; turning off Screen Time access in iOS can end a block. Twilock is not an emergency service or parental control system, and it should not be described as impossible to bypass.</p>
 
         <h2>A seven night rollout</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Seven night doomscrolling plan">
@@ -1001,7 +1034,7 @@ pages.push({
             <caption>Test the schedule before adding more strictness</caption>
             <thead><tr><th scope="col">Period</th><th scope="col">Action</th><th scope="col">Question</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Nights 1 and 2</th><td>Protect only the top two trigger apps for thirty minutes.</td><td>Did you block anything essential?</td></tr>
+              <tr><th scope="row">Nights 1 and 2</th><td>Block only the top two trigger apps for thirty minutes.</td><td>Did you block anything essential?</td></tr>
               <tr><th scope="row">Nights 3 and 4</th><td>Adjust the start time to match when the loop actually begins.</td><td>Was the boundary early enough?</td></tr>
               <tr><th scope="row">Nights 5 and 6</th><td>Keep the rule stable and charge the phone farther away.</td><td>Which cue still starts the check?</td></tr>
               <tr><th scope="row">Night 7</th><td>Review what you bypassed and change only that weak point.</td><td>Would stronger commitment help?</td></tr>
@@ -1036,7 +1069,7 @@ pages.push({
           <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock gives your nighttime boundary a clear home with Night and Morning routines and Strict Mode in every routine.")}
+      ${articleAside("Twilock gives your nighttime boundary a clear home with Night and Morning blocks and Strict Mode in every one.")}
     </div>`,
   schema: [articleSchema(doomscrollingGuideRoute, "How to Stop Doomscrolling at Night on iPhone", "A practical guide to reducing nighttime scrolling with fewer cues, a focused schedule, Apple Screen Time, and Twilock.", newGuideIsoDate), breadcrumbSchema(doomscrollingGuideRoute, "Stop doomscrolling at night")],
 });
@@ -1050,6 +1083,7 @@ pages.push({
   lastmod: newGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Make Screen Time harder to bypass")}
         <span class="eyebrow">Honest iPhone setup</span>
@@ -1084,7 +1118,7 @@ pages.push({
             <thead><tr><th scope="col">Tool</th><th scope="col">Best use</th><th scope="col">Important limit</th></tr></thead>
             <tbody>
               <tr><th scope="row">Downtime</th><td>A recurring period when most apps should be unavailable</td><td>Use Block at Downtime when you need more than a reminder</td></tr>
-              <tr><th scope="row">App Limits</th><td>A daily allowance for selected apps or categories</td><td>The allowance may not match a specific bedtime or morning window</td></tr>
+              <tr><th scope="row">App Limits</th><td>A daily allowance for selected apps or categories</td><td>The allowance may not match a specific bedtime or morning time</td></tr>
               <tr><th scope="row">Always Allowed</th><td>Keeping essential apps and contacts accessible</td><td>Too many exceptions can reopen the original loop</td></tr>
               <tr><th scope="row">Screen Time passcode</th><td>Requiring a separate code before settings change</td><td>Recovery and account control still matter</td></tr>
               <tr><th scope="row">Focus</th><td>Silencing notifications and simplifying screens</td><td>Focus does not block an app from opening</td></tr>
@@ -1107,8 +1141,8 @@ pages.push({
         <p>Family controls are a different trust model. A parent or guardian managing a child through Family Sharing can retain the passcode and receive certain passcode use information on supported system versions. That is not the same as an adult trying to create friction for their own future decision.</p>
 
         <h2>Where Twilock Strict Mode differs</h2>
-        <p>Twilock organizes blocking around a Night or Morning window instead of a general daily limit. Strict Mode, included with access to the complete app, protects an active window from impulsive edits and prevents Twilock from being deleted during the session. It is designed to give an earlier decision more weight during a specific period.</p>
-        <p>Every Twilock routine uses Strict Mode. Before a window starts, configure its early unlock timer or choose None to disable timed early unlock. Test a short window with essential apps excluded. Protection ends at the scheduled time; revoking Screen Time access in iOS can end it. Twilock does not claim to be impossible to bypass, parental control software, or an emergency service.</p>
+        <p>Twilock organizes blocking around a Night or Morning block instead of a general daily limit. Strict Mode, included with access to the complete app, keeps an active block safe from impulsive edits and prevents Twilock from being deleted during the session. It is designed to give an earlier decision more weight during a specific period.</p>
+        <p>Every Twilock Night and Morning block uses Strict Mode. Before a block starts, configure its early unlock timer or choose None to turn timed early unlock off. Test a short block with essential apps excluded. A block ends at its scheduled time; turning off Screen Time access in iOS can end it. Twilock does not claim to be impossible to bypass, parental control software, or an emergency service.</p>
         <p>For a broader product comparison, see our <a href="/best-strict-app-blockers-iphone/">guide to strict app blockers for iPhone</a>. If the problem happens mainly in bed, use the <a href="/stop-doomscrolling-at-night-iphone/">nighttime doomscrolling guide</a>.</p>
 
         <h2>A safe test before you rely on the rule</h2>
@@ -1126,7 +1160,7 @@ pages.push({
           <details><summary>Can I use a different passcode for Screen Time?</summary><div>Yes. Apple lets you create a four digit Screen Time passcode that must be entered before changing the selected settings.</div></details>
           <details><summary>Can someone else hold my Screen Time passcode?</summary><div>A trusted person can retain the code if you choose that accountability model. Agree on recovery and emergency access first, and never block tools needed for safety.</div></details>
           <details><summary>Is any iPhone app blocker impossible to bypass?</summary><div>Do not rely on that claim. Device ownership, account recovery, permissions, system settings, and iOS changes all affect what a user can ultimately change.</div></details>
-          <details><summary>Does Twilock replace Apple Screen Time?</summary><div>No. Twilock uses Apple’s Screen Time frameworks to apply shields during its focused Night and Morning windows.</div></details>
+          <details><summary>Does Twilock replace Apple Screen Time?</summary><div>No. Twilock uses Apple’s Screen Time frameworks to block apps during its focused Night and Morning blocks.</div></details>
         </div>
 
         <h2>Sources</h2>
@@ -1137,7 +1171,7 @@ pages.push({
           <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock adds focused Night and Morning windows when a general Screen Time limit is not the mental model you need.")}
+      ${articleAside("Twilock adds focused Night and Morning blocks when a general Screen Time limit is not the mental model you need.")}
     </div>`,
   schema: [articleSchema(harderScreenTimeRoute, "How to Make iPhone Screen Time Harder to Bypass", "An honest guide to strengthening Apple Screen Time with blocking, a separate passcode, careful exceptions, and realistic limits.", newGuideIsoDate), breadcrumbSchema(harderScreenTimeRoute, "Make Screen Time harder to bypass")],
 });
@@ -1146,11 +1180,12 @@ const morningPhoneGuideRoute = "stop-checking-phone-first-thing-morning";
 pages.push({
   route: morningPhoneGuideRoute,
   title: "How to Stop Checking Your Phone First Thing in the Morning",
-  description: "Stop checking your phone first thing in the morning with a simple iPhone setup, fewer cues, a replacement routine, and a protected morning window.",
+  description: "Stop checking your phone first thing in the morning with a simple iPhone setup, fewer cues, a replacement routine, and a Morning block.",
   type: "article",
   lastmod: newGuideIsoDate,
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Stop checking your phone first thing")}
         <span class="eyebrow">Practical morning guide</span>
@@ -1167,7 +1202,7 @@ pages.push({
         <p>Using an alarm, checking an urgent message, or opening a transportation app is different from entering an open ended feed. A useful morning rule names the apps and actions you want to delay instead of treating every phone use as failure.</p>
         <p>For three mornings, notice the first app you open and what happens next. If the clock leads to Messages, then a notification leads to a social feed, the notification is the cue. If the feed is opened without any prompt, app placement and access are the stronger targets.</p>
 
-        <h2>Choose a small protected window</h2>
+        <h2>Choose a short phone free stretch</h2>
         <p>Start with thirty minutes or the time between waking and one dependable milestone such as getting dressed, finishing breakfast, or leaving home. A clear endpoint makes the rule easier to understand.</p>
         <div class="callout"><p>Your morning boundary should delay optional feeds, not urgent communication or essential tools. Keep calls, messages from important people, health, weather, maps, authentication, and transportation available when your life requires them.</p></div>
 
@@ -1193,7 +1228,7 @@ pages.push({
 
         <h2>Use Screen Time or a morning app blocker</h2>
         <p>Apple Downtime can make most apps unavailable on a schedule while leaving apps and contacts in Always Allowed accessible. Turn on Block at Downtime when you want the schedule to block rather than merely remind.</p>
-        <p>Twilock includes Night and Morning routines with every subscription or supported existing access. Choose the apps or categories that pull you into the morning loop and set a 15 to 120 minute window. Repeat daily, use separate weekday and weekend times, or choose custom days. Every enabled routine uses Strict Mode. Before a window starts, configure its early unlock timer or choose None to disable that option.</p>
+        <p>Twilock includes Night and Morning blocks with every subscription or supported existing access. Choose the apps or categories that pull you into the morning loop and set a 15 to 120 minute Morning block. Repeat daily, use separate weekday and weekend times, or choose custom days. Every Night and Morning block uses Strict Mode. Before a block starts, configure its early unlock timer or choose None to disable that option.</p>
         <p>If you tend to change your own limits, read <a href="/make-iphone-screen-time-harder-to-bypass/">how to make Screen Time harder to bypass</a>. If the same loop happens at bedtime, use the <a href="/stop-doomscrolling-at-night-iphone/">nighttime doomscrolling guide</a>.</p>
 
         <h2>Give the first action somewhere to go</h2>
@@ -1225,14 +1260,14 @@ pages.push({
         <h3>Making the first goal too long</h3>
         <p>Two phone free hours may sound ideal and fail on the first weekday. Begin with thirty minutes, learn what breaks the rule, then extend it only if the smaller boundary is stable.</p>
         <h3>Replacing scrolling with email</h3>
-        <p>Email can place you inside someone else’s priorities just as quickly as a social feed. Decide whether it belongs inside or outside your protected window.</p>
+        <p>Email can place you inside someone else’s priorities just as quickly as a social feed. Decide whether it belongs inside or outside your Morning block.</p>
 
         <h2>Frequently asked questions</h2>
         <div class="faq-list">
           <details><summary>How long should I avoid my phone after waking?</summary><div>Start with thirty minutes or one clear morning milestone. The smallest boundary you keep is more useful than a long rule you immediately remove.</div></details>
-          <details><summary>Can I keep using my iPhone as an alarm?</summary><div>Yes. Place it outside arm’s reach, simplify the screen that appears after the alarm, and protect only the feed apps. Try a separate alarm only if the phone still starts the loop.</div></details>
+          <details><summary>Can I keep using my iPhone as an alarm?</summary><div>Yes. Place it outside arm’s reach, simplify the screen that appears after the alarm, and block only the feed apps. Try a separate alarm only if the phone still starts the loop.</div></details>
           <details><summary>Does Focus stop apps from opening?</summary><div>No. Focus silences selected notifications and can simplify your screens. Use Screen Time or a blocker when you need an access boundary.</div></details>
-          <details><summary>Can Twilock block apps in the morning?</summary><div>Yes. The Morning window is included with Twilock and can protect selected apps or categories for up to two hours.</div></details>
+          <details><summary>Can Twilock block apps in the morning?</summary><div>Yes. The Morning block is included with Twilock and can block selected apps or categories for up to two hours.</div></details>
           <details><summary>What if I need my phone for work?</summary><div>Allow the exact communication, calendar, authentication, transportation, and work tools you need. Delay optional feeds rather than treating every app the same.</div></details>
         </div>
 
@@ -1243,7 +1278,7 @@ pages.push({
           <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock includes a Morning window for the apps you want to delay while the day is still yours.")}
+      ${articleAside("Twilock includes a Morning block for the apps you want to delay while the day is still yours.")}
     </div>`,
   schema: [articleSchema(morningPhoneGuideRoute, "How to Stop Checking Your Phone First Thing in the Morning", "A practical iPhone guide to delaying morning feeds with fewer cues, a replacement routine, Focus, Screen Time, and Twilock.", newGuideIsoDate), breadcrumbSchema(morningPhoneGuideRoute, "Stop checking your phone first thing")],
 });
@@ -1265,6 +1300,7 @@ pages.push({
   type: "article",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="shell">
         ${breadcrumbs("Best nighttime app blockers")}
         <span class="eyebrow">2026 category comparison</span>
@@ -1276,7 +1312,7 @@ pages.push({
     <div class="shell article-layout">
       <article class="article-body">
         ${disclosure()}
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Twilock is the strongest fit for a narrow Night-and-Morning routine. ScreenZen is the standout free option. Opal and Jomo suit people who want a broader rule system. one sec is best when you want a pause before opening apps, and Apple Screen Time is the sensible built-in starting point.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Twilock is the strongest fit for focused Night and Morning blocks. ScreenZen is the standout free option. Opal and Jomo suit people who want a broader rule system. one sec is best when you want a pause before opening apps, and Apple Screen Time is the sensible built-in starting point.</p></div>
 
         <h2>Our picks by use case</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Nighttime app blockers comparison table">
@@ -1284,7 +1320,7 @@ pages.push({
             <caption>Twilock checked ${productCheckedDate}; competitors last reviewed ${checkedDate}</caption>
             <thead><tr><th scope="col">App</th><th scope="col">Best for</th><th scope="col">Night schedule</th><th scope="col">Strict option</th><th scope="col">Current price signal</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Twilock</th><td>Focused night and morning protection</td><td class="yes">Dedicated Night window</td><td>Strict Mode in every routine included</td><td>Subscription for new users. Available plans and prices appear in the app.</td></tr>
+              <tr><th scope="row">Twilock</th><td>Focused Night and Morning blocks</td><td class="yes">Dedicated Night block</td><td>Strict Mode in every Night and Morning block</td><td>Subscription for new users. Available plans and prices appear in the app.</td></tr>
               <tr><th scope="row">ScreenZen</th><td>A free, highly configurable blocker</td><td class="yes">Scheduled blocks</td><td>Lock mode / strict block</td><td>Free, donation-supported</td></tr>
               <tr><th scope="row">Opal</th><td>Broad automation and multiple platforms</td><td class="yes">Flexible Schedules</td><td>Hard Mode / No Unblocks on Pro</td><td>Free; Pro $99.99/year on web</td></tr>
               <tr><th scope="row">Jomo</th><td>Deep customization and varied unlock rules</td><td class="yes">Scheduled Sessions</td><td>Strict Mode on Plus</td><td>Free; Plus $29.99/year</td></tr>
@@ -1295,10 +1331,10 @@ pages.push({
         </div>
 
         <h2>How to choose a bedtime app blocker</h2>
-        <p>Choose by the hours you need to protect and the way you usually get around your own rule. A bedtime schedule, a longer overnight block, and a pause before opening an app solve different problems.</p>
+        <p>Choose by the hours you need to block and the way you usually get around your own rule. A bedtime schedule, a longer overnight block, and a pause before opening an app solve different problems.</p>
 
         <h3>Does the block cover the hours you need?</h3>
-        <p>If scrolling starts before bed, schedule the block before your first habitual check. Twilock’s Night window covers up to two hours. If you need protection throughout the night, choose a tool whose schedule covers that full period.</p>
+        <p>If scrolling starts before bed, schedule the block before your first habitual check. Twilock’s Night block covers up to two hours. If you need blocking throughout the night, choose a tool whose schedule covers that full period.</p>
 
         <h3>What happens when you try to override it?</h3>
         <p>If you routinely edit the schedule or delete the blocker, compare those exact behaviors before paying for a strict mode. Check the recovery path too. Our <a href="/best-strict-app-blockers-iphone/">strict app blocker guide</a> explains the differences; no consumer setup should be described as impossible to bypass.</p>
@@ -1306,14 +1342,14 @@ pages.push({
         <h3>Can you keep essential apps available?</h3>
         <p>Leave the apps you genuinely need outside your blocked selection. With Apple Screen Time, review Always Allowed. Test a short schedule while you are awake before relying on it overnight. See our <a href="/block-social-media-at-night-iphone/">nighttime social media setup guide</a> for the steps.</p>
 
-        <h3>How can you try the bedtime routine?</h3>
-        <p>Twilock includes Night, Morning, and unlimited Strict Mode for everyone with access. Subscriptions apply to new users; eligible legacy users keep their existing access. If a focused bedtime window fits your problem, <a href="${appStoreUrl}">explore Twilock’s Night and Morning routines</a>: choose the distracting apps, set a short window, and review Strict Mode and early unlock before activating protection. New users can try the app with an eligible annual subscription trial; eligibility is shown before purchase.</p>
+        <h3>How can you try a bedtime block?</h3>
+        <p>Twilock includes Night, Morning, and unlimited Strict Mode for everyone with access. Subscriptions apply to new users; eligible legacy users keep their existing access. If a focused bedtime block fits your problem, <a href="${appStoreUrl}">explore Twilock’s Night and Morning blocks</a>: choose the distracting apps, set a short block, and review Strict Mode and early unlock before it starts. New users can try the app with an eligible annual subscription trial; eligibility is shown before purchase.</p>
 
-        <h2>1. Twilock — best for a focused night-and-morning routine</h2>
-        ${productReview({name:"Twilock",bestFor:"people whose scrolling clusters around sleep",summary:"Twilock makes Night and Morning the core schedule instead of treating bedtime as one possible rule. Everyone with access gets Night, Morning, unlimited Strict Mode, Streak Repair, and deeper Insights.",advantages:"Fast setup, clear two-window model, lower current U.S. pricing, and Screen Time/app-usage data that stay on device.",drawbacks:"iPhone only, each window is capped at two hours, and new users need a subscription or eligible trial.",choose:"you want a small system that is obvious every evening rather than a general productivity suite."})}
+        <h2>1. Twilock: best for focused Night and Morning blocks</h2>
+        ${productReview({name:"Twilock",bestFor:"people whose scrolling clusters around sleep",summary:"Twilock makes Night and Morning the core schedule instead of treating bedtime as one possible rule. Everyone with access gets Night, Morning, unlimited Strict Mode, Streak Repair, and deeper Insights.",advantages:"Fast setup, clear two block model, lower current U.S. pricing, and Screen Time/app-usage data that stay on device.",drawbacks:"iPhone and iPad only, Night and Morning blocks are capped at two hours, and new users need a subscription or eligible trial.",choose:"you want a small system that is obvious every evening rather than a general productivity suite."})}
 
         <h2>2. ScreenZen — best free option</h2>
-        ${productReview({name:"ScreenZen",bestFor:"free customization",summary:"ScreenZen combines scheduled blocks, limits, open delays, interventions, strict blocking, streaks, and multi-platform availability. Its official site describes the software as completely free and donation-supported.",advantages:"No subscription, many configuration options, app and website blocking, and support for iOS, macOS, Windows, and Android.",drawbacks:"The setup surface is more complex than a two-window routine, and its breadth can take time to tune.",choose:"cost is the deciding factor and you are willing to configure the behavior you want."})}
+        ${productReview({name:"ScreenZen",bestFor:"free customization",summary:"ScreenZen combines scheduled blocks, limits, open delays, interventions, strict blocking, streaks, and multi-platform availability. Its official site describes the software as completely free and donation-supported.",advantages:"No subscription, many configuration options, app and website blocking, and support for iOS, macOS, Windows, and Android.",drawbacks:"The setup surface is more complex than a two block schedule, and its breadth can take time to tune.",choose:"cost is the deciding factor and you are willing to configure the behavior you want."})}
 
         <h2>3. Opal — best for broad automation</h2>
         ${productReview({name:"Opal",bestFor:"many rules across phone and computer",summary:"Opal offers Schedules, Sessions, Timers, Time Limits, Open Limits, Allow Only, scoring, and cross-platform apps. It can reproduce a bedtime block and also manage workday focus.",advantages:"Flexible rule types, iPhone/Mac/Android support, polished progress features, and a documented weekly Emergency Pass for Hard Mode.",drawbacks:"Pro is substantially more expensive than Twilock or Jomo at current web prices, and the system is larger than a bedtime-only use case needs.",choose:"you want one mature, broad attention system across multiple contexts and devices."})}
@@ -1329,7 +1365,7 @@ pages.push({
 
         <h2>How to choose</h2>
         <div class="verdict-grid">
-          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your unwanted use clusters around sleep.</li><li>You want two named windows and minimal setup.</li><li>You want a focused app with every feature included.</li></ul></section>
+          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your unwanted use clusters around sleep.</li><li>You want two named blocks and minimal setup.</li><li>You want a focused app with every feature included.</li></ul></section>
           <section class="verdict"><h3>Choose an alternative if…</h3><ul><li>Choose ScreenZen for a free configurable system.</li><li>Choose Opal or Jomo for many rule types.</li><li>Choose one sec for opening interventions.</li><li>Choose Screen Time for a built-in first test.</li></ul></section>
         </div>
 
@@ -1351,7 +1387,7 @@ pages.push({
           <details><summary>What is the best free nighttime app blocker?</summary><div>ScreenZen offers the broadest free third-party feature set in this comparison. Apple Screen Time is the best built-in option. Eligible legacy users keep their existing access; new users need a subscription or eligible trial.</div></details>
           <details><summary>Which blocker is hardest to bypass?</summary><div>“Strict” means different things across apps and iOS versions. Review the exact exit, emergency, uninstall, and Screen Time permission behavior before committing. Our <a href="/best-strict-app-blockers-iphone/">strict blocker guide</a> compares those differences.</div></details>
           <details><summary>Can these apps block websites as well as apps?</summary><div>Opal, Jomo, ScreenZen, one sec, Freedom, and Apple Screen Time offer website controls in at least some configurations. Twilock is positioned around the apps or categories selected with Apple’s Screen Time picker.</div></details>
-          <details><summary>Do I need to pay for a bedtime schedule?</summary><div>No. Apple Screen Time and ScreenZen provide free ways to schedule nighttime protection. Twilock subscriptions apply to new users; eligible legacy users keep their existing access.</div></details>
+          <details><summary>Do I need to pay for a bedtime schedule?</summary><div>No. Apple Screen Time and ScreenZen provide free ways to schedule nighttime blocking. Twilock subscriptions apply to new users; eligible legacy users keep their existing access.</div></details>
         </div>
       </article>
       ${articleAside()}
@@ -1367,6 +1403,7 @@ pages.push({
   type: "article",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="shell">
         ${breadcrumbs("Best strict app blockers")}
         <span class="eyebrow">Strict blocking, explained</span>
@@ -1378,7 +1415,7 @@ pages.push({
     <div class="shell article-layout">
       <article class="article-body">
         ${disclosure()}
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Choose Twilock for strict Night and Morning windows, Opal for a polished multi-rule system with a documented weekly Emergency Pass, Jomo for highly configurable strict sessions, one sec for strict blocks plus interventions, ScreenZen for free strict controls, and Freedom when cross-device locked sessions matter most.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Choose Twilock for strict Night and Morning blocks, Opal for a polished multi-rule system with a documented weekly Emergency Pass, Jomo for highly configurable strict sessions, one sec for strict blocks plus interventions, ScreenZen for free strict controls, and Freedom when cross-device locked sessions matter most.</p></div>
 
         <h2>What “strict” should mean</h2>
         <p>Strictness has several layers. A product can prevent an early exit but still let you edit a future schedule. It can protect a rule inside the app while leaving the Screen Time permission exposed in Settings. It can prevent uninstalling itself while still offering an emergency path.</p>
@@ -1391,7 +1428,7 @@ pages.push({
             <caption>Behavior described by each product’s current official sources</caption>
             <thead><tr><th scope="col">App</th><th scope="col">Active-rule protection</th><th scope="col">Emergency path</th><th scope="col">Uninstall / permission protection</th><th scope="col">Plan</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Twilock</th><td>Strict Mode protects active Night/Morning window</td><td>Timed early unlock chosen beforehand, or None; scheduled end still applies</td><td>Prevents deleting Twilock mid-session; Screen Time access can be revoked in iOS</td><td>Included with access to the complete app</td></tr>
+              <tr><th scope="row">Twilock</th><td>Strict Mode locks an active Night or Morning block</td><td>Timed early unlock chosen beforehand, or None; scheduled end still applies</td><td>Prevents deleting Twilock while a block is on; Screen Time access can be turned off in iOS</td><td>Included with access to the complete app</td></tr>
               <tr><th scope="row">Opal</th><td>Hard Mode can allow no unblocks or early exit</td><td>One Emergency Pass per week</td><td>Additional uninstall/Screen Time protections documented</td><td>Pro for No Unblocks</td></tr>
               <tr><th scope="row">Jomo</th><td>Strict Mode says rules cannot be deleted or bypassed</td><td>Depends on the Rule and unlock configuration</td><td>May require companion iOS/Shortcuts setup for Settings protection</td><td>Plus</td></tr>
               <tr><th scope="row">one sec</th><td>Strict Blocks cannot be paused or left early</td><td>Review each block before starting</td><td>Official iOS 26.4 guide documents Screen Time permission lock</td><td>Pro</td></tr>
@@ -1402,8 +1439,8 @@ pages.push({
         </div>
         <p class="quiet">iOS capabilities and exact settings can change. Test a short block with essential apps excluded before committing to a long strict session.</p>
 
-        <h2>1. Twilock — strict protection around sleep</h2>
-        ${productReview({name:"Twilock",bestFor:"strict Night and Morning windows",summary:"Every Twilock Night and Morning routine uses Strict Mode. Active settings are locked and Twilock cannot be deleted during the window. A timed early unlock can be configured beforehand, or disabled with None. Protection ends at the scheduled time; revoking Screen Time access in iOS can end it.",advantages:"Very clear use case, minimal schedule complexity, active uninstall protection, and lower current U.S. pricing than several premium competitors.",drawbacks:"Only two window types, a two-hour cap per window, iPhone only, and new users need a subscription or eligible trial.",choose:"your main bypass happens at bedtime or on waking and you do not want a general-purpose rule engine."})}
+        <h2>1. Twilock: strict blocks around sleep</h2>
+        ${productReview({name:"Twilock",bestFor:"strict Night and Morning blocks",summary:"Every Twilock Night and Morning block uses Strict Mode. Active settings are locked and Twilock cannot be deleted while the block is on. A timed early unlock can be configured beforehand, or turned off with None. A block ends at its scheduled time; turning off Screen Time access in iOS can end it.",advantages:"Very clear use case, minimal schedule complexity, active uninstall protection, and lower current U.S. pricing than several premium competitors.",drawbacks:"Strict Mode covers only Night and Morning blocks, each capped at two hours, iPhone and iPad only, and new users need a subscription or eligible trial.",choose:"your main bypass happens at bedtime or on waking and you do not want a general-purpose rule engine."})}
 
         <h2>2. Opal — strictness inside a broad system</h2>
         ${productReview({name:"Opal",bestFor:"many strict rule types",summary:"Opal’s Pro Hard Mode can run with No Unblocks, preventing an early exit or edit. Its official help center documents one Emergency Pass each week, plus additional steps for uninstall and Screen Time protection.",advantages:"Clear emergency policy, flexible Schedules and Sessions, multiple rule types, Allow Only, and cross-platform support.",drawbacks:"Higher current web price, more setup, and some foolproof configurations require additional iOS settings.",choose:"you need strict rules for work, study, bedtime, app opens, and usage limits in one product."})}
@@ -1422,7 +1459,7 @@ pages.push({
 
         <h2>Choose by the loophole you actually use</h2>
         <div class="verdict-grid">
-          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>You delete or edit the blocker during a bedtime window.</li><li>You only need Night and Morning.</li><li>You want a clear recovery path rather than a sprawling settings system.</li></ul></section>
+          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>You delete or edit the blocker during a bedtime block.</li><li>You only need Night and Morning.</li><li>You want a clear recovery path rather than a sprawling settings system.</li></ul></section>
           <section class="verdict"><h3>Choose an alternative if…</h3><ul><li>Opal: many strict rule types and a documented weekly pass.</li><li>Jomo: deep custom rules and unlocks.</li><li>one sec: strict blocks plus interventions.</li><li>ScreenZen: free strict controls.</li><li>Freedom: cross-device locked sessions.</li></ul></section>
         </div>
 
@@ -1460,6 +1497,7 @@ pages.push({
   type: "article",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="shell">
         ${breadcrumbs("Best screen time apps")}
         <span class="eyebrow">Broader iPhone roundup</span>
@@ -1481,7 +1519,7 @@ pages.push({
             <tbody>
               <tr><th scope="row">Apple Screen Time</th><td>Built-in limits and family controls</td><td class="yes">Included</td><td>Passcode / family organizer</td><td>Apple devices</td></tr>
               <tr><th scope="row">ScreenZen</th><td>Free customization</td><td class="yes">Complete software is free</td><td>Strict blocks and lock mode</td><td>iOS, macOS, Windows, Android</td></tr>
-              <tr><th scope="row">Twilock</th><td>Night and Morning windows</td><td>Existing access for eligible legacy users</td><td>Strict Mode in every routine included</td><td>iPhone</td></tr>
+              <tr><th scope="row">Twilock</th><td>Night and Morning blocks</td><td>Existing access for eligible legacy users</td><td>Strict Mode in every Night and Morning block</td><td>iPhone, iPad</td></tr>
               <tr><th scope="row">one sec</th><td>Pause before opening apps</td><td>One app</td><td>Strict Block on Pro</td><td>iOS, Android, browser, Mac</td></tr>
               <tr><th scope="row">Opal</th><td>All-day rules and polish</td><td>Limited free plan</td><td>Hard Mode on Pro</td><td>iPhone, Mac, Android</td></tr>
               <tr><th scope="row">Jomo</th><td>Flexible rule and unlock design</td><td>Limited free plan</td><td>Strict Mode on Plus</td><td>iPhone, iPad, Mac</td></tr>
@@ -1497,7 +1535,7 @@ pages.push({
         ${productReview({name:"ScreenZen",bestFor:"people who want many controls without a subscription",summary:"ScreenZen provides delays, limits, scheduled blocks, strict blocks, website blocking, streaks, and tracking while remaining donation-supported.",advantages:"Very broad free feature set, good platform coverage, many ways to tune friction, and no recurring fee for the software.",drawbacks:"The many options require more setup, and the product is less opinionated about one specific routine.",choose:"price matters and you are willing to experiment with settings."})}
 
         <h2>Twilock — best for night and morning</h2>
-        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock organizes blocking around included Night and Morning routines. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, lower current U.S. prices, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone only, two-hour caps, and not intended for arbitrary workday schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
+        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock organizes blocking around included Night and Morning blocks. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, lower current U.S. prices, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone and iPad only, two hour caps on Night and Morning blocks, and not intended for all day schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
 
         <h2>one sec — best for automatic app opens</h2>
         ${productReview({name:"one sec",bestFor:"interrupting the tap-open-scroll loop",summary:"one sec places an intervention before selected apps open. Pro expands beyond one app and adds scheduling, block sessions, strict blocks, tracking, and more intervention types.",advantages:"Distinct behavior-change mechanism, usable free test on one app, and a growing set of blockers and platform integrations.",drawbacks:"The free plan is narrow, and feature availability differs by platform.",choose:"you often notice the problem at the moment of opening an app rather than at a predictable time."})}
@@ -1540,6 +1578,7 @@ pages.push({
   description: "Why Hussain Taheri built Twilock as a focused iPhone blocker for nighttime and morning scrolling instead of another oversized productivity platform.",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("About")}
         <span class="eyebrow">Founder story</span>
@@ -1553,10 +1592,10 @@ pages.push({
         <h2>Why night and morning?</h2>
         <p>General productivity apps tend to grow toward more rules, more modes, and more analytics. Those tools can be useful, but they also ask you to design a whole system.</p>
         <p>Twilock begins with a narrower observation: for many people, unwanted scrolling is not evenly distributed across the day. It clusters before sleep, when “one minute” expands, and after waking, when the first app sets the tone for the next hour.</p>
-        <p>That led to two named windows, each capped at two hours, and a product that gets out of the way outside them.</p>
+        <p>That led to two named blocks, each capped at two hours, and a product that gets out of the way outside them.</p>
 
         <h2>Why Strict Mode?</h2>
-        <p>A block is not very useful if the same tired version of you who wants to scroll can remove it in seconds. Every routine uses Strict Mode to give more weight to the decision made earlier. Choose a timed early unlock before a window starts, or None to disable that option; every window still has a scheduled end.</p>
+        <p>A block is not very useful if the same tired version of you who wants to scroll can remove it in seconds. Every Night and Morning block uses Strict Mode to give more weight to the decision made earlier. Choose a timed early unlock before a block starts, or None to turn that option off; every block still has a scheduled end.</p>
         <p>The goal is not punishment. It is commitment: a little distance between impulse and action, applied only where you asked for it.</p>
 
         <h2>What Twilock values</h2>
@@ -1564,14 +1603,14 @@ pages.push({
           <article class="difference-item"><span class="difference-index">01</span><div><h3>Focus over feature count</h3><p>Twilock is not trying to become a task manager, calendar, timer, and wellness platform at once.</p></div></article>
           <article class="difference-item"><span class="difference-index">02</span><div><h3>Privacy in the core loop</h3><p>Your selected apps and raw Screen Time usage stay on your device.</p></div></article>
           <article class="difference-item"><span class="difference-index">03</span><div><h3>Honest trade-offs</h3><p>A two-hour cap and iPhone-only scope are constraints, not hidden weaknesses. Broader blockers fit broader needs.</p></div></article>
-          <article class="difference-item"><span class="difference-index">04</span><div><h3>Calm commitment</h3><p>The product should protect a choice without shaming the person who needed help keeping it.</p></div></article>
+          <article class="difference-item"><span class="difference-index">04</span><div><h3>Calm commitment</h3><p>The product should hold a choice in place without shaming the person who needed help keeping it.</p></div></article>
         </div>
 
         <h2>Built in Gainesville, used wherever the night scroll begins</h2>
         <p>Hussain studies computer science at the University of Florida and builds Twilock independently. Product questions, bug reports, and honest feedback are welcome at <a href="mailto:support@twilock.com">support@twilock.com</a>.</p>
         <div class="callout"><p>If Twilock is too narrow for your needs, our comparison guides say so. The point is to help you choose a boundary you can live with—not to turn every screen-time problem into a Twilock-shaped one.</p></div>
       </article>
-      ${articleAside("Twilock is an independent iPhone app built around one clear job: protect the hours before sleep and after waking.")}
+      ${articleAside("Twilock is an independent iPhone and iPad app built around one clear job: blocking distracting apps before sleep and after waking.")}
     </div>`,
   schema: [breadcrumbSchema("about", "About"), { "@type": "AboutPage", name: "About Twilock", url: `${siteUrl}/about/`, mainEntity: { "@type": "Person", name: "Hussain Taheri", affiliation: { "@type": "CollegeOrUniversity", name: "University of Florida" } } }],
 });
@@ -1579,19 +1618,20 @@ pages.push({
 pages.push({
   route: "support",
   title: "Twilock Support — Help, Purchases, and Account Deletion",
-  description: "Get accurate Twilock support for Screen Time access, app shields, subscriptions, purchase restoration, account deletion, privacy, and bug reports.",
+  description: "Get accurate Twilock support for Screen Time access, app blocks, subscriptions, purchase restoration, account deletion, privacy, and bug reports.",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Support")}
         <span class="eyebrow">Twilock support</span>
-        <h1>Help when the shield or schedule does not behave as expected.</h1>
+        <h1>Help when a block or schedule does not behave as expected.</h1>
         <p class="page-deck">Email <a href="mailto:support@twilock.com">support@twilock.com</a> for help, bug reports, or feedback. We aim to reply within a few days.</p>
       </div>
     </header>
     <div class="reading-shell">
       <div class="support-grid">
-        <section class="support-card"><h2>Screen Time access</h2><p>Open iPhone Settings → Screen Time and confirm Twilock has access. Then check that your chosen apps are still selected and that the current time is inside your configured window.</p></section>
+        <section class="support-card"><h2>Screen Time access</h2><p>Open iPhone Settings → Screen Time and confirm Twilock has access. Then check that your chosen apps are still selected and that the current time is inside a scheduled block.</p></section>
         <section class="support-card"><h2>Cancel or change your subscription</h2><p>Apple manages subscriptions. Open iPhone Settings → your name → Subscriptions, choose Twilock, and update or cancel the plan there.</p></section>
         <section class="support-card"><h2>Restore a purchase</h2><p>Open Twilock’s paywall on the device using the same Apple Account and choose Restore Purchases.</p></section>
         <section class="support-card"><h2>Delete your account</h2><p>Open Twilock → Settings → Delete Account. This permanently removes your profile, synced progress, and friend connections from Twilock’s servers.</p></section>
@@ -1600,15 +1640,15 @@ pages.push({
         <div class="article-body">
           <h2>Before emailing support</h2>
           <p>Include what you were doing, what you expected, and what happened instead. If safe to share, attach a screenshot. Twilock’s in-app support email can include non-sensitive diagnostics that help identify the app version and schedule state.</p>
-          <h3>The shield is not appearing</h3>
-          <ul><li>Confirm the selected window is currently active.</li><li>Confirm the affected app is still selected.</li><li>Check Screen Time access in iPhone Settings.</li><li>Open Twilock once after an iOS update or device restart.</li></ul>
+          <h3>The block screen is not appearing</h3>
+          <ul><li>Confirm the block is on right now.</li><li>Confirm the affected app is still selected.</li><li>Check Screen Time access in iPhone Settings.</li><li>Open Twilock once after an iOS update or device restart.</li></ul>
           <h3>I need access during Strict Mode</h3>
-          <p>If you configured an early unlock timer before the window started, use the early unlock option shown inside Twilock and wait for the timer. Choosing None disables timed early unlock. The window still ends at its scheduled time. Revoking Screen Time access in iOS can end protection. Support cannot remotely bypass an active iPhone Screen Time shield.</p>
+          <p>If you configured an early unlock timer before the block started, use the early unlock option shown inside Twilock and wait for the timer. Choosing None turns timed early unlock off. The block still ends at its scheduled time. Turning off Screen Time access in iOS can end a block. Support cannot remotely end an active block.</p>
           <h3>Privacy questions</h3>
           <p>Read the <a href="/privacy/">Twilock Privacy Policy</a>. Questions about privacy or your data can also be sent to <a href="mailto:support@twilock.com">support@twilock.com</a>, the address in the published policy.</p>
           <h3>Billing and refunds</h3>
           <p>Apple processes Twilock purchases. Use <a href="https://reportaproblem.apple.com/">Apple’s Report a Problem service</a> for refund requests.</p>
-          <div class="final-cta"><span class="kicker">Still stuck?</span><h2>Email Twilock support.</h2><p>Tell us what happened and we will help you work through it.</p><a class="app-store-button" href="mailto:support@twilock.com"><span class="store-copy"><small>Contact</small><strong>support@twilock.com</strong></span></a></div>
+          <div class="final-cta"><span class="kicker">Still stuck?</span><h2>Email Twilock support.</h2><p>Tell us what happened and we will help you work through it.</p><a class="pill-button" href="mailto:support@twilock.com">Email support@twilock.com</a></div>
         </div>
       </section>
     </div>`,
@@ -1622,6 +1662,7 @@ pages.push({
   bodyClass: "legal-page",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Privacy Policy")}
         <span class="eyebrow">Legal</span>
@@ -1693,6 +1734,7 @@ pages.push({
   bodyClass: "legal-page",
   body: `
     <header class="page-hero">
+      ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Terms of Use")}
         <span class="eyebrow">Legal</span>
@@ -1758,7 +1800,7 @@ const build = async () => {
   await copyFile(path.join(projectDir, "assets/twilock-icon-2026.png"), path.join(distDir, "assets/twilock-icon-2026.png"));
   await copyFile(path.join(projectDir, "assets/twilock-favicon.png"), path.join(distDir, "assets/twilock-favicon.png"));
   await copyFile(path.join(projectDir, "assets/twilock-invite-preview-blue-20261105.png"), path.join(distDir, "assets/twilock-invite-preview-blue-20261105.png"));
-  for (const folder of ["luno", "fonts"]) {
+  for (const folder of ["luno", "screens", "fonts"]) {
     await mkdir(path.join(distDir, "assets", folder), { recursive: true });
     for (const file of await readdir(path.join(projectDir, "assets", folder))) {
       await copyFile(path.join(projectDir, "assets", folder, file), path.join(distDir, "assets", folder, file));
@@ -1768,12 +1810,12 @@ const build = async () => {
   const manifest = {
     name: "Twilock: Screen Time Control",
     short_name: "Twilock",
-    description: "Protect the hours before sleep and after waking.",
+    description: "Block distracting apps before sleep and after waking.",
     start_url: "/",
     display: "browser",
     background_color: "#000000",
     theme_color: "#000000",
-    icons: [{ src: appIconUrl, sizes: "1024x1024", type: "image/png", purpose: "any maskable" }],
+    icons: [{ src: appIconUrl, sizes: "512x512", type: "image/png", purpose: "any" }],
   };
   await writeDeploymentFile("site.webmanifest", `${JSON.stringify(manifest, null, 2)}\n`);
 
@@ -1799,7 +1841,7 @@ Sitemap: ${siteUrl}/sitemap.xml
     route: "404",
     title: "Page Not Found — Twilock",
     description: "The requested Twilock page could not be found.",
-    body: `<section class="page-hero"><div class="reading-shell"><img class="notfound-luno" src="/assets/luno/thinking.webp" width="534" height="640" alt="" loading="lazy"><span class="eyebrow">404</span><h1>This page drifted past its window.</h1><p class="page-deck">The link may be old or mistyped. Head back to Twilock or browse the current guides.</p><div class="hero-actions"><a class="app-store-button" href="/"><span class="store-copy"><small>Return to</small><strong>Twilock home</strong></span></a><a class="text-link" href="/best-nighttime-app-blockers/">Browse guides</a></div></div></section>`,
+    body: `<section class="page-hero">${pageSky}<div class="reading-shell"><img class="notfound-luno" src="/assets/luno/thinking.webp" width="528" height="640" alt="" loading="lazy"><span class="eyebrow">404</span><h1>This page drifted off.</h1><p class="page-deck">The link may be old or mistyped. Head back to Twilock or browse the current guides.</p><div class="hero-actions"><a class="pill-button" href="/">Back to Twilock home</a><a class="text-link" href="/best-nighttime-app-blockers/">Browse guides</a></div></div></section>`,
     schema: [],
   }).replace('content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"', 'content="noindex,follow"');
   await writeDeploymentFile("404.html", notFound);

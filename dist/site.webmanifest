@@ -1,17 +1,17 @@
 {
   "name": "Twilock: Screen Time Control",
   "short_name": "Twilock",
-  "description": "Protect the hours before sleep and after waking.",
+  "description": "Block distracting apps before sleep and after waking.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "/assets/twilock-icon-2026.png?v=307c840e35",
-      "sizes": "1024x1024",
+      "src": "/assets/twilock-icon-2026.png?v=1fd6b09d81",
+      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
