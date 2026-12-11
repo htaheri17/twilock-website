@@ -295,18 +295,6 @@ const homeBody = `
     </div>
   </section>
 
-  <section class="section-tight screens-section" aria-labelledby="screens-title">
-    <div class="shell">
-      <div class="section-heading centered"><span class="kicker">Inside the app</span><h2 id="screens-title">Your night, at a glance.</h2><p>Real screens from Twilock 1.4.0, in light and dark mode. The app follows your iPhone or iPad.</p></div>
-      <div class="screen-row" role="list">
-        <figure class="screen-shot" role="listitem"><img src="/assets/screens/home-tonight.webp" width="540" height="1173" alt="Twilock Home at night: Luno sitting on a hill, tonight's Night block starts at 9:30 PM with Strict Mode on" loading="lazy"><figcaption>Home shows your next block and when it starts.</figcaption></figure>
-        <figure class="screen-shot" role="listitem"><img src="/assets/screens/blocking-now.webp" width="540" height="1173" alt="Twilock while blocking: apps blocked for another 1 hour 49 minutes, back at 11:30 PM" loading="lazy"><figcaption>While a block is on, you see exactly when your apps come back.</figcaption></figure>
-        <figure class="screen-shot" role="listitem"><img src="/assets/screens/block-screen.webp" width="540" height="1173" alt="The screen a blocked app shows: Take a Breath. You are trying to sleep. This can wait until morning." loading="lazy"><figcaption>A blocked app shows a calm reminder instead of the feed.</figcaption></figure>
-        <figure class="screen-shot" role="listitem"><img src="/assets/screens/insights.webp" width="540" height="1173" alt="Twilock Insights: hours blocked, nights blocked, opens stopped and streak" loading="lazy"><figcaption>Insights count the hours and nights you got back.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <section class="section-tight privacy-section" aria-labelledby="privacy-summary-title">
     <div class="shell privacy-summary">
       <div class="privacy-summary-copy">
@@ -1799,7 +1787,7 @@ const build = async () => {
   await copyFile(path.join(projectDir, "assets/twilock-favicon.png"), path.join(distDir, "assets/twilock-favicon.png"));
   await copyFile(path.join(projectDir, "assets/app-store-badge.svg"), path.join(distDir, "assets/app-store-badge.svg"));
   await copyFile(path.join(projectDir, "assets/twilock-invite-preview-blue-20261105.png"), path.join(distDir, "assets/twilock-invite-preview-blue-20261105.png"));
-  for (const folder of ["luno", "screens", "fonts"]) {
+  for (const folder of ["luno", "fonts"]) {
     await mkdir(path.join(distDir, "assets", folder), { recursive: true });
     for (const file of await readdir(path.join(projectDir, "assets", folder))) {
       await copyFile(path.join(projectDir, "assets", folder, file), path.join(distDir, "assets", folder, file));

@@ -103,7 +103,7 @@ for (const relative of htmlFiles) {
     const attrs = match[1];
     const src = attrs.match(/src="([^"]+)"/)?.[1];
     const imagePath = src?.split("?")[0];
-    if (imagePath !== "/assets/twilock-icon-2026.png" && imagePath !== "/assets/app-store-badge.svg" && !/^\/assets\/(luno|screens)\/[a-z-]+\.webp$/.test(imagePath || "")) fail(`${label}: unapproved image source ${src || "missing"}`);
+    if (imagePath !== "/assets/twilock-icon-2026.png" && imagePath !== "/assets/app-store-badge.svg" && !/^\/assets\/luno\/[a-z]+\.webp$/.test(imagePath || "")) fail(`${label}: unapproved image source ${src || "missing"}`);
     if (!/\bwidth="\d+"/.test(attrs) || !/\bheight="\d+"/.test(attrs)) fail(`${label}: image missing intrinsic dimensions`);
     if (!/\balt="[^"]*"/.test(attrs)) fail(`${label}: image missing alt text`);
   }
