@@ -75,8 +75,6 @@ const routes = [
   "terms",
 ];
 
-const appleLogo = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 6.02.5 7.19-.55 1.44-1.26 2.87-2.55 4.02zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>`;
-
 const skyHills = `<svg class="hero-hills" viewBox="0 0 1000 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="hill-far" d="M0 80 C 200 20, 380 30, 560 70 S 880 40, 1000 60 L1000 170 L0 170Z"/>
         <path class="hill-near" d="M0 120 C 220 70, 420 60, 520 78 C 640 100, 820 80, 1000 105 L1000 170 L0 170Z"/>
@@ -88,9 +86,7 @@ const pageSky = `<div class="page-sky" aria-hidden="true"><div class="hero-stars
 const appStoreButton = (compact = false) => compact
   ? `<a class="nav-get" href="${appStoreUrl}" aria-label="Get Twilock on the App Store">Get the app</a>`
   : `
-  <a class="app-store-button" href="${appStoreUrl}" aria-label="Download Twilock on the App Store">
-    ${appleLogo}<span class="store-copy"><small>Download on the</small><strong>App Store</strong></span>
-  </a>`;
+  <a class="app-store-button" href="${appStoreUrl}"><img src="/assets/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>`;
 
 const canonicalFor = (route) => `${siteUrl}/${route ? `${route}/` : ""}`;
 
@@ -1799,6 +1795,7 @@ const build = async () => {
   await mkdir(path.join(distDir, "assets"), { recursive: true });
   await copyFile(path.join(projectDir, "assets/twilock-icon-2026.png"), path.join(distDir, "assets/twilock-icon-2026.png"));
   await copyFile(path.join(projectDir, "assets/twilock-favicon.png"), path.join(distDir, "assets/twilock-favicon.png"));
+  await copyFile(path.join(projectDir, "assets/app-store-badge.svg"), path.join(distDir, "assets/app-store-badge.svg"));
   await copyFile(path.join(projectDir, "assets/twilock-invite-preview-blue-20261105.png"), path.join(distDir, "assets/twilock-invite-preview-blue-20261105.png"));
   for (const folder of ["luno", "screens", "fonts"]) {
     await mkdir(path.join(distDir, "assets", folder), { recursive: true });

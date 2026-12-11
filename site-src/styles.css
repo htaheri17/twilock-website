@@ -402,50 +402,20 @@ a {
 /* ---------- App Store badge (Apple's black badge) and the nav button ---------- */
 
 .app-store-button {
-  display: inline-flex;
-  min-height: 54px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 8px 20px 8px 15px;
-  border: 1px solid #a6a6a6;
-  border-radius: 12px;
-  background: #000000;
-  color: #ffffff;
-  line-height: 1.04;
-  text-decoration: none;
+  display: inline-block;
+  line-height: 0;
+  border-radius: 9px;
   transition: transform 160ms ease;
 }
 
 .app-store-button:hover {
   transform: translateY(-2px);
-  color: #ffffff;
 }
 
-.app-store-button svg {
-  width: 26px;
-  height: 26px;
-  flex: none;
-  fill: #ffffff;
-}
-
-.app-store-button .store-copy {
-  display: grid;
-  gap: 2px;
-  text-align: left;
-}
-
-.app-store-button small {
-  color: #ffffff;
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-.app-store-button strong {
-  font-size: 1.32rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+/* Apple's official badge, unmodified; Apple asks for at least 40 px tall */
+.app-store-button img {
+  width: auto;
+  height: 54px;
 }
 
 .pill-button {
@@ -1585,8 +1555,8 @@ p {
   font-size: 0.88rem;
 }
 
-.article-aside .app-store-button {
-  width: 100%;
+.article-aside .app-store-button img {
+  height: 46px;
 }
 
 .direct-answer,
