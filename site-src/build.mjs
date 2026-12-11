@@ -180,6 +180,7 @@ const footer = () => `
         <div class="footer-column"><h2>Company</h2><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
       </div>
       <div class="footer-bottom"><span>© <span data-current-year>2026</span> Twilock. Built by Hussain Taheri.</span><span>Twilock is not affiliated with Apple or the products compared on this site.</span></div>
+      <p class="footer-legal">Apple, the Apple logo, iPhone, and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Other product names are trademarks of their respective owners.</p>
     </div>
   </footer>`;
 
@@ -210,6 +211,7 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${cleanTitle}</title>
   <meta name="description" content="${cleanDescription}">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -429,7 +431,7 @@ const softwareSchema = {
   name: "Twilock: Screen Time Control",
   operatingSystem: "iOS 16.0 or later, iPadOS 16.0 or later",
   applicationCategory: "UtilitiesApplication",
-  description: "An iPhone and iPad app blocker focused on the hours before sleep and after waking, with Strict Mode in every Night and Morning block.",
+  description: "An app blocker for iPhone and iPad focused on the hours before sleep and after waking, with Strict Mode in every Night and Morning block.",
   url: `${siteUrl}/`,
   installUrl: appStoreUrl,
   image: `${siteUrl}${appIconUrl}`,
@@ -1606,7 +1608,7 @@ pages.push({
         <p>Hussain studies computer science at the University of Florida and builds Twilock independently. Product questions, bug reports, and honest feedback are welcome at <a href="mailto:support@twilock.com">support@twilock.com</a>.</p>
         <div class="callout"><p>If Twilock is too narrow for your needs, our comparison guides say so. The point is to help you choose a boundary you can live with—not to turn every screen-time problem into a Twilock-shaped one.</p></div>
       </article>
-      ${articleAside("Twilock is an independent iPhone and iPad app built around one clear job: blocking distracting apps before sleep and after waking.")}
+      ${articleAside("Twilock is an independent app for iPhone and iPad built around one clear job: blocking distracting apps before sleep and after waking.")}
     </div>`,
   schema: [breadcrumbSchema("about", "About"), { "@type": "AboutPage", name: "About Twilock", url: `${siteUrl}/about/`, mainEntity: { "@type": "Person", name: "Hussain Taheri", affiliation: { "@type": "CollegeOrUniversity", name: "University of Florida" } } }],
 });

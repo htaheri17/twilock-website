@@ -1764,6 +1764,13 @@ p {
   gap: 16px;
 }
 
+.footer-legal {
+  margin: 14px 0 0;
+  color: var(--quiet);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
 .footer-brand p,
 .footer-note {
   color: var(--quiet);
