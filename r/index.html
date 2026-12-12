@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UtQRRjiuMljRp8hsxcNE5bfeHsMdymzWrcLl7n0InyE='; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#050909">
+  <title>A friend sent you Twilock</title>
+  <meta name="description" content="Get Twilock and use your friend's code for 50% off your first year.">
+  <meta property="og:title" content="A friend sent you Twilock">
+  <meta property="og:description" content="Use your friend's code for 50% off your first year of Twilock.">
+  <meta property="og:image" content="https://twilock.com/assets/twilock-icon-2026.png?v=307c840e35">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:url" content="https://twilock.com/r/">
+  <link rel="icon" href="/assets/twilock-favicon.png?v=307c840e35" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    body { min-height: 100svh; }
+    body::before { height: 100svh; }
+    main { overflow: visible; width: min(100% - 3rem, 29rem); margin: 0 auto; padding: clamp(2rem, 7vh, 5rem) 0 2rem; }
+    .welcome { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .luno { width: 5.25rem; }
+    h1 { margin: 0; font: 700 clamp(2.5rem, 9vw, 3.75rem)/1.04 var(--display); letter-spacing: -.055em; text-wrap: balance; }
+    p { margin: 1rem 0; color: var(--muted); line-height: 1.6; }
+    strong { color: var(--text); }
+    [hidden] { display: none !important; }
+    .code-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 .5rem; padding: .9rem 1rem .9rem 1.25rem; border: 1px solid var(--line-strong); border-radius: 14px; background: rgb(var(--fg-rgb) / 0.04); }
+    .code { font: 700 clamp(1.6rem, 7vw, 2.1rem)/1.1 var(--display); letter-spacing: .08em; color: var(--text); user-select: all; -webkit-user-select: all; }
+    .copy { flex: none; min-width: 5.5rem; padding: .7rem 1rem; border: 1px solid var(--line-strong); border-radius: 10px; background: rgb(var(--fg-rgb) / 0.08); color: var(--text); font: 600 1rem/1 var(--body); cursor: pointer; }
+    .copy:hover { background: rgb(var(--fg-rgb) / 0.14); }
+    .copy:focus-visible, .get:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .status { min-height: 1.4em; margin: 0; font-size: .95rem; color: var(--quiet); }
+    .get { display: inline-block; margin: 1rem 0 0; padding: .95rem 1.6rem; border-radius: 12px; background: var(--button); color: var(--button-text); font: 700 1.1rem/1 var(--display); text-decoration: none; }
+    .get:hover { background: var(--button-strong); }
+    .steps { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="welcome">
+      <a class="brand" href="/"><img src="/assets/twilock-icon-2026.png?v=307c840e35" width="32" height="32" alt="">Twilock</a>
+      <img class="luno" src="/assets/luno/waving.webp" width="561" height="640" alt="">
+    </div>
+    <h1>A friend sent you Twilock</h1>
+    <div id="with-code" hidden>
+      <p>Your friend's code gives you <strong>50% off your first year</strong>.</p>
+      <div class="code-row">
+        <span class="code" id="code-value"></span>
+        <button class="copy" id="copy" type="button">Copy</button>
+      </div>
+      <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+    <p id="no-code">Twilock blocks the apps you scroll at night. A friend's code gives you <strong>50% off your first year</strong>.</p>
+    <a class="get" href="https://apps.apple.com/us/app/id6786474238" rel="noreferrer">Get Twilock</a>
+    <p class="steps">Open the app and tap <strong>'Have a friend's code?'</strong></p>
+  </main>
+  <script>
+    (function () {
+      var ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+      function normalize(input) {
+        if (typeof input !== "string") return null;
+        var compact = input.toUpperCase().replace(/[\s-]/g, "");
+        if (compact.length !== 7) return null;
+        for (var i = 0; i < compact.length; i++) {
+          if (ALPHABET.indexOf(compact.charAt(i)) === -1) return null;
+        }
+        return compact.slice(0, 4) + "-" + compact.slice(4);
+      }
+      var code = null;
+      try {
+        // Match ReferralLink's single query item. A literal plus is not a space.
+        var query = window.location.search.slice(1);
+        if (!query.includes("&") && !window.location.href.includes("#")) {
+          var parts = query.split("=");
+          if (parts.length === 2 && decodeURIComponent(parts[0]) === "c") {
+            code = normalize(decodeURIComponent(parts[1]));
+          }
+        }
+      } catch (e) { code = null; }
+      if (!code) return;
+      document.getElementById("code-value").textContent = code;
+      document.getElementById("with-code").hidden = false;
+      document.getElementById("no-code").hidden = true;
+      var button = document.getElementById("copy");
+      var status = document.getElementById("copy-status");
+      function done(ok) {
+        button.textContent = ok ? "Copied" : "Copy";
+        status.textContent = ok ? "Code copied" : "Press and hold the code to copy it";
+        if (ok) setTimeout(function () { button.textContent = "Copy"; }, 2000);
+      }
+      function fallback() {
+        var field = document.createElement("textarea");
+        field.value = code;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(field);
+        done(ok);
+      }
+      button.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () { done(true); }, fallback);
+        } else {
+          fallback();
+        }
+      });
+    })();
+  
+</script>
+</body>
+</html>

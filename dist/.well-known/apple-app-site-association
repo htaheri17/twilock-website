@@ -8,6 +8,11 @@
             "/": "/i/",
             "?": { "t": "????????-????-4???-????-????????????" },
             "comment": "Personal friend invitations. Twilock validates the full token before showing an invite."
+          },
+          {
+            "/": "/r/",
+            "?": { "c": "*" },
+            "comment": "Friend referral codes. Twilock validates the code before using it."
           }
         ]
       }
