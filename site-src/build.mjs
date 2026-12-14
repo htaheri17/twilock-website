@@ -19,6 +19,12 @@ const iconVersion = createHash("sha256")
 const appIconUrl = `/assets/twilock-icon-2026.png?v=${iconVersion}`;
 const faviconUrl = `/assets/twilock-favicon.png?v=${iconVersion}`;
 const appStoreUrl = "https://apps.apple.com/us/app/twilock-screen-time-control/id6786474238";
+// One pooled App Store campaign link for the two bedtime guides, so App Analytics can count them together.
+const guideStoreUrl = "https://apps.apple.com/app/apple-store/id6786474238?pt=129066947&amp;ct=rg26guide&amp;mt=8";
+const defaultSmartBanner = "app-id=6786474238";
+const guideSmartBanner = "app-id=6786474238, affiliate-data=pt=129066947&amp;ct=rg26guide";
+const guideReviewDate = "December 13, 2026";
+const guideReviewIsoDate = "2026-12-13";
 const checkedDate = "August 31, 2026";
 const productCheckedDate = "December 11, 2026";
 const productIsoDate = "2026-12-11";
@@ -83,10 +89,10 @@ const skyHills = `<svg class="hero-hills" viewBox="0 0 1000 170" preserveAspectR
 
 const pageSky = `<div class="page-sky" aria-hidden="true"><div class="hero-stars"></div>${skyHills}</div>`;
 
-const appStoreButton = (compact = false) => compact
-  ? `<a class="nav-get" href="${appStoreUrl}" aria-label="Get Twilock on the App Store">Get the app</a>`
+const appStoreButton = (compact = false, storeUrl = appStoreUrl) => compact
+  ? `<a class="nav-get" href="${storeUrl}" aria-label="Get Twilock on the App Store">Get the app</a>`
   : `
-  <a class="app-store-button" href="${appStoreUrl}"><img src="/assets/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>`;
+  <a class="app-store-button" href="${storeUrl}"><img src="/assets/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>`;
 
 const canonicalFor = (route) => `${siteUrl}/${route ? `${route}/` : ""}`;
 
@@ -98,12 +104,12 @@ const breadcrumbSchema = (route, label) => ({
   ],
 });
 
-const articleSchema = (route, headline, description, date = isoDate) => ({
+const articleSchema = (route, headline, description, date = isoDate, modified = productIsoDate) => ({
   "@type": "Article",
   headline,
   description,
   datePublished: date,
-  dateModified: productIsoDate,
+  dateModified: modified,
   mainEntityOfPage: canonicalFor(route),
   author: { "@type": "Person", name: "Hussain Taheri", url: `${siteUrl}/about/` },
   publisher: { "@type": "Organization", name: "Twilock", url: `${siteUrl}/` },
@@ -120,17 +126,17 @@ const disclosure = () => `
     <p>Twilock product details updated ${productCheckedDate}. Competitor details were last reviewed ${checkedDate}; check each linked source for changes.</p>
   </aside>`;
 
-const articleAside = (copy = "Twilock focuses on the hours around sleep, with Strict Mode in every Night and Morning block.") => `
+const articleAside = (copy = "Twilock focuses on the hours around sleep, with Strict Mode in every Night and Morning block.", storeUrl = appStoreUrl) => `
   <aside class="article-aside" aria-label="About Twilock">
     <img class="aside-luno" src="/assets/luno/holdinglock.webp" width="508" height="640" alt="" loading="lazy">
     <div>
       <h2>Block tonight’s scroll.</h2>
       <p>${copy}</p>
     </div>
-    ${appStoreButton()}
+    ${appStoreButton(false, storeUrl)}
   </aside>`;
 
-const nav = (route) => {
+const nav = (route, storeUrl = appStoreUrl) => {
   const link = (href, label, activeRoutes = []) => `<a class="nav-link" href="${href}"${activeRoutes.includes(route) ? ' aria-current="page"' : ""}>${label}</a>`;
   return `
     <header class="site-header">
@@ -141,7 +147,7 @@ const nav = (route) => {
           ${link("/twilock-vs-opal/", "Compare", ["twilock-vs-opal"])}
           ${link("/best-nighttime-app-blockers/", "Guides", ["how-to-block-apps-on-iphone", "how-to-limit-screen-time-on-iphone", "app-limits-not-working-iphone", "block-social-media-at-night-iphone", "stop-doomscrolling-at-night-iphone", "make-iphone-screen-time-harder-to-bypass", "stop-checking-phone-first-thing-morning", "best-nighttime-app-blockers", "best-strict-app-blockers-iphone", "best-screen-time-apps-iphone"])}
           ${link("/about/", "About", ["about"])}
-          ${appStoreButton(true)}
+          ${appStoreButton(true, storeUrl)}
         </nav>
         <details class="mobile-nav">
           <summary>Menu</summary>
@@ -160,14 +166,14 @@ const nav = (route) => {
             <a href="/best-screen-time-apps-iphone/">Screen time app guide</a>
             <a href="/about/">About</a>
             <a href="/support/">Support</a>
-            ${appStoreButton()}
+            ${appStoreButton(false, storeUrl)}
           </nav>
         </details>
       </div>
     </header>`;
 };
 
-const footer = () => `
+const footer = (storeUrl = appStoreUrl) => `
   <footer class="site-footer">
     <div class="shell">
       <div class="footer-grid">
@@ -175,7 +181,7 @@ const footer = () => `
           <a class="brand" href="/"><img src="${appIconUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
           <p>A focused app blocker for iPhone and iPad, for the hours before sleep and after waking.</p>
         </div>
-        <div class="footer-column"><h2>Product</h2><a href="/#how-it-works">How it works</a><a href="/#strict-mode">Strict Mode</a><a href="/#pricing">Pricing</a><a href="${appStoreUrl}">App Store</a></div>
+        <div class="footer-column"><h2>Product</h2><a href="/#how-it-works">How it works</a><a href="/#strict-mode">Strict Mode</a><a href="/#pricing">Pricing</a><a href="${storeUrl}">App Store</a></div>
         <div class="footer-column"><h2>Learn</h2><a href="/how-to-block-apps-on-iphone/">Block apps on iPhone</a><a href="/how-to-limit-screen-time-on-iphone/">Limit screen time on iPhone</a><a href="/app-limits-not-working-iphone/">Fix App Limits</a><a href="/block-social-media-at-night-iphone/">Block social media at night</a><a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a><a href="/make-iphone-screen-time-harder-to-bypass/">Strengthen Screen Time</a><a href="/stop-checking-phone-first-thing-morning/">Start the morning offline</a><a href="/best-nighttime-app-blockers/">Nighttime app blockers</a><a href="/best-screen-time-apps-iphone/">Screen time apps</a></div>
         <div class="footer-column"><h2>Company</h2><a href="/about/">About</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
       </div>
@@ -184,7 +190,7 @@ const footer = () => `
     </div>
   </footer>`;
 
-const renderPage = ({ route, title, description, body, type = "website", schema = [], bodyClass = "" }) => {
+const renderPage = ({ route, title, description, body, type = "website", schema = [], bodyClass = "", storeUrl = appStoreUrl, smartBanner = defaultSmartBanner }) => {
   const canonical = canonicalFor(route);
   const cleanTitle = cleanUserCopy(title);
   const cleanDescription = cleanUserCopy(description);
@@ -201,9 +207,9 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
   const visiblePage = cleanVisibleMarkup(`
   <div class="intro" aria-hidden="true"><img src="${appIconUrl}" width="512" height="512" alt=""></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  ${nav(route)}
+  ${nav(route, storeUrl)}
   <main id="main-content">${body}</main>
-  ${footer()}`);
+  ${footer(storeUrl)}`);
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -215,7 +221,7 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
-  <meta name="apple-itunes-app" content="app-id=6786474238">
+  <meta name="apple-itunes-app" content="${smartBanner}">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${faviconUrl}" type="image/png">
   <link rel="apple-touch-icon" href="${appIconUrl}">
@@ -868,7 +874,9 @@ pages.push({
   title: "How to Block Social Media at Night on iPhone",
   description: "A practical, step-by-step guide to blocking social media at night on iPhone using Screen Time or a dedicated app blocker—without blocking essentials.",
   type: "article",
-  lastmod: semrushGuideIsoDate,
+  lastmod: guideReviewIsoDate,
+  storeUrl: guideStoreUrl,
+  smartBanner: guideSmartBanner,
   body: `
     <header class="page-hero">
       ${pageSky}
@@ -877,7 +885,7 @@ pages.push({
         <span class="eyebrow">Practical iPhone guide</span>
         <h1>How to block social media at night on iPhone without losing essential access</h1>
         <p class="page-deck">Start with the smallest schedule you will keep. Block the apps that actually pull you in, leave essential tools available, and decide your escape rule before the block begins.</p>
-        <div class="page-meta"><span>By Hussain Taheri</span><span>Updated ${productCheckedDate}</span><span>7 minute read</span></div>
+        <div class="page-meta"><span>By Hussain Taheri</span><span>Updated ${guideReviewDate}</span><span>7 minute read</span></div>
       </div>
     </header>
     <div class="shell article-layout">
@@ -891,6 +899,7 @@ pages.push({
         <p>If your first rule blocks everything from dinner until morning, you are more likely to dismantle it the first time you need a boarding pass, a two-factor code, or directions. Start narrower.</p>
 
         <h2>Option 1: use Apple Screen Time</h2>
+        <p>The steps below are for iOS 26. On iOS 27, Apple’s guide uses <strong>Screen Time Schedule</strong> and <strong>Time Allowances</strong> instead, and every Apple device you use needs version 27 or later. If your settings look different, check which version you have.</p>
         <h3>Use Downtime for a broad nightly schedule</h3>
         <ol><li>Open <strong>Settings</strong> and choose <strong>Screen Time</strong>.</li><li>Turn on App &amp; Website Activity if it is not already enabled.</li><li>Choose <strong>Downtime</strong>, then set a schedule for the period you want blocked.</li><li>Review <strong>Always Allowed</strong> and keep essential communication, navigation, health, and authentication tools available.</li><li>Use <strong>Block at Downtime</strong> if you want the limit enforced rather than shown as a reminder.</li></ol>
         <h3>Use App Limits for selected categories or apps</h3>
@@ -899,7 +908,10 @@ pages.push({
 
         <h2>Option 2: use a dedicated nighttime blocker</h2>
         <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built specifically around a Night block, with a Morning block and unlimited Strict Mode included.</p>
-        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop.</li><li>Set a Night block of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>If you keep editing or deleting the rule while it is active, consider Strict Mode.</li></ol>
+        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop.</li><li>Set a Night block of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>Before the first night, choose your early unlock wait. Every Twilock block uses Strict Mode, so once a block starts it stays on until it ends.</li></ol>
+        <h3>What if you want the feed back one minute in?</h3>
+        <p>Decide that before the night starts, not in bed. Try your iPhone’s free schedule first. On iOS 27, check Screen Time Schedule and which Time Allowance categories are available during your reading time. On iOS 26, turn on Block at Downtime and keep your reading app in Always Allowed. Then open both apps and see what happens.</p>
+        <p>If you still tap through, choose in advance how long you would have to wait to change your mind. In Twilock, select the feeds, leave your reading app and its category unselected, and set a 15 minute Night block with a 10 minute early unlock wait. One minute in, start the unlock timer and confirm it. Ten minutes later, open Twilock to unblock your apps. At most you get four minutes back. Start it five minutes in and the wait can no longer finish before the block ends, so Twilock doesn’t offer it and the block runs to its end. <a href="/make-iphone-screen-time-harder-to-bypass/#timing">Try the timing with your own block</a>. You still control Screen Time permission in iPhone Settings, and full access needs a subscription.</p>
         <p>Other apps can also do this with general-purpose schedules. See our <a href="/best-nighttime-app-blockers/">nighttime app blocker comparison</a> if you need cross-platform support, more schedules, or a free strict option.</p>
 
         <h2>Close the common loopholes</h2>
@@ -942,11 +954,11 @@ pages.push({
         </div>
 
         <h2>Sources</h2>
-        <ul class="source-list"><li><a href="https://support.apple.com/en-us/108806">Apple: Use Screen Time on iPhone and iPad</a> — current Downtime, App Limits, and Always Allowed guidance.</li><li><a href="${appStoreUrl}">Twilock on the App Store</a> — current feature scope, compatibility, and pricing.</li></ul>
+        <ul class="source-list"><li><a href="https://support.apple.com/en-us/108806">Apple: Use Screen Time on iPhone and iPad</a> — current Downtime, App Limits, and Always Allowed guidance.</li><li><a href="${guideStoreUrl}">Twilock on the App Store</a> — current feature scope, compatibility, and pricing.</li></ul>
       </article>
-      ${articleAside("Twilock gives nighttime blocking a simple home: one Night block, the apps you choose, and Strict Mode while it is on.")}
+      ${articleAside("Twilock gives nighttime blocking a simple home: one Night block, the apps you choose, and Strict Mode while it is on.", guideStoreUrl)}
     </div>`,
-  schema: [articleSchema(nightGuideRoute, "How to Block Social Media at Night on iPhone", "A practical guide to scheduling nighttime social-media blocks on iPhone while keeping essential apps available."), breadcrumbSchema(nightGuideRoute, "Block social media at night")],
+  schema: [articleSchema(nightGuideRoute, "How to Block Social Media at Night on iPhone", "A practical guide to scheduling nighttime social-media blocks on iPhone while keeping essential apps available.", isoDate, guideReviewIsoDate), breadcrumbSchema(nightGuideRoute, "Block social media at night")],
 });
 
 const doomscrollingGuideRoute = "stop-doomscrolling-at-night-iphone";
@@ -1063,39 +1075,73 @@ pages.push({
 const harderScreenTimeRoute = "make-iphone-screen-time-harder-to-bypass";
 pages.push({
   route: harderScreenTimeRoute,
-  title: "How to Make iPhone Screen Time Harder to Bypass",
-  description: "Make iPhone Screen Time harder to bypass with Block at Downtime, a passcode, careful exceptions, and an honest understanding of its limits.",
+  title: "Keep Ignoring Screen Time? Make It Harder to Bypass on iPhone",
+  description: "Try Apple’s free Screen Time settings first on iOS 27 or iOS 26, then test how soon you could get a feed back if you change your mind during a Twilock block.",
   type: "article",
-  lastmod: newGuideIsoDate,
+  lastmod: guideReviewIsoDate,
+  storeUrl: guideStoreUrl,
+  smartBanner: guideSmartBanner,
   body: `
     <header class="page-hero">
       ${pageSky}
       <div class="reading-shell">
         ${breadcrumbs("Make Screen Time harder to bypass")}
         <span class="eyebrow">Honest iPhone setup</span>
-        <h1>Make iPhone Screen Time harder to bypass without losing essential access</h1>
-        <p class="page-deck">The strongest useful setup is not one that claims to be impossible to escape. It is one that removes easy overrides, protects essential access, and makes a deliberate change harder than an impulsive tap.</p>
-        <div class="page-meta"><span>By Hussain Taheri</span><span>Published ${newGuideDate}</span><span>9 minute read</span></div>
+        <h1>Keep ignoring Screen Time at bedtime? Make it harder to bypass</h1>
+        <p class="page-deck">Pick one feed you want to put away and one app you want to keep. At bedtime, try opening both. If the feed stays closed and your book still opens, the setup works.</p>
+        <div class="page-meta"><span>By Hussain Taheri</span><span>Published ${newGuideDate}</span><span>Reviewed ${guideReviewDate}</span><span>8 minute read</span></div>
       </div>
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Turn on App and Website Activity, schedule Downtime, enable Block at Downtime, review Always Allowed, and lock Screen Time settings with a separate passcode. These steps remove common one tap overrides, but a person who controls the iPhone and its account should not assume any consumer setup is impossible to bypass.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> On iOS 27, use Screen Time Schedule with Time Allowances. On iOS 26, schedule Downtime and turn on Block at Downtime. On either, keep essential apps in Always Allowed and lock the settings with a separate Screen Time passcode. These steps remove common one tap overrides, but if you control the iPhone and its account, no consumer setup is impossible to bypass.</p></div>
 
-        <h2>Why Screen Time feels easy to override</h2>
-        <p>Screen Time supports several different jobs. It can report activity, show a reminder when a limit arrives, block apps during Downtime, or let a family organizer manage a child’s device. A weak setup often uses only the reminder layer.</p>
-        <p>Apple notes that Screen Time limits can be ignored by default. During scheduled Downtime, <strong>Block at Downtime</strong> changes restricted apps from a reminder into a block. A Screen Time passcode then requires another step before the settings can be changed.</p>
-
-        <h2>Use Apple’s strongest practical configuration</h2>
-        <ol>
-          <li><strong>Turn on activity.</strong> Open Settings, choose Screen Time, then turn on App and Website Activity.</li>
-          <li><strong>Schedule Downtime.</strong> Choose a start and end time that covers the period you want protected.</li>
-          <li><strong>Enable Block at Downtime.</strong> This is the setting that stops restricted apps from opening during the schedule instead of merely showing a reminder.</li>
-          <li><strong>Review Always Allowed.</strong> Keep Phone, Messages, Maps, health, authentication, transportation, and other essential tools available.</li>
-          <li><strong>Lock the settings.</strong> Scroll down in Screen Time and choose Lock Screen Time Settings. Use a four digit passcode that is not an obvious reuse of your device code.</li>
-          <li><strong>Test the exact schedule.</strong> Open every app you may need during the blocked period before relying on the rule.</li>
-        </ol>
+        <h2>Start with the free iPhone settings</h2>
+        <p>Apple limits can be ignored unless the blocking option is on. Set up the version that matches your iPhone, then test it on a real evening. If it works, you do not need another app.</p>
+        <div class="verdict-grid settings-cards">
+          <section class="verdict"><h3>iOS 27: Screen Time Schedule</h3><p>Open Settings, tap Screen Time, tap Screen Time Schedule, then turn on Schedule. Add the days you want, open a time window, and choose which Time Allowance categories are available in it. Check Always Allowed for the apps and contacts you need.</p><p>Apple requires version 27 or later on all your Apple devices for these controls. If your settings look different, check which version you have.</p><p><a href="https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/ios">Apple’s iOS 27 schedule guide</a></p></section>
+          <section class="verdict"><h3>iOS 26: Downtime</h3><p>Open Settings, tap Screen Time, and turn on App and Website Activity. Schedule Downtime, then turn on Block at Downtime so restricted apps are blocked instead of showing a reminder. Keep the apps you need in Always Allowed.</p><p>A reminder on its own is easy to dismiss. Block at Downtime is the setting that changes that.</p><p><a href="https://support.apple.com/en-gu/guide/iphone/iphb0c7313c9/26/ios/26">Apple’s iOS 26 Downtime guide</a></p></section>
+        </div>
+        <h3>Then lock the settings</h3>
+        <p>In Settings, tap Screen Time, tap Passcode &amp; Management, then tap Lock Screen Time Settings. Use a four digit passcode that is not an obvious reuse of your device code. Apple also offers Screen Time Passcode Recovery through your Apple Account, so decide whether you want that before you rely on the lock.</p>
         <div class="callout"><p>If another trusted adult will hold the Screen Time passcode, agree on emergency access and recovery before starting. Do not create a setup that can lock you away from safety, travel, work authentication, medication, or urgent communication.</p></div>
+
+        <section class="planner" id="timing" aria-labelledby="planner-title">
+          <span class="planner-eyebrow">Optional: try Twilock’s timing</span>
+          <h2 id="planner-title">How soon could you get the feed back?</h2>
+          <p>Imagine a Night block starts at 10:30 PM. In Twilock, you choose before the block starts how long you would have to wait to end it early. Change the numbers to see when the feed could come back. This example changes nothing on your phone.</p>
+          <div class="planner-fields">
+            <label class="planner-field">Block length<select id="planner-length"><option value="15" selected>15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option><option value="90">1 hour 30 minutes</option><option value="120">2 hours</option></select></label>
+            <fieldset class="planner-field"><legend>Early unlock wait</legend><div class="planner-choices"><label class="planner-opt"><input type="radio" name="planner-wait" value="10" checked><span>10 minutes</span></label><label class="planner-opt"><input type="radio" name="planner-wait" value="30"><span>30 minutes</span></label><label class="planner-opt"><input type="radio" name="planner-wait" value="none"><span>No early unlock</span></label></div></fieldset>
+            <label class="planner-field">You start the unlock timer<select id="planner-ask"><option value="1" selected>1 minute in (10:31 PM)</option><option value="5">5 minutes in (10:35 PM)</option><option value="10">10 minutes in (10:40 PM)</option></select></label>
+          </div>
+          <div class="planner-plot" aria-hidden="true">
+            <div class="planner-ticks"><span>Starts 10:30 PM</span><span>Ends <b data-planner="end">10:45 PM</b></span></div>
+            <div class="planner-track"><span class="planner-blocked" data-planner="blocked" style="width:73.333%"></span><span class="planner-askmark" data-planner="askmark" style="left:6.667%"></span></div>
+            <div class="planner-keys"><span><i class="planner-key planner-key-blocked"></i>Blocked for at least <b data-planner="blockedfor">11 minutes</b></span><span data-planner="earlykey"><i class="planner-key planner-key-free"></i>Up to <b data-planner="early">4 minutes</b> back early</span></div>
+          </div>
+          <div class="planner-result" role="status" aria-live="polite" aria-atomic="true">
+            <p class="planner-label" data-planner="label">Earliest early unlock</p>
+            <p class="planner-time" data-planner="time">10:41 PM</p>
+            <p data-planner="explain">You start the unlock timer at 10:31 PM and confirm it. The 10 minute wait ends at 10:41 PM. Then open Twilock to unblock your apps. Until you do, the feed stays blocked. That is up to 4 minutes before the scheduled end at 10:45 PM.</p>
+          </div>
+          <p class="planner-fine">A timing example only. Twilock’s default wait is 30 minutes. Twilock offers early unlock only when the wait can finish before the block ends. It ends that one block, and later blocks stay Strict. If you choose Lock it in during a block, early unlock is off for that block. If you open Twilock later than the earliest time, your apps unblock when you return.</p>
+        </section>
+
+        <div class="planner-cta">
+          <div>
+            <h2>Give your book the first 15 minutes</h2>
+            <p>Pick your Night hours and select the feeds. Leave your reading app and its category off the blocked list. When the block starts, open each app and see what happens. A separate Morning block is optional.</p>
+          </div>
+          <div class="planner-cta-action">
+            <a class="planner-button" href="${guideStoreUrl}">See Twilock on the App Store</a>
+            <p>Free download. New users need a subscription for full access. Check the price and trial eligibility on the App Store before you start.</p>
+          </div>
+        </div>
+
+        <h2>What a Twilock block can and can’t do</h2>
+        <p>Every Twilock Night and Morning block uses Strict Mode. Once a block starts, it stays on until it ends: the apps you selected stay closed, and deleting apps and changing the clock are locked too. Each block lasts 15 to 120 minutes. Before it starts, you can skip it or push it back from Home, and you choose the early unlock wait: 10 minutes, 30 minutes, or No early unlock.</p>
+        <p>You still control Screen Time permission in iPhone Settings, and turning it off can end a block. Twilock does not claim to be impossible to bypass, and it is not parental control software or an emergency service.</p>
 
         <h2>Choose the right Apple tool</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Apple Screen Time tools and their purpose">
@@ -1103,7 +1149,8 @@ pages.push({
             <caption>Different settings solve different access problems</caption>
             <thead><tr><th scope="col">Tool</th><th scope="col">Best use</th><th scope="col">Important limit</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Downtime</th><td>A recurring period when most apps should be unavailable</td><td>Use Block at Downtime when you need more than a reminder</td></tr>
+              <tr><th scope="row">Screen Time Schedule (iOS 27)</th><td>Time windows that decide which Time Allowance categories are available</td><td>Needs version 27 or later on all your Apple devices</td></tr>
+              <tr><th scope="row">Downtime (iOS 26)</th><td>A recurring period when most apps should be unavailable</td><td>Use Block at Downtime when you need more than a reminder</td></tr>
               <tr><th scope="row">App Limits</th><td>A daily allowance for selected apps or categories</td><td>The allowance may not match a specific bedtime or morning time</td></tr>
               <tr><th scope="row">Always Allowed</th><td>Keeping essential apps and contacts accessible</td><td>Too many exceptions can reopen the original loop</td></tr>
               <tr><th scope="row">Screen Time passcode</th><td>Requiring a separate code before settings change</td><td>Recovery and account control still matter</td></tr>
@@ -1125,41 +1172,39 @@ pages.push({
         <h2>What Screen Time cannot promise</h2>
         <p>A person using their own iPhone may control the device passcode, Apple Account, Screen Time recovery, installed apps, and system settings. Software behavior can also change across iOS releases. For those reasons, describe a setup as harder to bypass, not impossible to bypass.</p>
         <p>Family controls are a different trust model. A parent or guardian managing a child through Family Sharing can retain the passcode and receive certain passcode use information on supported system versions. That is not the same as an adult trying to create friction for their own future decision.</p>
-
-        <h2>Where Twilock Strict Mode differs</h2>
-        <p>Twilock organizes blocking around a Night or Morning block instead of a general daily limit. Strict Mode, included with access to the complete app, keeps an active block safe from impulsive edits and prevents Twilock from being deleted during the session. It is designed to give an earlier decision more weight during a specific period.</p>
-        <p>Every Twilock Night and Morning block uses Strict Mode. Before a block starts, configure its early unlock timer or choose None to turn timed early unlock off. Test a short block with essential apps excluded. A block ends at its scheduled time; turning off Screen Time access in iOS can end it. Twilock does not claim to be impossible to bypass, parental control software, or an emergency service.</p>
-        <p>For a broader product comparison, see our <a href="/best-strict-app-blockers-iphone/">guide to strict app blockers for iPhone</a>. If the problem happens mainly in bed, use the <a href="/stop-doomscrolling-at-night-iphone/">nighttime doomscrolling guide</a>.</p>
+        <p>For a broader product comparison, see our <a href="/best-strict-app-blockers-iphone/">guide to strict app blockers for iPhone</a>. If the problem happens mainly in bed, use the <a href="/stop-doomscrolling-at-night-iphone/">nighttime doomscrolling guide</a> or the <a href="/block-social-media-at-night-iphone/">guide to blocking social media at night</a>.</p>
 
         <h2>A safe test before you rely on the rule</h2>
         <ol>
           <li>Start the schedule while you are awake and not under time pressure.</li>
           <li>Confirm calls and messages from important contacts can reach you.</li>
           <li>Open Maps, authentication, health, transportation, and payment tools you may need.</li>
-          <li>Understand the scheduled end and any early unlock or recovery controls before relying on a block.</li>
+          <li>Know the scheduled end and any early unlock or recovery option before relying on a block.</li>
           <li>Review the timing, app selection, and recovery settings after several days.</li>
         </ol>
 
         <h2>Frequently asked questions</h2>
         <div class="faq-list">
-          <details><summary>Why can I ignore an iPhone Screen Time limit?</summary><div>Some limits act as reminders unless the relevant blocking option is enabled. For Downtime, turn on Block at Downtime and consider locking Screen Time settings with a passcode.</div></details>
+          <details><summary>Why can I ignore an iPhone Screen Time limit?</summary><div>Some limits act as reminders unless the blocking option is on. On iOS 26, turn on Block at Downtime. On iOS 27, check which Time Allowance categories each Screen Time Schedule window allows. Then consider locking Screen Time settings with a passcode.</div></details>
           <details><summary>Can I use a different passcode for Screen Time?</summary><div>Yes. Apple lets you create a four digit Screen Time passcode that must be entered before changing the selected settings.</div></details>
           <details><summary>Can someone else hold my Screen Time passcode?</summary><div>A trusted person can retain the code if you choose that accountability model. Agree on recovery and emergency access first, and never block tools needed for safety.</div></details>
+          <details><summary>How soon can I end a Twilock block early?</summary><div>It depends on the wait you chose before the block started. With a 10 or 30 minute wait, start the unlock timer, wait it out, then open Twilock to unblock your apps. Twilock offers this only when the wait can finish before the block ends. With No early unlock, the block runs to its end.</div></details>
           <details><summary>Is any iPhone app blocker impossible to bypass?</summary><div>Do not rely on that claim. Device ownership, account recovery, permissions, system settings, and iOS changes all affect what a user can ultimately change.</div></details>
           <details><summary>Does Twilock replace Apple Screen Time?</summary><div>No. Twilock uses Apple’s Screen Time frameworks to block apps during its focused Night and Morning blocks.</div></details>
         </div>
 
         <h2>Sources</h2>
         <ul class="source-list">
-          <li><a href="https://support.apple.com/guide/iphone/set-schedules-with-screen-time-iphb0c7313c9/ios">Apple guide to Screen Time schedules</a> for Downtime, Block at Downtime, App Limits, and Always Allowed.</li>
+          <li><a href="https://support.apple.com/guide/iphone/set-schedules-and-time-allowances-iphb0c7313c9/ios">Apple guide to Screen Time Schedules and Time Allowances</a> for iOS 27, including Always Allowed.</li>
+          <li><a href="https://support.apple.com/en-gu/guide/iphone/iphb0c7313c9/26/ios/26">Apple guide to Downtime on iOS 26</a> for Downtime, Block at Downtime, and App Limits.</li>
           <li><a href="https://support.apple.com/guide/iphone/create-manage-track-a-screen-time-passcode-iph272b4c4bd/ios">Apple guide to Screen Time passcodes</a> for locking, changing, recovery, and family management.</li>
           <li><a href="https://support.apple.com/guide/iphone/set-up-a-focus-iphd6288a67f/ios">Apple guide to Focus</a> for the distinction between notification controls and app access.</li>
-          <li><a href="${appStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
+          <li><a href="${guideStoreUrl}">Twilock on the App Store</a> for current features, compatibility, and purchases.</li>
         </ul>
       </article>
-      ${articleAside("Twilock adds focused Night and Morning blocks when a general Screen Time limit is not the mental model you need.")}
+      ${articleAside("Twilock adds focused Night and Morning blocks when a general Screen Time limit is not the mental model you need.", guideStoreUrl)}
     </div>`,
-  schema: [articleSchema(harderScreenTimeRoute, "How to Make iPhone Screen Time Harder to Bypass", "An honest guide to strengthening Apple Screen Time with blocking, a separate passcode, careful exceptions, and realistic limits.", newGuideIsoDate), breadcrumbSchema(harderScreenTimeRoute, "Make Screen Time harder to bypass")],
+  schema: [articleSchema(harderScreenTimeRoute, "Keep Ignoring Screen Time? Make It Harder to Bypass on iPhone", "An honest guide to Apple Screen Time on iOS 27 and iOS 26, a separate passcode, careful exceptions, and how Twilock’s early unlock wait works.", newGuideIsoDate, guideReviewIsoDate), breadcrumbSchema(harderScreenTimeRoute, "Make Screen Time harder to bypass")],
 });
 
 const morningPhoneGuideRoute = "stop-checking-phone-first-thing-morning";
@@ -1746,7 +1791,7 @@ pages.push({
 });
 
 for (const page of pages) {
-  if (page.route !== "privacy") page.lastmod = productIsoDate;
+  if (page.route !== "privacy" && page.lastmod !== guideReviewIsoDate) page.lastmod = productIsoDate;
 }
 
 const routeSet = new Set(pages.map((page) => page.route));

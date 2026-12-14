@@ -285,3 +285,74 @@
     });
   }
 })();
+
+(() => {
+  const planner = document.getElementById("timing");
+  const lengthSelect = document.getElementById("planner-length");
+  const askSelect = document.getElementById("planner-ask");
+  if (!planner || !lengthSelect || !askSelect) return;
+  const part = (name) => planner.querySelector(`[data-planner="${name}"]`);
+  const startMinutes = 22 * 60 + 30;
+  const askOffsets = [1, 5, 10, 20, 30, 60, 90];
+  const clock = (offset) => {
+    const total = (startMinutes + offset) % 1440;
+    const hour = Math.floor(total / 60) % 12 || 12;
+    return `${hour}:${String(total % 60).padStart(2, "0")} ${total >= 720 ? "PM" : "AM"}`;
+  };
+  const span = (minutes) => {
+    if (minutes < 60) return minutes === 1 ? "1 minute" : `${minutes} minutes`;
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    const hourText = hours === 1 ? "1 hour" : `${hours} hours`;
+    return rest ? `${hourText} ${rest} minutes` : hourText;
+  };
+  const askLabel = (offset) => `${span(offset)} in (${clock(offset)})`;
+  const fillAskOptions = (length) => {
+    const previous = Number(askSelect.value);
+    const valid = askOffsets.filter((offset) => offset < length);
+    askSelect.textContent = "";
+    valid.forEach((offset) => {
+      const option = document.createElement("option");
+      option.value = String(offset);
+      option.textContent = askLabel(offset);
+      askSelect.appendChild(option);
+    });
+    askSelect.value = String(valid.includes(previous) ? previous : valid[valid.length - 1]);
+  };
+  const render = () => {
+    const length = Number(lengthSelect.value);
+    const choice = planner.querySelector('input[name="planner-wait"]:checked').value;
+    const wait = choice === "none" ? null : Number(choice);
+    const ask = Number(askSelect.value);
+    const fires = wait !== null && ask + wait < length;
+    const access = fires ? ask + wait : length;
+    const early = length - access;
+    part("end").textContent = clock(length);
+    part("blocked").style.width = `${(100 * access) / length}%`;
+    part("askmark").style.left = `${(100 * ask) / length}%`;
+    part("askmark").hidden = wait === null;
+    askSelect.disabled = wait === null;
+    part("blockedfor").textContent = span(access);
+    part("early").textContent = span(early);
+    part("earlykey").hidden = !fires;
+    part("time").textContent = fires ? clock(access) : clock(length);
+    if (fires) {
+      part("label").textContent = "Earliest early unlock";
+      part("explain").textContent = `You start the unlock timer at ${clock(ask)} and confirm it. The ${wait} minute wait ends at ${clock(access)}. Then open Twilock to unblock your apps. Until you do, the feed stays blocked. That is up to ${span(early)} before the scheduled end at ${clock(length)}.`;
+    } else if (wait === null) {
+      part("label").textContent = "Block ends";
+      part("explain").textContent = `Early unlock is off for this block, so it runs to its scheduled end at ${clock(length)}. Before a block starts, you can still skip it or push it back from Home.`;
+    } else {
+      part("label").textContent = "Block ends";
+      part("explain").textContent = `A ${wait} minute wait started at ${clock(ask)} can’t finish before the block ends at ${clock(length)}, so Twilock doesn’t offer early unlock here. The block runs to its end.`;
+    }
+  };
+  lengthSelect.addEventListener("change", () => {
+    fillAskOptions(Number(lengthSelect.value));
+    render();
+  });
+  askSelect.addEventListener("change", render);
+  planner.querySelectorAll('input[name="planner-wait"]').forEach((input) => input.addEventListener("change", render));
+  fillAskOptions(Number(lengthSelect.value));
+  render();
+})();
