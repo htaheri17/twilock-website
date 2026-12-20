@@ -9,6 +9,16 @@
 - [About Twilock](https://twilock.com/about/): Founder, purpose, and product principles.
 - [Support](https://twilock.com/support/): Product help, purchases, account deletion, and contact options.
 
+## Help
+
+- [Twilock help](https://twilock.com/help/): Short answers about how Twilock works.
+- [Can you turn off a Twilock block early?](https://twilock.com/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.
+- [How is Twilock different from iPhone Screen Time?](https://twilock.com/help/twilock-vs-screen-time/): Side by side comparison.
+- [How do I block apps at the same time every night?](https://twilock.com/help/block-apps-every-night/): Night block setup.
+- [How does the Morning block work?](https://twilock.com/help/morning-block/): Morning block setup.
+- [Is Twilock free?](https://twilock.com/help/is-twilock-free/): Download, subscription, trial, and managing a plan.
+- [What Twilock does not do](https://twilock.com/help/what-twilock-does-not-do/): Limits worth knowing first.
+
 ## Practical guides
 
 - [Block apps on iPhone](https://twilock.com/how-to-block-apps-on-iphone/)
