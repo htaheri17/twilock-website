@@ -14,6 +14,25 @@
     node.textContent = String(new Date().getFullYear());
   });
 
+  /* Visitors who arrive from an AI answer get their own App Store campaign token, so App Analytics
+     can count their downloads. Nothing leaves the page: the flag lives in this tab's sessionStorage.
+     The two bedtime guides keep their own pooled token (ct=rg26guide) and are left alone. */
+  try {
+    const aiHosts = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|grok\.com|you\.com|phind\.com|kagi\.com)$/;
+    const source = (new URLSearchParams(window.location.search).get("utm_source") || "").toLowerCase();
+    let referrerHost = "";
+    try { referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (error) { referrerHost = ""; }
+    const fromAi = aiHosts.test(source) || /^(chatgpt|openai|perplexity|gemini|copilot|claude)/.test(source) || aiHosts.test(referrerHost);
+    if (fromAi) window.sessionStorage.setItem("twilockFromAi", "1");
+    if (window.sessionStorage.getItem("twilockFromAi") === "1") {
+      document.querySelectorAll('a[href*="apps.apple.com"][href*="ct=site-pages"]').forEach((link) => {
+        link.href = link.href.replace("ct=site-pages", "ct=ai-answer");
+      });
+    }
+  } catch (error) {
+    /* Storage can be blocked; the plain site-pages link still works. */
+  }
+
   window.__twMotion = true;
   const root = document.documentElement;
   const header = document.querySelector(".site-header");

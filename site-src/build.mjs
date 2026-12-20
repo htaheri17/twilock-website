@@ -18,11 +18,18 @@ const iconVersion = createHash("sha256")
   .slice(0, 10);
 const appIconUrl = `/assets/twilock-icon-2026.png?v=${iconVersion}`;
 const faviconUrl = `/assets/twilock-favicon.png?v=${iconVersion}`;
-const appStoreUrl = "https://apps.apple.com/us/app/twilock-screen-time-control/id6786474238";
+// The plain listing URL, for structured data only. Every visible App Store link uses a campaign link.
+const listingUrl = "https://apps.apple.com/us/app/twilock-stop-doomscrolling/id6786474238";
+// One pooled App Store campaign link for every page except the two bedtime guides. Apple shows a
+// campaign only after 5 first-time downloads, so the pages share one token. Visitors who arrive from
+// an AI answer are retagged ct=ai-answer by site.js.
+const appStoreUrl = "https://apps.apple.com/app/apple-store/id6786474238?pt=129066947&amp;ct=site-pages&amp;mt=8";
 // One pooled App Store campaign link for the two bedtime guides, so App Analytics can count them together.
 const guideStoreUrl = "https://apps.apple.com/app/apple-store/id6786474238?pt=129066947&amp;ct=rg26guide&amp;mt=8";
-const defaultSmartBanner = "app-id=6786474238";
+const defaultSmartBanner = "app-id=6786474238, affiliate-data=pt=129066947&amp;ct=site-pages";
 const guideSmartBanner = "app-id=6786474238, affiliate-data=pt=129066947&amp;ct=rg26guide";
+// IndexNow key: public by design. The same value must sit at /<key>.txt; site-src/indexnow.mjs uses it.
+const indexNowKey = "bb7363b66586b6e38f9f55a6654ba62b";
 const guideReviewDate = "December 13, 2026";
 const guideReviewIsoDate = "2026-12-13";
 const checkedDate = "August 31, 2026";
@@ -422,12 +429,12 @@ const homeBody = `
 
 const softwareSchema = {
   "@type": "SoftwareApplication",
-  name: "Twilock: Screen Time Control",
+  name: "Twilock: Stop Doomscrolling",
   operatingSystem: "iOS 16.0 or later, iPadOS 16.0 or later",
   applicationCategory: "UtilitiesApplication",
   description: "An app blocker for iPhone and iPad focused on the hours before sleep and after waking, with Strict Mode in every Night and Morning block.",
   url: `${siteUrl}/`,
-  installUrl: appStoreUrl,
+  installUrl: listingUrl,
   image: `${siteUrl}${appIconUrl}`,
   softwareVersion: "1.4.0",
   author: { "@type": "Person", name: "Hussain Taheri" },
@@ -1840,7 +1847,7 @@ const build = async () => {
   }
 
   const manifest = {
-    name: "Twilock: Screen Time Control",
+    name: "Twilock: Stop Doomscrolling",
     short_name: "Twilock",
     description: "Block distracting apps before sleep and after waking.",
     start_url: "/",
@@ -1850,6 +1857,7 @@ const build = async () => {
     icons: [{ src: appIconUrl, sizes: "512x512", type: "image/png", purpose: "any" }],
   };
   await writeDeploymentFile("site.webmanifest", `${JSON.stringify(manifest, null, 2)}\n`);
+  await writeDeploymentFile(`${indexNowKey}.txt`, `${indexNowKey}\n`);
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

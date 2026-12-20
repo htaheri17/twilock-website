@@ -7,6 +7,7 @@
     "build": "node site-src/build.mjs",
     "serve": "python3 -m http.server 4173",
     "validate": "node site-src/validate.mjs",
-    "verify:production": "node site-src/verify-production.mjs"
+    "verify:production": "node site-src/verify-production.mjs",
+    "indexnow": "node site-src/indexnow.mjs"
   }
 }
