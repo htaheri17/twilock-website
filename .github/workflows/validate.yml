@@ -12,7 +12,15 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
+      # The slideshow photos are 99% of this repository and no check reads them, so they are not
+      # downloaded. Everything else is, including anything added later.
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/slideshow-media/
+            !/dist/slideshow-media/
       - uses: actions/setup-node@v4
         with:
           node-version: 22
