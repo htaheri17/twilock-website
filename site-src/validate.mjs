@@ -39,6 +39,7 @@ const required = [
   "assets/site.js",
   "assets/twilock-icon-2026.png",
   "assets/twilock-favicon.png",
+  "assets/twilock-logo-228.webp",
   "assets/twilock-invite-preview-blue-20261105.png",
 ];
 
@@ -64,6 +65,11 @@ for (const relative of required) {
 for (const file of ["i/index.html", ".well-known/apple-app-site-association"]) {
   const rootFile = await readFile(path.join(projectDir, file), "utf8");
   if (rootFile !== await readFile(path.join(distDir, file), "utf8")) fail(`${file}: publishing copies differ`);
+}
+
+// Pages draw the 228 px logo. The allowed image list covers generated pages; these two are written by hand.
+for (const file of ["i/index.html", "r/index.html"]) {
+  if (/<img\b[^>]*twilock-icon-2026\.png/.test(await readFile(path.join(projectDir, file), "utf8"))) fail(`${file}: draws the logo from the 512 px PNG`);
 }
 
 const htmlFiles = required.filter((file) => file.endsWith(".html"));
@@ -110,7 +116,7 @@ for (const relative of htmlFiles) {
     const attrs = match[1];
     const src = attrs.match(/src="([^"]+)"/)?.[1];
     const imagePath = src?.split("?")[0];
-    if (imagePath !== "/assets/twilock-icon-2026.png" && imagePath !== "/assets/app-store-badge.svg" && !/^\/assets\/luno\/[a-z]+\.webp$/.test(imagePath || "")) fail(`${label}: unapproved image source ${src || "missing"}`);
+    if (imagePath !== "/assets/twilock-logo-228.webp" && imagePath !== "/assets/app-store-badge.svg" && !/^\/assets\/luno\/[a-z]+\.webp$/.test(imagePath || "")) fail(`${label}: unapproved image source ${src || "missing"}`);
     if (!/\bwidth="\d+"/.test(attrs) || !/\bheight="\d+"/.test(attrs)) fail(`${label}: image missing intrinsic dimensions`);
     if (!/\balt="[^"]*"/.test(attrs)) fail(`${label}: image missing alt text`);
   }

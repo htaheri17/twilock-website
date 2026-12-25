@@ -17,6 +17,12 @@ const iconVersion = createHash("sha256")
   .digest("hex")
   .slice(0, 10);
 const appIconUrl = `/assets/twilock-icon-2026.png?v=${iconVersion}`;
+// The same icon at 228 px (76 px at 3x), for the logo pages draw. The 512 px PNG is for link previews and home screens.
+const logoVersion = createHash("sha256")
+  .update(await readFile(path.join(projectDir, "assets/twilock-logo-228.webp")))
+  .digest("hex")
+  .slice(0, 10);
+const logoUrl = `/assets/twilock-logo-228.webp?v=${logoVersion}`;
 const faviconUrl = `/assets/twilock-favicon.png?v=${iconVersion}`;
 // The plain listing URL, for structured data only. Every visible App Store link uses a campaign link.
 const listingUrl = "https://apps.apple.com/us/app/twilock-stop-doomscrolling/id6786474238";
@@ -155,7 +161,7 @@ const nav = (route, storeUrl = appStoreUrl) => {
   return `
     <header class="site-header">
       <div class="shell nav-row">
-        <a class="brand" href="/" aria-label="Twilock home"><img src="${appIconUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
+        <a class="brand" href="/" aria-label="Twilock home"><img src="${logoUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
         <nav class="desktop-nav" aria-label="Primary navigation">
           ${link("/#how-it-works", "How it works")}
           ${link("/twilock-vs-opal/", "Compare", ["twilock-vs-opal"])}
@@ -192,7 +198,7 @@ const footer = (storeUrl = appStoreUrl) => `
     <div class="shell">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="${appIconUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
+          <a class="brand" href="/"><img src="${logoUrl}" width="34" height="34" alt=""><span>Twilock</span></a>
           <p>A focused app blocker for iPhone and iPad, for the hours before sleep and after waking.</p>
         </div>
         <div class="footer-column"><h2>Product</h2><a href="/#how-it-works">How it works</a><a href="/#strict-mode">Strict Mode</a><a href="/#pricing">Pricing</a><a href="${storeUrl}">App Store</a></div>
@@ -219,7 +225,7 @@ const renderPage = ({ route, title, description, body, type = "website", schema 
     ...schema,
   ];
   const visiblePage = cleanVisibleMarkup(`
-  <div class="intro" aria-hidden="true"><img src="${appIconUrl}" width="512" height="512" alt=""></div>
+  <div class="intro" aria-hidden="true"><img src="${logoUrl}" width="512" height="512" alt=""></div>
   <a class="skip-link" href="#main-content">Skip to content</a>
   ${nav(route, storeUrl)}
   <main id="main-content">${body}</main>
@@ -2160,6 +2166,7 @@ const build = async () => {
   await mkdir(path.join(distDir, "assets"), { recursive: true });
   await copyFile(path.join(projectDir, "assets/twilock-icon-2026.png"), path.join(distDir, "assets/twilock-icon-2026.png"));
   await copyFile(path.join(projectDir, "assets/twilock-favicon.png"), path.join(distDir, "assets/twilock-favicon.png"));
+  await copyFile(path.join(projectDir, "assets/twilock-logo-228.webp"), path.join(distDir, "assets/twilock-logo-228.webp"));
   await copyFile(path.join(projectDir, "assets/app-store-badge.svg"), path.join(distDir, "assets/app-store-badge.svg"));
   await copyFile(path.join(projectDir, "assets/twilock-invite-preview-blue-20261105.png"), path.join(distDir, "assets/twilock-invite-preview-blue-20261105.png"));
   for (const folder of ["luno", "fonts"]) {
