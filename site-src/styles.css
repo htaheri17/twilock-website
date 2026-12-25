@@ -2433,46 +2433,18 @@ p {
   }
 }
 
-/* ---------- premium layer: intro, page transitions, scroll storytelling ---------- */
+/* ---------- premium layer: page transitions, scroll storytelling ---------- */
 
 :root {
-  --intro: 640ms;
-  --hero-start: 700ms;
-}
-
-.seen {
   --intro: 0ms;
   --hero-start: 60ms;
 }
 
-.intro,
 .scroll-progress {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* first open: the app icon wakes up, then the night opens */
-  .js:not(.seen) .intro {
-    position: fixed;
-    z-index: 400;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background:
-      radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb) / 0.22), rgb(var(--accent-rgb) / 0) 38%),
-      var(--bg-bottom);
-    pointer-events: none;
-    animation: intro-out 560ms cubic-bezier(0.7, 0, 0.2, 1) 520ms forwards;
-  }
-
-  .intro img {
-    width: 76px;
-    height: 76px;
-    border-radius: 18px;
-    box-shadow: 0 0 0 1px var(--line-strong), 0 18px 60px rgb(var(--accent-rgb) / 0.55);
-    animation: intro-icon 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
   /* reading progress */
   .js .scroll-progress {
     position: fixed;
@@ -2605,28 +2577,6 @@ p {
   }
 }
 
-@keyframes intro-icon {
-  from {
-    opacity: 0;
-    transform: scale(0.7) rotate(-12deg);
-    filter: blur(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-}
-
-@keyframes intro-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    transform: scale(1.06);
-  }
-}
-
 @keyframes page-out {
   to {
     opacity: 0;
@@ -2644,7 +2594,6 @@ p {
 }
 
 @media print {
-  .intro,
   .scroll-progress {
     display: none !important;
   }
