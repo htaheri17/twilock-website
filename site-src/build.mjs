@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { statisticsPage, statisticsRoute } from "./doomscrolling-statistics.mjs";
 
 const sourceDir = path.dirname(fileURLToPath(import.meta.url));
 const projectDir = path.resolve(sourceDir, "..");
@@ -62,7 +63,7 @@ const cleanSchemaCopy = (value) => {
   if (value && typeof value === "object") {
     return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cleanSchemaCopy(item)]));
   }
-  if (typeof value !== "string" || /^https?:\/\//.test(value) || /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  if (typeof value !== "string" || /^https?:\/\//.test(value) || /^\d{4}-\d{2}-\d{2}(\/\d{4}-\d{2}-\d{2})?$/.test(value)) return value;
   return cleanUserCopy(value);
 };
 
@@ -88,6 +89,7 @@ const routes = [
   "best-nighttime-app-blockers",
   "best-strict-app-blockers-iphone",
   "best-screen-time-apps-iphone",
+  "doomscrolling-statistics",
   "help",
   "help/strict-mode",
   "help/twilock-vs-screen-time",
@@ -165,7 +167,7 @@ const nav = (route, storeUrl = appStoreUrl) => {
         <nav class="desktop-nav" aria-label="Primary navigation">
           ${link("/#how-it-works", "How it works")}
           ${link("/twilock-vs-opal/", "Compare", ["twilock-vs-opal"])}
-          ${link("/best-nighttime-app-blockers/", "Guides", ["how-to-block-apps-on-iphone", "how-to-limit-screen-time-on-iphone", "app-limits-not-working-iphone", "block-social-media-at-night-iphone", "stop-doomscrolling-at-night-iphone", "make-iphone-screen-time-harder-to-bypass", "stop-checking-phone-first-thing-morning", "best-nighttime-app-blockers", "best-strict-app-blockers-iphone", "best-screen-time-apps-iphone"])}
+          ${link("/best-nighttime-app-blockers/", "Guides", ["how-to-block-apps-on-iphone", "how-to-limit-screen-time-on-iphone", "app-limits-not-working-iphone", "block-social-media-at-night-iphone", "stop-doomscrolling-at-night-iphone", "make-iphone-screen-time-harder-to-bypass", "stop-checking-phone-first-thing-morning", "best-nighttime-app-blockers", "best-strict-app-blockers-iphone", "best-screen-time-apps-iphone", "doomscrolling-statistics"])}
           ${link("/about/", "About", ["about"])}
           ${appStoreButton(true, storeUrl)}
         </nav>
@@ -202,7 +204,7 @@ const footer = (storeUrl = appStoreUrl) => `
           <p>A focused app blocker for iPhone and iPad, for the hours before sleep and after waking.</p>
         </div>
         <div class="footer-column"><h2>Product</h2><a href="/#how-it-works">How it works</a><a href="/#strict-mode">Strict Mode</a><a href="/#pricing">Pricing</a><a href="${storeUrl}">App Store</a></div>
-        <div class="footer-column"><h2>Learn</h2><a href="/how-to-block-apps-on-iphone/">Block apps on iPhone</a><a href="/how-to-limit-screen-time-on-iphone/">Limit screen time on iPhone</a><a href="/app-limits-not-working-iphone/">Fix App Limits</a><a href="/block-social-media-at-night-iphone/">Block social media at night</a><a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a><a href="/make-iphone-screen-time-harder-to-bypass/">Strengthen Screen Time</a><a href="/stop-checking-phone-first-thing-morning/">Start the morning offline</a><a href="/best-nighttime-app-blockers/">Nighttime app blockers</a><a href="/best-screen-time-apps-iphone/">Screen time apps</a></div>
+        <div class="footer-column"><h2>Learn</h2><a href="/how-to-block-apps-on-iphone/">Block apps on iPhone</a><a href="/how-to-limit-screen-time-on-iphone/">Limit screen time on iPhone</a><a href="/app-limits-not-working-iphone/">Fix App Limits</a><a href="/block-social-media-at-night-iphone/">Block social media at night</a><a href="/stop-doomscrolling-at-night-iphone/">Stop doomscrolling at night</a><a href="/make-iphone-screen-time-harder-to-bypass/">Strengthen Screen Time</a><a href="/stop-checking-phone-first-thing-morning/">Start the morning offline</a><a href="/best-nighttime-app-blockers/">Nighttime app blockers</a><a href="/best-screen-time-apps-iphone/">Screen time apps</a><a href="/doomscrolling-statistics/">Doomscrolling statistics</a></div>
         <div class="footer-column"><h2>Company</h2><a href="/about/">About</a><a href="/support/">Support</a><a href="/help/">Help</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
       </div>
       <div class="footer-bottom"><span>© <span data-current-year>2026</span> Twilock. Built by Hussain Taheri.</span><span>Twilock is not affiliated with Apple or the products compared on this site.</span></div>
@@ -1003,7 +1005,7 @@ pages.push({
         <div class="direct-answer"><p><strong>Direct answer:</strong> Choose the two or three apps that begin your nighttime loop, set a fixed stop time before you get into bed, silence their notifications, and make them unavailable during that period. Apple Screen Time can schedule Downtime. A focused nighttime app blocker can add more friction if you routinely override your own limit.</p></div>
 
         <h2>Start with the loop, not your total Screen Time</h2>
-        <p>Doomscrolling at night usually has a recognizable beginning. You check one message, open a feed from habit, or pick up the phone after the lights are already off. The feed keeps supplying another item, so there is no natural moment that tells you to stop.</p>
+        <p>Doomscrolling at night usually has a recognizable beginning. You check one message, open a feed from habit, or pick up the phone after the lights are already off. The feed keeps supplying another item, so there is no natural moment that tells you to stop. If that sounds familiar, you have company: our <a href="/doomscrolling-statistics/">doomscrolling statistics</a> show how many people scroll in bed and for how long.</p>
         <p>Bad news can make the loop feel urgent even when reading one more post will not help. A deliberate boundary creates more room for real life without pretending that an app setting is mental health treatment.</p>
         <p>Write down three details for a few nights: the first app you open, the time the scroll begins, and what prompted you to pick up the phone. That gives you a rule you can actually configure. A broad promise to use your phone less does not.</p>
         <div class="callout"><p>Keep the first rule narrow. Protect the period when the unwanted behavior happens and leave communication, navigation, health, authentication, and emergency tools available.</p></div>
@@ -1250,7 +1252,7 @@ pages.push({
 
         <h2>Decide what counts as checking</h2>
         <p>Using an alarm, checking an urgent message, or opening a transportation app is different from entering an open ended feed. A useful morning rule names the apps and actions you want to delay instead of treating every phone use as failure.</p>
-        <p>For three mornings, notice the first app you open and what happens next. If the clock leads to Messages, then a notification leads to a social feed, the notification is the cue. If the feed is opened without any prompt, app placement and access are the stronger targets.</p>
+        <p>For three mornings, notice the first app you open and what happens next. If the clock leads to Messages, then a notification leads to a social feed, the notification is the cue. If the feed is opened without any prompt, app placement and access are the stronger targets. Our <a href="/doomscrolling-statistics/#mornings">morning phone statistics</a> show how common the first check is.</p>
 
         <h2>Choose a short phone free stretch</h2>
         <p>Start with thirty minutes or the time between waking and one dependable milestone such as getting dressed, finishing breakfast, or leaving home. A clear endpoint makes the rule easier to understand.</p>
@@ -2127,8 +2129,10 @@ pages.push({
   schema: [breadcrumbSchema("terms", "Terms of Use"), { "@type": "WebPage", name: "Twilock Terms of Use", url: `${siteUrl}/terms/` }],
 });
 
+pages.push(statisticsPage({ pageSky, breadcrumbs, articleAside, articleSchema, breadcrumbSchema, canonicalFor, siteUrl }));
+
 for (const page of pages) {
-  if (page.route !== "privacy" && page.lastmod !== guideReviewIsoDate && !page.route.startsWith("help")) page.lastmod = productIsoDate;
+  if (page.route !== "privacy" && page.route !== statisticsRoute && page.lastmod !== guideReviewIsoDate && !page.route.startsWith("help")) page.lastmod = productIsoDate;
 }
 
 const routeSet = new Set(pages.map((page) => page.route));
@@ -2205,7 +2209,7 @@ Disallow: /assets/luno/holdinglock.webp
 
 Sitemap: ${siteUrl}/sitemap.xml
 `);
-  await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is a focused iPhone screen time blocker for the hours before sleep and after waking.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Help\n\n- [Twilock help](${siteUrl}/help/): Short answers about how Twilock works.\n- [Can you turn off a Twilock block early?](${siteUrl}/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.\n- [How is Twilock different from iPhone Screen Time?](${siteUrl}/help/twilock-vs-screen-time/): Side by side comparison.\n- [How do I block apps at the same time every night?](${siteUrl}/help/block-apps-every-night/): Night block setup.\n- [How does the Morning block work?](${siteUrl}/help/morning-block/): Morning block setup.\n- [Is Twilock free?](${siteUrl}/help/is-twilock-free/): Download, subscription, trial, and managing a plan.\n- [What Twilock does not do](${siteUrl}/help/what-twilock-does-not-do/): Limits worth knowing first.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/)\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/)\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
+  await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is a focused iPhone screen time blocker for the hours before sleep and after waking.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Help\n\n- [Twilock help](${siteUrl}/help/): Short answers about how Twilock works.\n- [Can you turn off a Twilock block early?](${siteUrl}/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.\n- [How is Twilock different from iPhone Screen Time?](${siteUrl}/help/twilock-vs-screen-time/): Side by side comparison.\n- [How do I block apps at the same time every night?](${siteUrl}/help/block-apps-every-night/): Night block setup.\n- [How does the Morning block work?](${siteUrl}/help/morning-block/): Morning block setup.\n- [Is Twilock free?](${siteUrl}/help/is-twilock-free/): Download, subscription, trial, and managing a plan.\n- [What Twilock does not do](${siteUrl}/help/what-twilock-does-not-do/): Limits worth knowing first.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/)\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Research\n\n- [Doomscrolling statistics](${siteUrl}/doomscrolling-statistics/): How many people doomscroll, for how long, and what it does to sleep. Every number links to its original source.\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/)\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
   await writeDeploymentFile("humans.txt", "Twilock is designed and built by Hussain Taheri.\nTwilock product details updated: October 21, 2026. Competitor sources last reviewed: August 31, 2026.\n");
 
   const notFound = renderPage({

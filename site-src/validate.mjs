@@ -19,6 +19,7 @@ const required = [
   "best-nighttime-app-blockers/index.html",
   "best-strict-app-blockers-iphone/index.html",
   "best-screen-time-apps-iphone/index.html",
+  "doomscrolling-statistics/index.html",
   "help/index.html",
   "help/strict-mode/index.html",
   "help/twilock-vs-screen-time/index.html",
@@ -177,7 +178,7 @@ const sitemap = await readFile(path.join(projectDir, "sitemap.xml"), "utf8");
 for (const canonical of canonicals.keys()) {
   if (!sitemap.includes(`<loc>${canonical}</loc>`)) fail(`sitemap.xml: missing ${canonical}`);
 }
-if ((sitemap.match(/<url>/g) || []).length !== 23) fail("sitemap.xml: expected 23 URLs");
+if ((sitemap.match(/<url>/g) || []).length !== 24) fail("sitemap.xml: expected 24 URLs");
 
 const robots = await readFile(path.join(projectDir, "robots.txt"), "utf8");
 if (!robots.includes("Allow: /") || !robots.includes("Sitemap: https://twilock.com/sitemap.xml")) fail("robots.txt: crawl or sitemap directive is incorrect");
