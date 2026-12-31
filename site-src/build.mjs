@@ -893,7 +893,7 @@ const nightGuideRoute = "block-social-media-at-night-iphone";
 pages.push({
   route: nightGuideRoute,
   title: "How to Block Social Media at Night on iPhone",
-  description: "A practical, step-by-step guide to blocking social media at night on iPhone using Screen Time or a dedicated app blocker—without blocking essentials.",
+  description: "A step-by-step guide to blocking TikTok, Instagram and other social media at night on iPhone while keeping essential apps open.",
   type: "article",
   lastmod: guideReviewIsoDate,
   storeUrl: guideStoreUrl,
@@ -911,12 +911,12 @@ pages.push({
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Quick setup:</strong> On iPhone, you can use Settings → Screen Time → Downtime for a broad nightly schedule, or App Limits for selected categories. A dedicated blocker such as Twilock is useful when you want a named Night block and stronger commitment controls. Whichever method you choose, keep Phone, Messages, Maps, authentication, and other essential apps available.</p></div>
+        <div class="direct-answer"><p><strong>Quick setup:</strong> On iPhone, you can use Settings → Screen Time → Downtime for a broad nightly schedule, or App Limits for selected apps such as TikTok and Instagram. A dedicated blocker such as Twilock is useful when you want a named Night block and stronger commitment controls. Whichever method you choose, keep Phone, Messages, Maps, authentication, and other essential apps available.</p></div>
         <p>Start with the social media apps that create the unwanted loop. A daily time limit can reduce total use, while a scheduled block is better when the problem consistently begins at night.</p>
 
         <h2>First, define the problem precisely</h2>
         <p>“Use my phone less” is too vague to configure. A useful nighttime rule has three concrete parts:</p>
-        <ol><li><strong>The apps:</strong> the two or three apps you open without a clear intention.</li><li><strong>The time:</strong> a specific start and end time that matches when scrolling usually begins.</li><li><strong>The exception:</strong> what counts as a real reason to regain access.</li></ol>
+        <ol><li><strong>The apps:</strong> the two or three apps you open without a clear intention, such as TikTok, Instagram or YouTube.</li><li><strong>The time:</strong> a specific start and end time that matches when scrolling usually begins.</li><li><strong>The exception:</strong> what counts as a real reason to regain access.</li></ol>
         <p>If your first rule blocks everything from dinner until morning, you are more likely to dismantle it the first time you need a boarding pass, a two-factor code, or directions. Start narrower.</p>
 
         <h2>Option 1: use Apple Screen Time</h2>
@@ -929,7 +929,7 @@ pages.push({
 
         <h2>Option 2: use a dedicated nighttime blocker</h2>
         <p>A dedicated blocker can make the schedule easier to understand or harder to reverse. Twilock is built specifically around a Night block, with a Morning block and unlimited Strict Mode included.</p>
-        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop.</li><li>Set a Night block of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>Before the first night, choose your early unlock wait. Every Twilock block uses Strict Mode, so once a block starts it stays on until it ends.</li></ol>
+        <ol><li>Download Twilock from the App Store and grant Screen Time access.</li><li>Choose the apps or categories that are actually part of the nighttime loop, such as TikTok and Instagram.</li><li>Set a Night block of up to two hours.</li><li>Run the schedule normally for several nights to make sure essential apps are excluded.</li><li>Before the first night, choose your early unlock wait. Every Twilock block uses Strict Mode, so once a block starts it stays on until it ends.</li></ol>
         <h3>What if you want the feed back one minute in?</h3>
         <p>Decide that before the night starts, not in bed. Try your iPhone’s free schedule first. On iOS 27, check Screen Time Schedule and which Time Allowance categories are available during your reading time. On iOS 26, turn on Block at Downtime and keep your reading app in Always Allowed. Then open both apps and see what happens.</p>
         <p>If you still tap through, choose in advance how long you would have to wait to change your mind. In Twilock, select the feeds, leave your reading app and its category unselected, and set a 15 minute Night block with a 10 minute early unlock wait. One minute in, start the unlock timer and confirm it. Ten minutes later, open Twilock to unblock your apps. At most you get four minutes back. Start it five minutes in and the wait can no longer finish before the block ends, so Twilock doesn’t offer it and the block runs to its end. <a href="/make-iphone-screen-time-harder-to-bypass/#timing">Try the timing with your own block</a>. You still control Screen Time permission in iPhone Settings, and full access needs a subscription.</p>
@@ -951,10 +951,10 @@ pages.push({
             <caption>A small rollout that tests the schedule before adding strictness</caption>
             <thead><tr><th scope="col">Night</th><th scope="col">What to do</th><th scope="col">What to notice</th></tr></thead>
             <tbody>
-              <tr><th scope="row">1–2</th><td>Block only the top two distracting apps for 45–60 minutes.</td><td>Did you need an app you blocked?</td></tr>
-              <tr><th scope="row">3–4</th><td>Adjust the start time to match when scrolling really begins.</td><td>Was the rule early, late, or about right?</td></tr>
-              <tr><th scope="row">5–6</th><td>Keep the schedule stable. Avoid adding new rules.</td><td>Are you editing or bypassing it impulsively?</td></tr>
-              <tr><th scope="row">7</th><td>Decide whether normal blocking is enough or stricter commitment would help.</td><td>Which loophole actually remained?</td></tr>
+              <tr><th scope="row">Nights 1 and 2</th><td>Block only your top two distracting apps, for example TikTok and Instagram, for 45 to 60 minutes.</td><td>Did you need an app you blocked?</td></tr>
+              <tr><th scope="row">Nights 3 and 4</th><td>Adjust the start time to match when scrolling really begins.</td><td>Was the rule early, late, or about right?</td></tr>
+              <tr><th scope="row">Nights 5 and 6</th><td>Keep the schedule stable. Avoid adding new rules.</td><td>Are you editing or bypassing it impulsively?</td></tr>
+              <tr><th scope="row">Night 7</th><td>Decide whether normal blocking is enough or stricter commitment would help.</td><td>Which loophole actually remained?</td></tr>
             </tbody>
           </table>
         </div>
@@ -969,6 +969,7 @@ pages.push({
         <div class="faq-list">
           <details><summary>Can iPhone automatically block social media at bedtime?</summary><div>Yes. Screen Time Downtime can run on a schedule, and third party blockers can create scheduled blocks using Apple’s Screen Time APIs.</div></details>
           <details><summary>Can I block social media but keep messages and maps?</summary><div>Yes. Select only the distracting apps, or add essentials to Always Allowed. Review the list before enabling any strict mode.</div></details>
+          <details><summary>Can I block only TikTok and Instagram at night?</summary><div>Yes. In Twilock, select only TikTok and Instagram for a Night block of up to two hours, and every other app stays open. New users need a subscription or an eligible trial. With Screen Time on iOS 26, schedule Downtime and add every app you want to keep to Always Allowed.</div></details>
           <details><summary>Why can I still tap “Ignore Limit”?</summary><div>Some Screen Time configurations act more like reminders unless Block at End of Limit or a Screen Time passcode is used. A dedicated blocker may offer additional friction.</div></details>
           <details><summary>Should I block my phone for the entire night?</summary><div>Not necessarily. Start with the period when the unwanted behavior actually happens. A shorter rule you keep is more useful than an ambitious one you immediately disable.</div></details>
           <details><summary>Does blocking social media improve sleep?</summary><div>This guide does not make a medical claim. It is a practical way to make late-night access less automatic. If sleep problems persist, discuss them with a qualified clinician.</div></details>
@@ -1232,7 +1233,7 @@ const morningPhoneGuideRoute = "stop-checking-phone-first-thing-morning";
 pages.push({
   route: morningPhoneGuideRoute,
   title: "How to Stop Checking Your Phone First Thing in the Morning",
-  description: "Stop checking your phone first thing in the morning with a simple iPhone setup, fewer cues, a replacement routine, and a Morning block.",
+  description: "Stop checking your phone first thing in the morning: a simple iPhone setup, fewer cues, and a Morning block for apps like TikTok and Instagram.",
   type: "article",
   lastmod: newGuideIsoDate,
   body: `
@@ -1248,7 +1249,7 @@ pages.push({
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Protect the first thirty minutes after waking, keep the phone outside immediate reach, decide what is allowed before the morning begins, and replace the first check with one physical action. Use Focus to silence prompts and a scheduled block if opening the feed is automatic.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Protect the first thirty minutes after waking, keep the phone outside immediate reach, decide what is allowed before the morning begins, and replace the first check with one physical action. Use Focus to silence prompts and a scheduled block if opening TikTok or Instagram is automatic.</p></div>
 
         <h2>Decide what counts as checking</h2>
         <p>Using an alarm, checking an urgent message, or opening a transportation app is different from entering an open ended feed. A useful morning rule names the apps and actions you want to delay instead of treating every phone use as failure.</p>
@@ -1280,7 +1281,7 @@ pages.push({
 
         <h2>Use Screen Time or a morning app blocker</h2>
         <p>Apple Downtime can make most apps unavailable on a schedule while leaving apps and contacts in Always Allowed accessible. Turn on Block at Downtime when you want the schedule to block rather than merely remind.</p>
-        <p>Twilock includes Night and Morning blocks with every subscription or supported existing access. Choose the apps or categories that pull you into the morning loop and set a 15 to 120 minute Morning block. Repeat daily, use separate weekday and weekend times, or choose custom days. Every Night and Morning block uses Strict Mode. Before a block starts, configure its early unlock timer or choose None to disable that option.</p>
+        <p>Twilock includes Night and Morning blocks with every subscription or supported existing access. Choose the apps or categories that pull you into the morning loop, such as TikTok and Instagram, and set a 15 to 120 minute Morning block. Repeat daily, use separate weekday and weekend times, or choose custom days. Every Night and Morning block uses Strict Mode. Before a block starts, configure its early unlock timer or choose None to disable that option.</p>
         <p>If you tend to change your own limits, read <a href="/make-iphone-screen-time-harder-to-bypass/">how to make Screen Time harder to bypass</a>. If the same loop happens at bedtime, use the <a href="/stop-doomscrolling-at-night-iphone/">nighttime doomscrolling guide</a>.</p>
 
         <h2>Give the first action somewhere to go</h2>
@@ -1296,7 +1297,7 @@ pages.push({
             <caption>A small test that reveals the cue and the useful boundary</caption>
             <thead><tr><th scope="col">Period</th><th scope="col">Action</th><th scope="col">What to notice</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Mornings 1 and 2</th><td>Delay only social and video feeds for thirty minutes.</td><td>Which app do you reach for first?</td></tr>
+              <tr><th scope="row">Mornings 1 and 2</th><td>Delay only social and video feeds, such as TikTok, Instagram and YouTube, for thirty minutes.</td><td>Which app do you reach for first?</td></tr>
               <tr><th scope="row">Mornings 3 and 4</th><td>Move the phone and perform one physical action before touching it.</td><td>Does distance break the automatic reach?</td></tr>
               <tr><th scope="row">Mornings 5 and 6</th><td>Keep a quiet Focus and the same replacement action.</td><td>Which notifications still pull you in?</td></tr>
               <tr><th scope="row">Morning 7</th><td>Choose the shortest boundary that consistently works.</td><td>Do you need blocking or only fewer cues?</td></tr>
@@ -1319,7 +1320,7 @@ pages.push({
           <details><summary>How long should I avoid my phone after waking?</summary><div>Start with thirty minutes or one clear morning milestone. The smallest boundary you keep is more useful than a long rule you immediately remove.</div></details>
           <details><summary>Can I keep using my iPhone as an alarm?</summary><div>Yes. Place it outside arm’s reach, simplify the screen that appears after the alarm, and block only the feed apps. Try a separate alarm only if the phone still starts the loop.</div></details>
           <details><summary>Does Focus stop apps from opening?</summary><div>No. Focus silences selected notifications and can simplify your screens. Use Screen Time or a blocker when you need an access boundary.</div></details>
-          <details><summary>Can Twilock block apps in the morning?</summary><div>Yes. The Morning block is included with Twilock and can block selected apps or categories for up to two hours.</div></details>
+          <details><summary>Can Twilock block apps in the morning?</summary><div>Yes. The Morning block is included with Twilock and can block selected apps, such as TikTok and Instagram, or whole categories, for up to two hours.</div></details>
           <details><summary>What if I need my phone for work?</summary><div>Allow the exact communication, calendar, authentication, transportation, and work tools you need. Delay optional feeds rather than treating every app the same.</div></details>
         </div>
 
@@ -1348,7 +1349,7 @@ const nighttimeBlockersRoute = "best-nighttime-app-blockers";
 pages.push({
   route: nighttimeBlockersRoute,
   title: "Best Nighttime App Blockers for iPhone in 2026",
-  description: "Compare the best nighttime app blockers for iPhone by schedule fit, strictness, free plan, price, platform support, advantages, and drawbacks.",
+  description: "Compare the best nighttime app blockers for iPhone, for TikTok, Instagram and other feeds: schedule fit, strictness, free plan, price, and drawbacks.",
   type: "article",
   body: `
     <header class="page-hero">
@@ -1364,7 +1365,7 @@ pages.push({
     <div class="shell article-layout">
       <article class="article-body">
         ${disclosure()}
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Twilock is the strongest fit for focused Night and Morning blocks. ScreenZen is the standout free option. Opal and Jomo suit people who want a broader rule system. one sec is best when you want a pause before opening apps, and Apple Screen Time is the sensible built-in starting point.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Twilock is the strongest fit if you want TikTok, Instagram and other apps you choose blocked in Night and Morning blocks of up to two hours, with Strict Mode. ScreenZen suits people who want a free, donation supported app and do not mind more setup. Opal and Jomo suit people who want a broader rule system. one sec is best when you want a pause before opening apps, and Apple Screen Time is the sensible built-in starting point.</p></div>
 
         <h2>Our picks by use case</h2>
         <div class="comparison-table-wrap" tabindex="0" role="region" aria-label="Nighttime app blockers comparison table">
@@ -1398,7 +1399,7 @@ pages.push({
         <p>Twilock includes Night, Morning, and unlimited Strict Mode for everyone with access. Subscriptions apply to new users; eligible legacy users keep their existing access. If a focused bedtime block fits your problem, <a href="${appStoreUrl}">explore Twilock’s Night and Morning blocks</a>: choose the distracting apps, set a short block, and review Strict Mode and early unlock before it starts. New users can try the app with an eligible annual subscription trial; eligibility is shown before purchase.</p>
 
         <h2>1. Twilock: best for focused Night and Morning blocks</h2>
-        ${productReview({name:"Twilock",bestFor:"people whose scrolling clusters around sleep",summary:"Twilock makes Night and Morning the core schedule instead of treating bedtime as one possible rule. Everyone with access gets Night, Morning, unlimited Strict Mode, Streak Repair, and deeper Insights.",advantages:"Fast setup, clear two block model, lower current U.S. pricing, and Screen Time/app-usage data that stay on device.",drawbacks:"iPhone and iPad only, Night and Morning blocks are capped at two hours, and new users need a subscription or eligible trial.",choose:"you want a small system that is obvious every evening rather than a general productivity suite."})}
+        ${productReview({name:"Twilock",bestFor:"people whose scrolling clusters around sleep",summary:"Twilock makes Night and Morning the core schedule instead of treating bedtime as one possible rule. You pick the apps, such as TikTok, Instagram and YouTube, and Twilock blocks them for up to two hours at a time. Everyone with access gets Night, Morning, unlimited Strict Mode, Streak Repair, and deeper Insights.",advantages:"Fast setup, clear two block model, and Screen Time/app-usage data that stay on device.",drawbacks:"iPhone and iPad only, Night and Morning blocks are capped at two hours, and new users need a subscription or eligible trial.",choose:"you want a small system that is obvious every evening rather than a general productivity suite."})}
 
         <h2>2. ScreenZen — best free option</h2>
         ${productReview({name:"ScreenZen",bestFor:"free customization",summary:"ScreenZen combines scheduled blocks, limits, open delays, interventions, strict blocking, streaks, and multi-platform availability. Its official site describes the software as completely free and donation-supported.",advantages:"No subscription, many configuration options, app and website blocking, and support for iOS, macOS, Windows, and Android.",drawbacks:"The setup surface is more complex than a two block schedule, and its breadth can take time to tune.",choose:"cost is the deciding factor and you are willing to configure the behavior you want."})}
@@ -1417,7 +1418,7 @@ pages.push({
 
         <h2>How to choose</h2>
         <div class="verdict-grid">
-          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your unwanted use clusters around sleep.</li><li>You want two named blocks and minimal setup.</li><li>You want a focused app with every feature included.</li></ul></section>
+          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>Your scrolling on TikTok, Instagram or YouTube clusters around sleep.</li><li>You want two named blocks and minimal setup.</li><li>You want a focused app with every feature included.</li></ul></section>
           <section class="verdict"><h3>Choose an alternative if…</h3><ul><li>Choose ScreenZen for a free configurable system.</li><li>Choose Opal or Jomo for many rule types.</li><li>Choose one sec for opening interventions.</li><li>Choose Screen Time for a built-in first test.</li></ul></section>
         </div>
 
@@ -1436,7 +1437,8 @@ pages.push({
 
         <h2>Frequently asked questions</h2>
         <div class="faq-list">
-          <details><summary>What is the best free nighttime app blocker?</summary><div>ScreenZen offers the broadest free third-party feature set in this comparison. Apple Screen Time is the best built-in option. Eligible legacy users keep their existing access; new users need a subscription or eligible trial.</div></details>
+          <details><summary>Which app blocks TikTok and Instagram at night on iPhone?</summary><div>All six apps here can, some only on a paid plan. Twilock, ScreenZen, Opal, Jomo and one sec block the apps you select on a schedule, and Apple Screen Time does it with Downtime. They differ in how strict the block is, how long it can run and what it costs, as the table above shows.</div></details>
+          <details><summary>What is the best free nighttime app blocker?</summary><div>ScreenZen offers the broadest free third-party feature set in this comparison. Apple Screen Time is the best built-in option. Twilock is not free: new users need a subscription or an eligible trial, and eligible legacy users keep their existing access.</div></details>
           <details><summary>Which blocker is hardest to bypass?</summary><div>“Strict” means different things across apps and iOS versions. Review the exact exit, emergency, uninstall, and Screen Time permission behavior before committing. Our <a href="/best-strict-app-blockers-iphone/">strict blocker guide</a> compares those differences.</div></details>
           <details><summary>Can these apps block websites as well as apps?</summary><div>Opal, Jomo, ScreenZen, one sec, Freedom, and Apple Screen Time offer website controls in at least some configurations. Twilock is positioned around the apps or categories selected with Apple’s Screen Time picker.</div></details>
           <details><summary>Do I need to pay for a bedtime schedule?</summary><div>No. Apple Screen Time and ScreenZen provide free ways to schedule nighttime blocking. Twilock subscriptions apply to new users; eligible legacy users keep their existing access.</div></details>
@@ -1587,7 +1589,7 @@ pages.push({
         ${productReview({name:"ScreenZen",bestFor:"people who want many controls without a subscription",summary:"ScreenZen provides delays, limits, scheduled blocks, strict blocks, website blocking, streaks, and tracking while remaining donation-supported.",advantages:"Very broad free feature set, good platform coverage, many ways to tune friction, and no recurring fee for the software.",drawbacks:"The many options require more setup, and the product is less opinionated about one specific routine.",choose:"price matters and you are willing to experiment with settings."})}
 
         <h2>Twilock — best for night and morning</h2>
-        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock organizes blocking around included Night and Morning blocks. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, lower current U.S. prices, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone and iPad only, two hour caps on Night and Morning blocks, and not intended for all day schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
+        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock organizes blocking around included Night and Morning blocks. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone and iPad only, two hour caps on Night and Morning blocks, and not intended for all day schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
 
         <h2>one sec — best for automatic app opens</h2>
         ${productReview({name:"one sec",bestFor:"interrupting the tap-open-scroll loop",summary:"one sec places an intervention before selected apps open. Pro expands beyond one app and adds scheduling, block sessions, strict blocks, tracking, and more intervention types.",advantages:"Distinct behavior-change mechanism, usable free test on one app, and a growing set of blockers and platform integrations.",drawbacks:"The free plan is narrow, and feature availability differs by platform.",choose:"you often notice the problem at the moment of opening an app rather than at a predictable time."})}
