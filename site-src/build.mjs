@@ -283,7 +283,7 @@ const homeBody = `
       <div>
         <span class="eyebrow">App blocker for iPhone and iPad</span>
         <h1>${"Block the apps that steal your night and morning".split(" ").map((word, index) => `<span class="word" style="--i:${index}">${word}</span>`).join(" ")}</h1><script>window.__twWords&&__twWords()</script>
-        <p class="hero-copy">Twilock blocks distracting apps before sleep and after waking. Pick your apps, set your Night and Morning blocks, and Strict Mode keeps them in place until the time is up.</p>
+        <p class="hero-copy">Twilock blocks distracting apps such as TikTok and Instagram before sleep and after waking. Pick your apps, set your Night and Morning blocks, and Strict Mode keeps them in place until the time is up.</p>
         <div class="hero-actions">
           ${appStoreButton()}
         </div>
@@ -315,7 +315,7 @@ const homeBody = `
     <div class="shell">
       <div class="section-heading centered"><span class="kicker">How it works</span><h2 id="how-title">Three decisions, made before temptation.</h2><p>Twilock is deliberately smaller than an all-day productivity system. Set the blocks you actually need, then get on with your life.</p></div>
       <div class="steps">
-        <article class="step"><span class="step-number">01</span><h3>Choose the apps</h3><p>Use Apple’s Screen Time picker to select the apps or categories that tend to steal your night.</p></article>
+        <article class="step"><span class="step-number">01</span><h3>Choose the apps</h3><p>Use Apple’s Screen Time picker to select the apps, such as TikTok, Instagram or YouTube, or categories that tend to steal your night.</p></article>
         <article class="step"><span class="step-number">02</span><h3>Choose your schedule</h3><p>Set Night and Morning blocks of 15 to 120 minutes. Repeat every day, set different weekday and weekend times, or choose custom days. Add an optional Focus block for work or study.</p></article>
         <article class="step"><span class="step-number">03</span><h3>Let Twilock keep them</h3><p>When a block starts, your chosen apps are blocked. Every Night and Morning block uses Strict Mode, so its settings stay locked until it ends.</p></article>
       </div>
@@ -425,7 +425,7 @@ const homeBody = `
     <div class="reading-shell">
       <div class="section-heading"><span class="kicker">FAQ</span><h2 id="faq-title">Before you set your first block.</h2></div>
       <div class="faq-list">
-        <details><summary>What does Twilock block?</summary><div>Twilock uses Apple’s Screen Time framework to block the apps or app categories you choose during your scheduled Night, Morning or Focus block.</div></details>
+        <details><summary>What does Twilock block?</summary><div>Twilock uses Apple’s Screen Time framework to block the apps you choose, such as TikTok, Instagram and YouTube, or whole app categories, during your scheduled Night, Morning or Focus block.</div></details>
         <details><summary>Is Twilock free?</summary><div>Twilock is free to download. New users need a subscription for full access. You can see your available plans, prices and trial eligibility before purchase. Eligible legacy users keep their existing access.</div></details>
         <details><summary>Can I block apps all day?</summary><div>Twilock is intentionally not an all-day blocker. Night and Morning blocks last up to two hours each. An optional Focus block for work or study lasts up to four hours on the days you choose. If you need usage budgets or blocking on a computer, a broader tool may fit better.</div></details>
         <details><summary>Does every block use Strict Mode?</summary><div>Every Night and Morning block uses Strict Mode. You can change or pause a block before it starts, but not while it is on. The optional Focus block for work or study does not use Strict Mode.</div></details>
@@ -461,7 +461,7 @@ const pages = [
   {
     route: "",
     title: "Twilock App Blocker for iPhone | Night and Morning Focus",
-    description: "Twilock is an app blocker for iPhone and iPad that blocks distracting apps before sleep and after waking, with Night and Morning blocks and Strict Mode in every one.",
+    description: "Twilock is an app blocker for iPhone and iPad that blocks apps you choose, such as TikTok and Instagram, before sleep and after waking, with Strict Mode.",
     lastmod: semrushGuideIsoDate,
     body: homeBody,
     schema: [softwareSchema],
@@ -987,7 +987,7 @@ const doomscrollingGuideRoute = "stop-doomscrolling-at-night-iphone";
 pages.push({
   route: doomscrollingGuideRoute,
   title: "How to Stop Doomscrolling at Night on iPhone",
-  description: "Stop doomscrolling at night on iPhone with a practical routine, Apple Screen Time settings, and a focused nighttime app blocker.",
+  description: "Stop doomscrolling TikTok, Instagram and other feeds at night with a practical iPhone routine, Apple Screen Time settings, and a nighttime app blocker.",
   type: "article",
   lastmod: semrushGuideIsoDate,
   body: `
@@ -1003,7 +1003,7 @@ pages.push({
     </header>
     <div class="shell article-layout">
       <article class="article-body">
-        <div class="direct-answer"><p><strong>Direct answer:</strong> Choose the two or three apps that begin your nighttime loop, set a fixed stop time before you get into bed, silence their notifications, and make them unavailable during that period. Apple Screen Time can schedule Downtime. A focused nighttime app blocker can add more friction if you routinely override your own limit.</p></div>
+        <div class="direct-answer"><p><strong>Direct answer:</strong> Choose the two or three apps, such as TikTok or Instagram, that begin your nighttime loop, set a fixed stop time before you get into bed, silence their notifications, and make them unavailable during that period. Apple Screen Time can schedule Downtime. A focused nighttime app blocker can add more friction if you routinely override your own limit.</p></div>
 
         <h2>Start with the loop, not your total Screen Time</h2>
         <p>Doomscrolling at night usually has a recognizable beginning. You check one message, open a feed from habit, or pick up the phone after the lights are already off. The feed keeps supplying another item, so there is no natural moment that tells you to stop. If that sounds familiar, you have company: our <a href="/doomscrolling-statistics/">doomscrolling statistics</a> show how many people scroll in bed and for how long.</p>
@@ -1054,7 +1054,7 @@ pages.push({
             <caption>Test the schedule before adding more strictness</caption>
             <thead><tr><th scope="col">Period</th><th scope="col">Action</th><th scope="col">Question</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Nights 1 and 2</th><td>Block only the top two trigger apps for thirty minutes.</td><td>Did you block anything essential?</td></tr>
+              <tr><th scope="row">Nights 1 and 2</th><td>Block only the top two trigger apps, for example TikTok and Instagram, for thirty minutes.</td><td>Did you block anything essential?</td></tr>
               <tr><th scope="row">Nights 3 and 4</th><td>Adjust the start time to match when the loop actually begins.</td><td>Was the boundary early enough?</td></tr>
               <tr><th scope="row">Nights 5 and 6</th><td>Keep the rule stable and charge the phone farther away.</td><td>Which cue still starts the check?</td></tr>
               <tr><th scope="row">Night 7</th><td>Review what you bypassed and change only that weak point.</td><td>Would stronger commitment help?</td></tr>
@@ -1077,7 +1077,7 @@ pages.push({
           <details><summary>What is the fastest way to stop doomscrolling before bed?</summary><div>Silence the trigger apps, schedule a thirty minute block before your usual scroll begins, and charge the phone outside arm’s reach. Keep essential apps available.</div></details>
           <details><summary>Does Sleep Focus block apps?</summary><div>No. Focus can silence notifications and simplify the Lock Screen or Home Screen, but it does not stop an app from opening. Pair it with Screen Time or a blocker if access is the issue.</div></details>
           <details><summary>Is Apple Screen Time enough?</summary><div>It can be. Turn on Block at Downtime and consider a Screen Time passcode. If you repeatedly override your own settings, a more focused commitment tool may suit you better.</div></details>
-          <details><summary>Should I block every social app?</summary><div>Start with the apps that actually begin your loop. A smaller rule is easier to trust and less likely to interfere with communication or safety.</div></details>
+          <details><summary>Should I block every social app?</summary><div>Start with the apps that actually begin your loop, maybe just TikTok and Instagram. A smaller rule is easier to trust and less likely to interfere with communication or safety.</div></details>
           <details><summary>Will blocking apps fix a sleep disorder?</summary><div>No. This is a practical habit tool, not medical treatment. Speak with a qualified clinician if you have ongoing sleep concerns.</div></details>
         </div>
 
@@ -2211,7 +2211,7 @@ Disallow: /assets/luno/holdinglock.webp
 
 Sitemap: ${siteUrl}/sitemap.xml
 `);
-  await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is a focused iPhone screen time blocker for the hours before sleep and after waking.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Help\n\n- [Twilock help](${siteUrl}/help/): Short answers about how Twilock works.\n- [Can you turn off a Twilock block early?](${siteUrl}/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.\n- [How is Twilock different from iPhone Screen Time?](${siteUrl}/help/twilock-vs-screen-time/): Side by side comparison.\n- [How do I block apps at the same time every night?](${siteUrl}/help/block-apps-every-night/): Night block setup.\n- [How does the Morning block work?](${siteUrl}/help/morning-block/): Morning block setup.\n- [Is Twilock free?](${siteUrl}/help/is-twilock-free/): Download, subscription, trial, and managing a plan.\n- [What Twilock does not do](${siteUrl}/help/what-twilock-does-not-do/): Limits worth knowing first.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/)\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Research\n\n- [Doomscrolling statistics](${siteUrl}/doomscrolling-statistics/): How many people doomscroll, for how long, and what it does to sleep. Every number links to its original source.\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/)\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
+  await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is an iPhone app blocker for the hours before sleep and after waking. You choose the apps, such as TikTok, Instagram and YouTube. Night and Morning blocks of up to two hours use Strict Mode.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Help\n\n- [Twilock help](${siteUrl}/help/): Short answers about how Twilock works.\n- [Can you turn off a Twilock block early?](${siteUrl}/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.\n- [How is Twilock different from iPhone Screen Time?](${siteUrl}/help/twilock-vs-screen-time/): Side by side comparison.\n- [How do I block apps at the same time every night?](${siteUrl}/help/block-apps-every-night/): Night block setup.\n- [How does the Morning block work?](${siteUrl}/help/morning-block/): Morning block setup.\n- [Is Twilock free?](${siteUrl}/help/is-twilock-free/): Download, subscription, trial, and managing a plan.\n- [What Twilock does not do](${siteUrl}/help/what-twilock-does-not-do/): Limits worth knowing first.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/): How to block TikTok, Instagram and other social apps at night while keeping essential apps open.\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Research\n\n- [Doomscrolling statistics](${siteUrl}/doomscrolling-statistics/): How many people doomscroll, for how long, and what it does to sleep. Every number links to its original source.\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/): Six options for blocking TikTok and Instagram at night, compared by schedule, strictness, free plan and price.\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
   await writeDeploymentFile("humans.txt", "Twilock is designed and built by Hussain Taheri.\nTwilock product details updated: October 21, 2026. Competitor sources last reviewed: August 31, 2026.\n");
 
   const notFound = renderPage({
