@@ -39,7 +39,7 @@ const guideSmartBanner = "app-id=6786474238, affiliate-data=pt=129066947&amp;ct=
 const indexNowKey = "bb7363b66586b6e38f9f55a6654ba62b";
 const guideReviewDate = "December 13, 2026";
 const guideReviewIsoDate = "2026-12-13";
-const checkedDate = "August 31, 2026";
+const checkedDate = "December 31, 2026";
 const productCheckedDate = "December 11, 2026";
 const productIsoDate = "2026-12-11";
 const isoDate = "2026-08-31";
@@ -472,7 +472,7 @@ const blockAppsGuideRoute = "how-to-block-apps-on-iphone";
 pages.push({
   route: blockAppsGuideRoute,
   title: "Apps That Block Apps on iPhone: 3 Practical Methods",
-  description: "Learn how to block selected apps on iPhone with App Limits, Downtime, or a focused app blocker while keeping essential apps available.",
+  description: "Learn how to block apps such as TikTok and Instagram on iPhone with App Limits, Downtime, or a focused app blocker while keeping essential apps available.",
   type: "article",
   lastmod: semrushGuideIsoDate,
   body: `
@@ -554,7 +554,7 @@ pages.push({
 
         <h2>A safe first setup</h2>
         <ol>
-          <li>Select one or two distracting apps.</li>
+          <li>Select one or two distracting apps, such as TikTok and Instagram.</li>
           <li>Choose a thirty minute allowance or schedule.</li>
           <li>Keep essential communication and safety tools available.</li>
           <li>Test the rule before making it difficult to change.</li>
@@ -565,7 +565,7 @@ pages.push({
         <h2>Frequently asked questions</h2>
         <div class="faq-list">
           <details><summary>Can I completely block an app on iPhone?</summary><div>Downtime can make apps unavailable during a schedule, while App Limits control daily use. The exact strength depends on your Screen Time settings and whether you can change them. Test the setup before relying on it.</div></details>
-          <details><summary>Can I block only one app?</summary><div>Yes. In App Limits, open the relevant category and select the individual app. Dedicated blockers can also let you choose individual apps through Apple Screen Time controls.</div></details>
+          <details><summary>Can I block only one app?</summary><div>Yes. In App Limits, open the relevant category and select the individual app, for example just TikTok. Dedicated blockers can also let you choose individual apps through Apple Screen Time controls.</div></details>
           <details><summary>Can I block apps at certain times?</summary><div>Yes. Downtime supports a recurring schedule. Dedicated blockers can also provide scheduled blocks with different levels of commitment.</div></details>
           <details><summary>Can I keep Phone and Messages available?</summary><div>Yes. Review Always Allowed in Screen Time, or leave essential apps outside the selection in a dedicated blocker. Always test urgent access before making a rule strict.</div></details>
           <details><summary>Does Twilock block apps all day?</summary><div>No. Twilock focuses on Night and Morning blocks, each capped at two hours, plus an optional Focus block of up to four hours for work or study. Choose a broader tool if you need all day schedules.</div></details>
@@ -613,9 +613,9 @@ pages.push({
           <li>Turn on <strong>App and Website Activity</strong> if it is not already active.</li>
           <li>Open the activity summary and review the last seven days.</li>
           <li>Note the top distracting apps, the busiest hours, pickup patterns, and notification sources.</li>
-          <li>Choose one behavior to change, such as social feeds after ten or video during study time.</li>
+          <li>Choose one behavior to change, such as scrolling TikTok and Instagram after ten or watching YouTube during study time.</li>
         </ol>
-        <div class="callout"><p>A clear target sounds like “reduce social feeds after ten” rather than “be on my phone less.” The clearer target tells you which setting to use.</p></div>
+        <div class="callout"><p>A clear target sounds like “less TikTok and Instagram after ten” rather than “be on my phone less.” The clearer target tells you which setting to use.</p></div>
 
         <h2>Use App Limits for daily allowances</h2>
         <p>App Limits work best when the problem is how long you spend in an app across the day.</p>
@@ -739,7 +739,7 @@ pages.push({
 
         <h2>2. Verify the selected apps</h2>
         <p>Open <strong>Settings</strong>, choose <strong>Screen Time</strong>, then choose <strong>App Limits</strong>. Select the limit and inspect the apps or categories attached to it.</p>
-        <p>For an individual app, open its category and select the exact app. When multiple apps or categories share one limit, the allowance applies to the selected group. A separate limit is easier to understand when each app serves a different purpose.</p>
+        <p>For an individual app such as TikTok or Instagram, open its category and select the exact app. When multiple apps or categories share one limit, the allowance applies to the selected group. A separate limit is easier to understand when each app serves a different purpose.</p>
 
         <h2>3. Check the amount and customized days</h2>
         <p>Open the limit and check both the daily allowance and <strong>Customize Days</strong>. A limit that appears correct for Monday may have a different amount on Saturday.</p>
@@ -807,7 +807,7 @@ pages.push({
         ${breadcrumbs("Twilock vs Opal")}
         <span class="eyebrow">Honest comparison</span>
         <h1>Twilock vs Opal: narrow nighttime focus or an all-day system?</h1>
-        <p class="page-deck">Both apps can block distracting iPhone apps. The real difference is scope: Twilock is built around Night and Morning blocks, while Opal is a broader attention platform with flexible rules, timers, and cross-platform support.</p>
+        <p class="page-deck">Both apps can block distracting iPhone apps such as TikTok and Instagram. The real difference is scope: Twilock is built around Night and Morning blocks, while Opal is a broader attention platform with flexible rules, timers, and cross-platform support.</p>
         <div class="page-meta"><span>By Hussain Taheri</span><span>Updated ${productCheckedDate}</span><span>8 minute read</span></div>
       </div>
     </header>
@@ -831,7 +831,7 @@ pages.push({
               <tr><th scope="row">Block length</th><td>Up to two hours per Night or Morning block; optional Focus block up to four hours</td><td>Flexible schedules, sessions, limits, and timers</td></tr>
               <tr><th scope="row">Progress</th><td>Streaks, badges, reclaimed time, and optional check-ins</td><td>Opal Score, history, and Focus Gems</td></tr>
               <tr><th scope="row">U.S. annual price</th><td>Check your local offer in the app</td><td>$99.99 on Opal’s website</td></tr>
-              <tr><th scope="row">U.S. lifetime price</th><td>Existing lifetime access honored; no new-user lifetime offer</td><td>$399 on Opal’s website</td></tr>
+              <tr><th scope="row">U.S. lifetime price</th><td>Existing lifetime access honored; no new-user lifetime offer</td><td>$399.99 on Opal’s website</td></tr>
             </tbody>
           </table>
         </div>
@@ -851,7 +851,7 @@ pages.push({
 
         <h2>Free plans and pricing</h2>
         <p>Twilock provides every feature to everyone with access. New users need a subscription or eligible trial; supported existing purchases are honored. Eligible legacy users keep their existing access.</p>
-        <p>Opal offers a free tier with limits on rules and history. Its current website lists Pro at $19.99 monthly, $99.99 billed annually, or $399 as a one-time purchase. Twilock shows the available subscription plans, billing periods, local prices and eligible trials in the app before purchase.</p>
+        <p>Opal offers a free tier with limits on rules and history. Its current website lists Pro at $19.99 monthly, $99.99 billed annually, or $399.99 as a one-time purchase. Twilock shows the available subscription plans, billing periods, local prices and eligible trials in the app before purchase.</p>
 
         <h2>Advantages and drawbacks</h2>
         <div class="pros-cons-grid">
@@ -866,7 +866,7 @@ pages.push({
         </div>
 
         <h2>Methodology</h2>
-        <div class="methodology"><p>We compared each product’s public feature set, current official pricing, schedule model, strict-mode behavior, platform support, and free-tier limits. Twilock details were checked against the released app on ${productCheckedDate}; competitor facts retain their original verification date. Opal facts were checked against Opal’s pricing page and current help center. We did not use review averages or vendor-reported outcome statistics to decide the recommendation.</p></div>
+        <div class="methodology"><p>We compared each product’s public feature set, current official pricing, schedule model, strict-mode behavior, platform support, and free-tier limits. Twilock details were checked against the released app on ${productCheckedDate}. Opal facts were checked against Opal’s pricing page and current help center. We did not use review averages or vendor-reported outcome statistics to decide the recommendation.</p></div>
 
         <h2>Sources</h2>
         <ul class="source-list">
@@ -880,7 +880,7 @@ pages.push({
         <div class="faq-list">
           <details><summary>Is Twilock better than Opal?</summary><div>Not overall. Twilock is the more focused choice for a narrow night-and-morning use case. Opal is the more capable choice when you need broad rules, multiple platforms, or many blocking modes.</div></details>
           <details><summary>How can I compare subscription prices?</summary><div>Check the billing period and renewal price in Twilock before purchase and compare them with the offer shown by Opal for the same period. The Opal prices above were reviewed ${checkedDate}.</div></details>
-          <details><summary>Can both apps block social media at night?</summary><div>Yes. Twilock makes Night a first class block. Opal can create a scheduled Rule for the same period.</div></details>
+          <details><summary>Can both apps block social media at night?</summary><div>Yes. Both can block TikTok, Instagram and the other apps you choose. Twilock makes Night a first class block. Opal can create a scheduled Rule for the same period.</div></details>
           <details><summary>Which has stronger emergency access?</summary><div>They take different approaches. Opal documents one Emergency Pass per week for Hard Mode. Twilock offers a timed early unlock configured before a block starts, and None turns that option off. The scheduled end still applies. Turning off Screen Time access in iOS can end a Twilock block. Review the exact settings before committing. See <a href="/help/strict-mode/">how Twilock Strict Mode works</a>.</div></details>
         </div>
       </article>
@@ -1110,7 +1110,7 @@ pages.push({
         ${breadcrumbs("Make Screen Time harder to bypass")}
         <span class="eyebrow">Honest iPhone setup</span>
         <h1>Keep ignoring Screen Time at bedtime? Make it harder to bypass</h1>
-        <p class="page-deck">Pick one feed you want to put away and one app you want to keep. At bedtime, try opening both. If the feed stays closed and your book still opens, the setup works.</p>
+        <p class="page-deck">Pick one feed you want to put away, such as TikTok or Instagram, and one app you want to keep. At bedtime, try opening both. If the feed stays closed and your book still opens, the setup works.</p>
         <div class="page-meta"><span>By Hussain Taheri</span><span>Published ${newGuideDate}</span><span>Reviewed ${guideReviewDate}</span><span>8 minute read</span></div>
       </div>
     </header>
@@ -1187,7 +1187,7 @@ pages.push({
         <h3>Keep the passcode separate</h3>
         <p>A Screen Time passcode should add a meaningful pause. Reusing an obvious code turns the extra step into muscle memory.</p>
         <h3>Remove browser and notification fallbacks</h3>
-        <p>If you block a feed app but continue through its website or notifications, the rule has not covered the actual loop. Review the paths you use in practice.</p>
+        <p>If you block a feed app such as Instagram but continue through its website or notifications, the rule has not covered the actual loop. Review the paths you use in practice.</p>
         <h3>Make changes outside the active period</h3>
         <p>Review the schedule during the day, when the immediate urge is absent. Avoid redesigning the rule from bed because one blocked app suddenly feels urgent.</p>
 
@@ -1374,11 +1374,11 @@ pages.push({
             <thead><tr><th scope="col">App</th><th scope="col">Best for</th><th scope="col">Night schedule</th><th scope="col">Strict option</th><th scope="col">Current price signal</th></tr></thead>
             <tbody>
               <tr><th scope="row">Twilock</th><td>Focused Night and Morning blocks</td><td class="yes">Dedicated Night block</td><td>Strict Mode in every Night and Morning block</td><td>Subscription for new users. Available plans and prices appear in the app.</td></tr>
-              <tr><th scope="row">ScreenZen</th><td>A free, highly configurable blocker</td><td class="yes">Scheduled blocks</td><td>Lock mode / strict block</td><td>Free, donation-supported</td></tr>
+              <tr><th scope="row">ScreenZen</th><td>A free, highly configurable blocker</td><td class="yes">Scheduled blocks</td><td>Lock mode / strict block</td><td>Free, donation-supported; paid items in the App Store</td></tr>
               <tr><th scope="row">Opal</th><td>Broad automation and multiple platforms</td><td class="yes">Flexible Schedules</td><td>Hard Mode / No Unblocks on Pro</td><td>Free; Pro $99.99/year on web</td></tr>
               <tr><th scope="row">Jomo</th><td>Deep customization and varied unlock rules</td><td class="yes">Scheduled Sessions</td><td>Strict Mode on Plus</td><td>Free; Plus $29.99/year</td></tr>
               <tr><th scope="row">one sec</th><td>Interrupting automatic app opens</td><td class="yes">Recurring Blocks on Pro</td><td>Strict Block on Pro</td><td>Free for one app; Pro pricing varies</td></tr>
-              <tr><th scope="row">Apple Screen Time</th><td>A built-in first step</td><td class="yes">Downtime</td><td>Screen Time passcode</td><td>Included with iPhone</td></tr>
+              <tr><th scope="row">Apple Screen Time</th><td>A built-in first step</td><td class="yes">Downtime; Screen Time Schedule on iOS 27</td><td>Screen Time passcode</td><td>Included with iPhone</td></tr>
             </tbody>
           </table>
         </div>
@@ -1402,7 +1402,7 @@ pages.push({
         ${productReview({name:"Twilock",bestFor:"people whose scrolling clusters around sleep",summary:"Twilock makes Night and Morning the core schedule instead of treating bedtime as one possible rule. You pick the apps, such as TikTok, Instagram and YouTube, and Twilock blocks them for up to two hours at a time. Everyone with access gets Night, Morning, unlimited Strict Mode, Streak Repair, and deeper Insights.",advantages:"Fast setup, clear two block model, and Screen Time/app-usage data that stay on device.",drawbacks:"iPhone and iPad only, Night and Morning blocks are capped at two hours, and new users need a subscription or eligible trial.",choose:"you want a small system that is obvious every evening rather than a general productivity suite."})}
 
         <h2>2. ScreenZen — best free option</h2>
-        ${productReview({name:"ScreenZen",bestFor:"free customization",summary:"ScreenZen combines scheduled blocks, limits, open delays, interventions, strict blocking, streaks, and multi-platform availability. Its official site describes the software as completely free and donation-supported.",advantages:"No subscription, many configuration options, app and website blocking, and support for iOS, macOS, Windows, and Android.",drawbacks:"The setup surface is more complex than a two block schedule, and its breadth can take time to tune.",choose:"cost is the deciding factor and you are willing to configure the behavior you want."})}
+        ${productReview({name:"ScreenZen",bestFor:"free customization",summary:"ScreenZen combines scheduled blocks, limits, open delays, interventions, strict blocking, streaks, and multi-platform availability. Its official site describes the software as completely free and donation-supported. Its App Store listing now also shows tips and paid Practice purchases.",advantages:"Free according to its own site, many configuration options, app and website blocking, and support for iOS, macOS, Windows, and Android.",drawbacks:"The setup surface is more complex than a two block schedule, and its breadth can take time to tune.",choose:"cost is the deciding factor and you are willing to configure the behavior you want."})}
 
         <h2>3. Opal — best for broad automation</h2>
         ${productReview({name:"Opal",bestFor:"many rules across phone and computer",summary:"Opal offers Schedules, Sessions, Timers, Time Limits, Open Limits, Allow Only, scoring, and cross-platform apps. It can reproduce a bedtime block and also manage workday focus.",advantages:"Flexible rule types, iPhone/Mac/Android support, polished progress features, and a documented weekly Emergency Pass for Hard Mode.",drawbacks:"Pro is substantially more expensive than Twilock or Jomo at current web prices, and the system is larger than a bedtime-only use case needs.",choose:"you want one mature, broad attention system across multiple contexts and devices."})}
@@ -1414,7 +1414,7 @@ pages.push({
         ${productReview({name:"one sec",bestFor:"adding a pause before an automatic open",summary:"one sec is known for an intervention before selected apps open, and its Pro plan also includes scheduled and strict Block Sessions. The free version covers one app.",advantages:"A distinctive intervention-first approach, free trial on one app, scheduled blocks, and broad platform availability for its core intervention system.",drawbacks:"Unlimited apps, recurring blocks, and strict block sessions require Pro; not every feature is available on every platform.",choose:"your main issue is opening an app without thinking, not only staying in it too long."})}
 
         <h2>6. Apple Screen Time — best built-in starting point</h2>
-        ${productReview({name:"Apple Screen Time",bestFor:"trying a scheduled block without another app",summary:"Downtime can schedule a broad low-access period, App Limits can cap selected apps or categories, and Always Allowed protects essentials.",advantages:"Free, built into iOS, works with Family Sharing, and needs no extra account.",drawbacks:"Self-managed limits can be easy to change or ignore, and the interface is not centered on a nightly commitment ritual.",choose:"you want to test the habit first or you are configuring a child’s device through Apple’s family controls."})}
+        ${productReview({name:"Apple Screen Time",bestFor:"trying a scheduled block without another app",summary:"Downtime can schedule a broad low-access period, App Limits can cap selected apps or categories, and Always Allowed protects essentials. On iOS 27, Apple’s guide sets the times with Screen Time Schedules and the daily amounts with Time Allowances.",advantages:"Free, built into iOS, works with Family Sharing, and needs no extra account.",drawbacks:"Self-managed limits can be easy to change or ignore, and the interface is not centered on a nightly commitment ritual.",choose:"you want to test the habit first or you are configuring a child’s device through Apple’s family controls."})}
 
         <h2>How to choose</h2>
         <div class="verdict-grid">
@@ -1484,9 +1484,9 @@ pages.push({
             <tbody>
               <tr><th scope="row">Twilock</th><td>Strict Mode locks an active Night or Morning block</td><td>Timed early unlock chosen beforehand, or None; scheduled end still applies</td><td>Prevents deleting Twilock while a block is on; Screen Time access can be turned off in iOS</td><td>Included with access to the complete app</td></tr>
               <tr><th scope="row">Opal</th><td>Hard Mode can allow no unblocks or early exit</td><td>One Emergency Pass per week</td><td>Additional uninstall/Screen Time protections documented</td><td>Pro for No Unblocks</td></tr>
-              <tr><th scope="row">Jomo</th><td>Strict Mode says rules cannot be deleted or bypassed</td><td>Depends on the Rule and unlock configuration</td><td>May require companion iOS/Shortcuts setup for Settings protection</td><td>Plus</td></tr>
+              <tr><th scope="row">Jomo</th><td>Strict Mode keeps you from disabling or editing rules</td><td>Emergency Mode, two uses per week</td><td>Screen Time passcode on iOS 26.4 or later; Shortcuts setup on iOS 18 or earlier</td><td>Plus</td></tr>
               <tr><th scope="row">one sec</th><td>Strict Blocks cannot be paused or left early</td><td>Review each block before starting</td><td>Official iOS 26.4 guide documents Screen Time permission lock</td><td>Pro</td></tr>
-              <tr><th scope="row">ScreenZen</th><td>Strict blocks and lock mode protect common loopholes</td><td>Configurable lock/reset behavior</td><td>Official site says uninstall can be prevented</td><td>Free</td></tr>
+              <tr><th scope="row">ScreenZen</th><td>Strict blocks and lock mode protect common loopholes</td><td>Configurable lock/reset behavior</td><td>Official site says uninstall can be prevented</td><td>Free; paid items in the App Store</td></tr>
               <tr><th scope="row">Freedom</th><td>Locked Mode prevents quitting a session</td><td>Depends on session configuration and platform</td><td>Focused on session quitting rather than iOS-only uninstall claims</td><td>Premium</td></tr>
             </tbody>
           </table>
@@ -1494,26 +1494,26 @@ pages.push({
         <p class="quiet">iOS capabilities and exact settings can change. Test a short block with essential apps excluded before committing to a long strict session.</p>
 
         <h2>1. Twilock: strict blocks around sleep</h2>
-        ${productReview({name:"Twilock",bestFor:"strict Night and Morning blocks",summary:"Every Twilock Night and Morning block uses Strict Mode. Active settings are locked and Twilock cannot be deleted while the block is on. A timed early unlock can be configured beforehand, or turned off with None. A block ends at its scheduled time; turning off Screen Time access in iOS can end it. <a href=\"/help/strict-mode/\">How Twilock Strict Mode works</a>.",advantages:"Very clear use case, minimal schedule complexity, active uninstall protection, and lower current U.S. pricing than several premium competitors.",drawbacks:"Strict Mode covers only Night and Morning blocks, each capped at two hours, iPhone and iPad only, and new users need a subscription or eligible trial.",choose:"your main bypass happens at bedtime or on waking and you do not want a general-purpose rule engine."})}
+        ${productReview({name:"Twilock",bestFor:"strict Night and Morning blocks",summary:"Every Twilock Night and Morning block uses Strict Mode. Active settings are locked and Twilock cannot be deleted while the block is on. A timed early unlock can be configured beforehand, or turned off with None. A block ends at its scheduled time; turning off Screen Time access in iOS can end it. <a href=\"/help/strict-mode/\">How Twilock Strict Mode works</a>.",advantages:"Very clear use case, minimal schedule complexity, and active uninstall protection.",drawbacks:"Strict Mode covers only Night and Morning blocks, each capped at two hours, iPhone and iPad only, and new users need a subscription or eligible trial.",choose:"your main bypass happens at bedtime or on waking and you do not want a general-purpose rule engine."})}
 
         <h2>2. Opal — strictness inside a broad system</h2>
         ${productReview({name:"Opal",bestFor:"many strict rule types",summary:"Opal’s Pro Hard Mode can run with No Unblocks, preventing an early exit or edit. Its official help center documents one Emergency Pass each week, plus additional steps for uninstall and Screen Time protection.",advantages:"Clear emergency policy, flexible Schedules and Sessions, multiple rule types, Allow Only, and cross-platform support.",drawbacks:"Higher current web price, more setup, and some foolproof configurations require additional iOS settings.",choose:"you need strict rules for work, study, bedtime, app opens, and usage limits in one product."})}
 
         <h2>3. Jomo — strict rules with the most knobs</h2>
-        ${productReview({name:"Jomo",bestFor:"custom strict sessions and unlocks",summary:"Jomo’s official features page describes Strict Mode as making rules unbreakable so they cannot be deleted or bypassed. Its help center also documents the iOS limitations and extra Settings/Shortcuts setup that can strengthen protection.",advantages:"Many rule types and unlock actions, solid current annual price, iPhone and Mac support, and rich customization.",drawbacks:"The number of options takes more learning, and the strongest Settings protection may require extra setup outside Jomo.",choose:"you want to design your own strict system and care more about flexibility than minimalism."})}
+        ${productReview({name:"Jomo",bestFor:"custom strict sessions and unlocks",summary:"Jomo’s official features page says Strict Mode keeps you from disabling or editing your rules. Its help center documents an Emergency Mode limited to two uses per week and, for iOS 26.4 or later, a Screen Time passcode that keeps the Screen Time permission from being disabled.",advantages:"Many rule types and unlock actions, solid current annual price, iPhone and Mac support, and rich customization.",drawbacks:"The number of options takes more learning, and the strongest Settings protection may require extra setup outside Jomo.",choose:"you want to design your own strict system and care more about flexibility than minimalism."})}
 
         <h2>4. one sec — strict blocks plus opening interventions</h2>
         ${productReview({name:"one sec",bestFor:"strict sessions and app-opening friction",summary:"one sec Pro offers Strict Block Sessions and recurring blocks. Its current guide says a strict block cannot be paused or left before the time ends, and its iOS 26.4 documentation describes locking Screen Time permission with a code.",advantages:"Combines strict blocking with the app-opening intervention that made one sec distinctive; supports scheduled blocks and multiple platforms.",drawbacks:"Strict sessions and unlimited apps require Pro, and features differ by platform.",choose:"you want both hard blocks and a daily pause that interrupts automatic app opens."})}
 
         <h2>5. ScreenZen — best free strict option</h2>
-        ${productReview({name:"ScreenZen",bestFor:"strict controls without a subscription",summary:"ScreenZen’s site describes a lock mode that protects common loopholes and can prevent uninstalling, while the App Store listing documents strict blocks for time ranges, open counts, or Screen Time.",advantages:"Free and donation-supported, highly configurable, broad platform support, and no Pro gate for core strict tools.",drawbacks:"More configuration than a focused schedule and less concise public documentation about one universal emergency model.",choose:"you want the strongest free feature set and are comfortable tuning it yourself."})}
+        ${productReview({name:"ScreenZen",bestFor:"strict controls in a free app",summary:"ScreenZen’s site describes a lock mode that protects common loopholes and can prevent uninstalling, while the App Store listing documents strict blocks for time ranges, open counts, or Screen Time. The listing now also shows tips and paid Practice purchases.",advantages:"Free and donation-supported, highly configurable, and broad platform support.",drawbacks:"More configuration than a focused schedule and less concise public documentation about one universal emergency model.",choose:"you want the strongest free feature set and are comfortable tuning it yourself."})}
 
         <h2>6. Freedom — best for locked sessions across devices</h2>
         ${productReview({name:"Freedom",bestFor:"cross-device sessions",summary:"Freedom Premium adds scheduling, recurring sessions, longer sessions, and Locked Mode. One account can include iPhone, Android, Mac, Windows, and Chromebook in the same blocking system.",advantages:"Excellent platform coverage, cross-device sync, website and app blocking, and a lifetime plan.",drawbacks:"Its strict story is centered on not quitting a session, not a narrow iPhone bedtime commitment, and Premium is required for Locked Mode and recurring schedules.",choose:"the loophole is switching from your phone to a computer when a block starts."})}
 
         <h2>Choose by the loophole you actually use</h2>
         <div class="verdict-grid">
-          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>You delete or edit the blocker during a bedtime block.</li><li>You only need Night and Morning.</li><li>You want a clear recovery path rather than a sprawling settings system.</li></ul></section>
+          <section class="verdict"><h3>Choose Twilock if…</h3><ul><li>You delete or edit the blocker during a bedtime block to get TikTok or Instagram back.</li><li>You only need Night and Morning.</li><li>You want a clear recovery path rather than a sprawling settings system.</li></ul></section>
           <section class="verdict"><h3>Choose an alternative if…</h3><ul><li>Opal: many strict rule types and a documented weekly pass.</li><li>Jomo: deep custom rules and unlocks.</li><li>one sec: strict blocks plus interventions.</li><li>ScreenZen: free strict controls.</li><li>Freedom: cross-device locked sessions.</li></ul></section>
         </div>
 
@@ -1524,7 +1524,7 @@ pages.push({
         <ul class="source-list">
           <li><a href="${appStoreUrl}">Twilock App Store listing</a></li>
           <li><a href="https://help.opalapp.com/article/how-to-use-schedules">Opal Schedules and Hard Mode</a> and <a href="https://help.opalapp.com/article/how-do-i-make-opal-foolproof">foolproof setup</a></li>
-          <li><a href="https://jomo.so/features">Jomo features</a> and <a href="https://help.jomo.so/fr/article/comment-bloquer-lapp-reglages-quand-le-mode-strict-est-actif-nm5ljj/">Jomo Settings protection guide</a></li>
+          <li><a href="https://jomo.so/features">Jomo features</a> and <a href="https://help.jomo.so/en/article/how-to-block-iphone-settings-while-in-strict-mode-crydu3">Jomo Settings protection guide</a></li>
           <li><a href="https://tutorials.one-sec.app/en/articles/3035522">one sec recurring blocks</a> and <a href="https://one-sec.app/ko/blog/lock-screen-time-permission/">Screen Time permission lock</a></li>
           <li><a href="https://screenzen.co/">ScreenZen official site</a></li>
           <li><a href="https://freedom.to/premium">Freedom Premium and Locked Mode</a></li>
@@ -1572,7 +1572,7 @@ pages.push({
             <thead><tr><th scope="col">App</th><th scope="col">Best use</th><th scope="col">Free option</th><th scope="col">Strict control</th><th scope="col">Platforms</th></tr></thead>
             <tbody>
               <tr><th scope="row">Apple Screen Time</th><td>Built-in limits and family controls</td><td class="yes">Included</td><td>Passcode / family organizer</td><td>Apple devices</td></tr>
-              <tr><th scope="row">ScreenZen</th><td>Free customization</td><td class="yes">Complete software is free</td><td>Strict blocks and lock mode</td><td>iOS, macOS, Windows, Android</td></tr>
+              <tr><th scope="row">ScreenZen</th><td>Free customization</td><td class="yes">Free according to its site; paid items in the App Store</td><td>Strict blocks and lock mode</td><td>iOS, macOS, Windows, Android</td></tr>
               <tr><th scope="row">Twilock</th><td>Night and Morning blocks</td><td>Existing access for eligible legacy users</td><td>Strict Mode in every Night and Morning block</td><td>iPhone, iPad</td></tr>
               <tr><th scope="row">one sec</th><td>Pause before opening apps</td><td>One app</td><td>Strict Block on Pro</td><td>iOS, Android, browser, Mac</td></tr>
               <tr><th scope="row">Opal</th><td>All-day rules and polish</td><td>Limited free plan</td><td>Hard Mode on Pro</td><td>iPhone, Mac, Android</td></tr>
@@ -1583,13 +1583,13 @@ pages.push({
         </div>
 
         <h2>Apple Screen Time — best built-in choice</h2>
-        ${productReview({name:"Apple Screen Time",bestFor:"basic limits and family management",summary:"Screen Time includes Downtime, App Limits, Always Allowed, reports, Communication Limits, and Family Sharing controls.",advantages:"Already installed, free, integrated with iOS, and well suited to a parent or family organizer managing a child’s limits.",drawbacks:"A self-managed adult can often override or change the settings, and the experience is a system settings panel rather than a motivating routine.",choose:"you need straightforward limits, want to test the idea, or are using Family Sharing."})}
+        ${productReview({name:"Apple Screen Time",bestFor:"basic limits and family management",summary:"Screen Time includes Downtime, App Limits, Always Allowed, reports, Communication Limits, and Family Sharing controls. On iOS 27, Apple’s guide sets the times with Screen Time Schedules and the daily amounts with Time Allowances.",advantages:"Already installed, free, integrated with iOS, and well suited to a parent or family organizer managing a child’s limits.",drawbacks:"A self-managed adult can often override or change the settings, and the experience is a system settings panel rather than a motivating routine.",choose:"you need straightforward limits, want to test the idea, or are using Family Sharing."})}
 
         <h2>ScreenZen — best free third-party app</h2>
-        ${productReview({name:"ScreenZen",bestFor:"people who want many controls without a subscription",summary:"ScreenZen provides delays, limits, scheduled blocks, strict blocks, website blocking, streaks, and tracking while remaining donation-supported.",advantages:"Very broad free feature set, good platform coverage, many ways to tune friction, and no recurring fee for the software.",drawbacks:"The many options require more setup, and the product is less opinionated about one specific routine.",choose:"price matters and you are willing to experiment with settings."})}
+        ${productReview({name:"ScreenZen",bestFor:"people who want many controls in a free app",summary:"ScreenZen provides delays, limits, scheduled blocks, strict blocks, website blocking, streaks, and tracking while remaining donation-supported. Its App Store listing now also shows tips and paid Practice purchases.",advantages:"Very broad free feature set, good platform coverage, and many ways to tune friction.",drawbacks:"The many options require more setup, and the product is less opinionated about one specific routine.",choose:"price matters and you are willing to experiment with settings."})}
 
         <h2>Twilock — best for night and morning</h2>
-        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock organizes blocking around included Night and Morning blocks. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone and iPad only, two hour caps on Night and Morning blocks, and not intended for all day schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
+        ${productReview({name:"Twilock",bestFor:"bedtime and wake-up scrolling",summary:"Twilock blocks the apps you choose, such as TikTok and Instagram, in its included Night and Morning blocks. Strict Mode, also included, gives the earlier schedule more weight when an active session begins.",advantages:"Focused scope, fast setup, strong privacy for Screen Time data, and included streak and social features.",drawbacks:"iPhone and iPad only, two hour caps on Night and Morning blocks, and not intended for all day schedules.",choose:"your screen-time problem is concentrated around sleep and you want the smallest system that addresses it."})}
 
         <h2>one sec — best for automatic app opens</h2>
         ${productReview({name:"one sec",bestFor:"interrupting the tap-open-scroll loop",summary:"one sec places an intervention before selected apps open. Pro expands beyond one app and adds scheduling, block sessions, strict blocks, tracking, and more intervention types.",advantages:"Distinct behavior-change mechanism, usable free test on one app, and a growing set of blockers and platform integrations.",drawbacks:"The free plan is narrow, and feature availability differs by platform.",choose:"you often notice the problem at the moment of opening an app rather than at a predictable time."})}
@@ -2212,7 +2212,7 @@ Disallow: /assets/luno/holdinglock.webp
 Sitemap: ${siteUrl}/sitemap.xml
 `);
   await writeDeploymentFile("llms.txt", `# Twilock\n\n> Twilock is an iPhone app blocker for the hours before sleep and after waking. You choose the apps, such as TikTok, Instagram and YouTube. Night and Morning blocks of up to two hours use Strict Mode.\n\n## Product\n\n- [Twilock homepage](${siteUrl}/): Product scope, privacy summary, pricing, and App Store access.\n- [Twilock versus Opal](${siteUrl}/twilock-vs-opal/): Source checked comparison of product scope, strictness, platforms, and price.\n- [About Twilock](${siteUrl}/about/): Founder, purpose, and product principles.\n- [Support](${siteUrl}/support/): Product help, purchases, account deletion, and contact options.\n\n## Help\n\n- [Twilock help](${siteUrl}/help/): Short answers about how Twilock works.\n- [Can you turn off a Twilock block early?](${siteUrl}/help/strict-mode/): What Strict Mode locks, the early unlock settings, and what can still end a block.\n- [How is Twilock different from iPhone Screen Time?](${siteUrl}/help/twilock-vs-screen-time/): Side by side comparison.\n- [How do I block apps at the same time every night?](${siteUrl}/help/block-apps-every-night/): Night block setup.\n- [How does the Morning block work?](${siteUrl}/help/morning-block/): Morning block setup.\n- [Is Twilock free?](${siteUrl}/help/is-twilock-free/): Download, subscription, trial, and managing a plan.\n- [What Twilock does not do](${siteUrl}/help/what-twilock-does-not-do/): Limits worth knowing first.\n\n## Practical guides\n\n- [Block apps on iPhone](${siteUrl}/how-to-block-apps-on-iphone/)\n- [Limit screen time on iPhone](${siteUrl}/how-to-limit-screen-time-on-iphone/)\n- [Fix App Limits on iPhone](${siteUrl}/app-limits-not-working-iphone/)\n- [Block social media at night on iPhone](${siteUrl}/block-social-media-at-night-iphone/): How to block TikTok, Instagram and other social apps at night while keeping essential apps open.\n- [Stop doomscrolling at night on iPhone](${siteUrl}/stop-doomscrolling-at-night-iphone/)\n- [Make iPhone Screen Time harder to bypass](${siteUrl}/make-iphone-screen-time-harder-to-bypass/)\n- [Stop checking your phone first thing in the morning](${siteUrl}/stop-checking-phone-first-thing-morning/)\n\n## Research\n\n- [Doomscrolling statistics](${siteUrl}/doomscrolling-statistics/): How many people doomscroll, for how long, and what it does to sleep. Every number links to its original source.\n\n## Comparisons\n\n- [Best nighttime app blockers for iPhone](${siteUrl}/best-nighttime-app-blockers/): Six options for blocking TikTok and Instagram at night, compared by schedule, strictness, free plan and price.\n- [Best strict app blockers for iPhone](${siteUrl}/best-strict-app-blockers-iphone/)\n- [Best screen time apps for iPhone](${siteUrl}/best-screen-time-apps-iphone/)\n\n## Policies\n\n- [Privacy policy](${siteUrl}/privacy/)\n- [Terms of use](${siteUrl}/terms/)\n\nAll product and comparison claims should be checked against the linked page and its dated sources.\n`);
-  await writeDeploymentFile("humans.txt", "Twilock is designed and built by Hussain Taheri.\nTwilock product details updated: October 21, 2026. Competitor sources last reviewed: August 31, 2026.\n");
+  await writeDeploymentFile("humans.txt", "Twilock is designed and built by Hussain Taheri.\nTwilock product details updated: October 21, 2026. Competitor sources last reviewed: December 31, 2026.\n");
 
   const notFound = renderPage({
     route: "404",
